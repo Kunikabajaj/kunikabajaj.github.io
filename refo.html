@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Redesigning REFO's loan workflow — 3× faster onboarding, 20% more completions · Kunika Bajaj</title>
-<meta name="description" content="Turning REFO's complex loan approvals into a guided digital journey — 3× faster customer onboarding and 20% more completions.">
+<title>Making REFO's loan onboarding 3x faster &amp; simpler · Kunika Bajaj</title>
+<meta name="description" content="How I designed REFO's end-to-end loan application for Relationship Managers, from the main dashboard to the last application step, making onboarding 3x faster and simpler.">
 <!-- Link previews (WhatsApp, LinkedIn, Slack...) -->
 <meta property="og:type" content="website">
-<meta property="og:title" content="Redesigning REFO's loan workflow — 3× faster onboarding, 20% more completions">
-<meta property="og:description" content="Turning REFO's complex loan approvals into a guided digital journey — 3× faster customer onboarding and 20% more completions.">
+<meta property="og:title" content="Making REFO's loan onboarding 3x faster &amp; simpler">
+<meta property="og:description" content="How I designed REFO's end-to-end loan application for Relationship Managers, from the main dashboard to the last application step.">
 <meta property="og:url" content="https://kunikabajaj.github.io/refo.html">
 <meta property="og:image" content="https://kunikabajaj.github.io/assets/share/refo.jpg">
 <meta property="og:image:width" content="1200">
@@ -17,63 +17,104 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Crect width=%27100%27 height=%27100%27 rx=%2724%27 fill=%27%230d0e4f%27/%3E%3Cpath d=%27M50 14C53 38 62 47 86 50 62 53 53 62 50 86 47 62 38 53 14 50 38 47 47 38 50 14Z%27 fill=%27%23ff5fcf%27/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anybody:wght@600&family=Figtree:wght@600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,500..600&family=Work+Sans:wght@500&family=Figtree:wght@600&display=swap" rel="stylesheet">
 <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
 <link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&display=swap" rel="stylesheet">
 <style>
 /*
-  Built from the Figma frame "portfolio-finals > REFO" (1920 wide), the same way as peerup.html:
-  desktop places every piece at its Figma coordinates (--u = one Figma pixel);
+  Built from the Figma frame "portfolio-nov-2026 > REFO" (1920 wide, 25893 tall), the same way as peerup.html:
+  desktop places every piece at its Figma coordinates (--u = one Figma pixel), so the page is the frame scaled to the window;
   phones (< 900px) fall back to a reading flow.
+  Images are crops of the design rendered by Figma (they carry the background under them), so they sit exactly on the CSS backgrounds.
 */
-:root { --ink: #000; --note-ink: #05144d; --sans: 'General Sans', system-ui, sans-serif; }
+:root {
+  --sans: 'General Sans', system-ui, sans-serif;
+  --display: 'Bricolage Grotesque', 'General Sans', system-ui, sans-serif;
+  --blue: #0050d8; --slate: #476278;
+}
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
-body { margin: 0; background: #fff; color: var(--ink); font-family: var(--sans); -webkit-font-smoothing: antialiased; }
+body { margin: 0; background: #fff; color: #000; font-family: var(--sans); -webkit-font-smoothing: antialiased; }
 img { display: block; max-width: none; }
 
 .wrap { container-type: inline-size; max-width: 1920px; margin: 0 auto; }
-.canvas { --u: calc(100cqw / 1920); position: relative; height: calc(13673 * var(--u)); background: #fff; overflow: hidden; }
-.sec, .row { display: contents; }
+.canvas {
+  --u: calc(100cqw / 1920);
+  position: relative; height: calc(25893 * var(--u)); overflow: hidden;
+  /* page: soft mint fading to white over the first 4800px */
+  background: linear-gradient(180deg, #f2fef6 0, #fff calc(4800.3 * var(--u))) no-repeat, #fff;
+}
+.sec, .duo { display: contents; }
+
+/* Anything with .a sits at its Figma x / y / width */
 .a {
   position: absolute; margin: 0; z-index: 2;
   left: calc(var(--x) * var(--u)); top: calc(var(--y) * var(--u)); width: calc(var(--w) * var(--u));
 }
 img.a { height: auto; }
-.t { font-size: calc(var(--fs) * var(--u)); line-height: calc(var(--lh) * var(--u)); letter-spacing: var(--ls, 0); }
-.sb { font-weight: 600; }
-.md { font-weight: 500; }
-.rg { font-weight: 400; }
-h1.a, h2.a, h3.a { white-space: nowrap; }
+.bg { position: absolute; left: 0; right: 0; z-index: 0; pointer-events: none; }
 
-/* the lower half sits on a white-to-sky gradient */
-.sky { position: absolute; z-index: 0; left: 0; right: 0; top: calc(6826 * var(--u)); bottom: 0; background: linear-gradient(180deg, #fff, #daf3ff); }
+/* ---------- Type ---------- */
+.disp { font-family: var(--display); font-variation-settings: "opsz" 14, "wdth" 100; }
+.h2 { font-family: var(--display); font-variation-settings: "opsz" 14, "wdth" 100; font-weight: 600; font-size: calc(64 * var(--u)); line-height: normal; letter-spacing: .02em; }
+.lbl { font-family: var(--display); font-variation-settings: "opsz" 14, "wdth" 100; font-weight: 500; font-size: calc(40 * var(--u)); line-height: normal; letter-spacing: .02em; color: var(--slate); }
+.p38 { font-size: calc(38 * var(--u)); line-height: calc(53 * var(--u)); letter-spacing: .01em; }
+.p38n { font-size: calc(38 * var(--u)); line-height: 1.24; letter-spacing: .02em; }
+.p42 { font-size: calc(42 * var(--u)); letter-spacing: .02em; }
+.blue { color: var(--blue); }
 
-.brand { font-family: 'Anybody', var(--sans); font-weight: 600; }
-.chip {
-  height: calc(68 * var(--u)); z-index: 3;
-  display: flex; align-items: center; padding-left: calc(14 * var(--u));
-  border: calc(2 * var(--u)) solid transparent; border-radius: calc(36 * var(--u));
-  background:
-    linear-gradient(100deg, rgba(183, 255, 160, .89), rgba(227, 240, 255, .89)) padding-box,
-    linear-gradient(90deg, #8ef283, #72bceb) border-box;
-  font-size: calc(32 * var(--u)); line-height: calc(43 * var(--u)); letter-spacing: .02em; white-space: nowrap;
-}
-.sw { height: calc(294 * var(--u)); border-radius: calc(32 * var(--u)); }
-.dot { aspect-ratio: 1; border-radius: 50%; background: #2f86ff; z-index: 4; }
-.note {
-  z-index: 4; color: var(--note-ink); font-weight: 500;
-  font-size: calc(16 * var(--u)); line-height: calc(22 * var(--u));
-  border: 1px solid #62abff; border-radius: calc(6 * var(--u));
-  background: linear-gradient(120deg, rgba(123, 255, 152, .5), rgba(110, 185, 255, .5));
-  backdrop-filter: blur(5px); -webkit-backdrop-filter: blur(5px);
-}
-.note-big {
-  z-index: 4; color: var(--note-ink); font-weight: 500;
-  font-size: calc(27 * var(--u)); line-height: calc(36 * var(--u));
-  background: linear-gradient(92deg, #baffa4, #89a2ff);
+/* ---------- Hero ---------- */
+.hero-bg { top: 0; height: calc(2492 * var(--u)); background: linear-gradient(180deg, #006dff 0%, #2a93f5 24%, #5fbeda 45%, #a9f2c9 62%, #e6fcef 80%, #f3fef7 100%); }
+.hero-art { z-index: 1; }
+/* these two lines render at Bricolage's large optical size in the design (it fits "…3x faster & simpler" on one line) */
+.lead { font-family: var(--display); font-variation-settings: "opsz" 64, "wdth" 100; font-weight: 500; font-size: calc(64 * var(--u)); line-height: calc(82 * var(--u)); letter-spacing: -.01em; color: #6f8da6; }
+.lead .hl { color: var(--blue); }
+.pill {
+  display: inline-flex; align-items: center; width: auto !important;
+  padding: calc(14 * var(--u)) calc(28 * var(--u)); border: calc(2 * var(--u)) solid #006dff; border-radius: calc(40 * var(--u));
+  font: 500 calc(26 * var(--u)) / normal 'Work Sans', var(--sans); color: #006dff; white-space: nowrap;
 }
 
+/* ---------- Numbered notes (lender feedback, small details) ---------- */
+.notes { display: grid; grid-template-columns: repeat(3, calc(510 * var(--u))); column-gap: calc(64 * var(--u)); row-gap: calc(64 * var(--u)); list-style: none; padding: 0; }
+.notes.two { grid-template-columns: repeat(2, calc(797 * var(--u))); }
+.notes li { border-top: calc(2 * var(--u)) solid #dbdee3; padding-top: calc(44 * var(--u)); min-height: calc(224 * var(--u)); display: flex; flex-direction: column; gap: calc(22 * var(--u)); }
+.notes.two li { min-height: calc(247 * var(--u)); }
+.notes .n { font-family: var(--display); font-variation-settings: "opsz" 14, "wdth" 100; font-weight: 600; font-size: calc(32 * var(--u)); color: var(--blue); margin: 0; }
+.notes h3 { margin: 0; font-weight: 600; font-size: calc(32 * var(--u)); letter-spacing: .02em; }
+.notes p { margin: 0; font-size: calc(26 * var(--u)); line-height: calc(38 * var(--u)); letter-spacing: .02em; color: #2e2e33; }
+
+/* ---------- Core problem ---------- */
+.core h2 { margin: 0 0 calc(24 * var(--u)); font-family: var(--display); font-variation-settings: "opsz" 14, "wdth" 100; font-weight: 600; font-size: calc(64 * var(--u)); line-height: calc(92 * var(--u)); letter-spacing: -.02em; color: var(--blue); }
+.core p { margin: 0; font-weight: 500; font-size: calc(40 * var(--u)); line-height: calc(54 * var(--u)); letter-spacing: .02em; color: #8c9199; }
+.core p span { color: #1a1a1c; }
+.focus { padding-left: calc(34 * var(--u)); border-left: calc(9 * var(--u)) solid #2467c4; min-height: calc(233 * var(--u)); }
+
+/* ---------- Flow ---------- */
+.flow-bg { top: calc(11409 * var(--u)); height: calc(7526 * var(--u)); background: linear-gradient(180deg, #fff 0%, #cfe2f9 48.08%, #fff 100%); }
+.arc { z-index: 1; }
+.step { display: flex; flex-direction: column; gap: calc(24 * var(--u)); }
+.step h3 { margin: 0; font-family: var(--display); font-variation-settings: "opsz" 14, "wdth" 100; font-weight: 600; font-size: calc(42 * var(--u)); letter-spacing: .02em; }
+.step p { margin: 0; font-weight: 500; font-size: calc(26 * var(--u)); line-height: calc(38 * var(--u)); letter-spacing: .02em; color: #5d5d5d; }
+
+/* ---------- Iterations ---------- */
+.iters { display: grid; grid-template-columns: repeat(2, calc(809 * var(--u))); column-gap: calc(117 * var(--u)); }
+.iter img { width: 100%; height: auto; border-radius: calc(24 * var(--u)); }
+.iter h3 { margin: calc(20 * var(--u)) 0; font-weight: 600; font-size: calc(36 * var(--u)); letter-spacing: .02em; }
+.iter p { margin: 0; font-size: calc(26 * var(--u)); line-height: calc(38 * var(--u)); letter-spacing: .02em; color: #2f2f2f; }
+
+/* ---------- Style guide swatches ---------- */
+.sw { height: calc(301 * var(--u)); border-radius: calc(32 * var(--u)); }
+
+/* ---------- What I would do differently ---------- */
+.later h2 { margin: 0 0 calc(48 * var(--u)); }
+.later ul { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, calc(813 * var(--u))); gap: calc(32 * var(--u)); }
+.later li { background: #f2f7ff; border-radius: calc(32 * var(--u)); padding: calc(32 * var(--u)) calc(36 * var(--u)) calc(36 * var(--u)); min-height: calc(312 * var(--u)); display: flex; flex-direction: column; gap: calc(14 * var(--u)); }
+.later .n { margin: 0; font: 500 calc(22 * var(--u)) / normal 'Work Sans', var(--sans); letter-spacing: .02em; color: #006dff; }
+.later h3 { margin: 0; font-weight: 600; font-size: calc(32 * var(--u)); letter-spacing: .02em; }
+.later p { margin: 0; font-size: calc(26 * var(--u)); line-height: calc(38 * var(--u)); letter-spacing: .02em; color: #2f2f2f; }
+
+/* back to the home page */
 .back {
   position: fixed; z-index: 50; left: max(16px, env(safe-area-inset-left, 0px)); top: 16px;
   display: inline-flex; align-items: center; gap: 8px;
@@ -87,37 +128,68 @@ h1.a, h2.a, h3.a { white-space: nowrap; }
 .back:hover { transform: translateX(-2px); }
 .back svg { width: 16px; height: 16px; }
 :focus-visible { outline: 3px solid #2f86ff; outline-offset: 3px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 /* ================= Phones and small tablets: reading flow ================= */
 @media (max-width: 899px) {
-  .canvas { height: auto; padding: 72px 0 0; }
-  .sky { top: 60%; }
-  .sec { display: block; position: relative; padding: 0 20px; margin-top: 44px; }
-  .sec:first-child { margin-top: 0; }
-  .a { position: relative; left: auto; top: auto; width: auto; }
+  .canvas { height: auto; padding-bottom: 0; }
+  .bg, .arc { display: none; }
+  .sec { display: block; position: relative; padding: 0 20px; margin-top: 56px; }
+  .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 20px; }
+  .a { position: relative; left: auto; top: auto; width: auto; z-index: auto; }
   img.a { width: 100%; }
-  .t { font-size: var(--m, 17px); line-height: 1.4; letter-spacing: 0; }
-  h1.a, h2.a, h3.a { white-space: normal; line-height: 1.15; }
-  .h-big { --m: 30px; }
-  .h-mid { --m: 26px; }
-  .logo { width: 64px !important; margin-bottom: 18px; }
-  .brand-row { display: flex !important; align-items: baseline; gap: 2px; margin-bottom: 10px; }
-  .brand { --m: 40px; line-height: 1 !important; }
-  .intro { --m: 26px; line-height: 1.25 !important; }
-  .chips { display: flex !important; flex-wrap: wrap; gap: 8px; margin: 22px 0 26px; }
-  .chip { width: auto !important; height: auto; padding: 7px 14px; border-width: 1.5px; border-radius: 99px; font-size: 14px; }
-  .line, .connector, .dot { display: none; }
-  .row { display: grid; gap: 14px; margin-top: 18px; }
-  .row.two { grid-template-columns: 1fr 1fr; }
-  .swatches { display: grid !important; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-top: 14px; }
-  .sw { width: auto !important; height: 90px; border-radius: 14px; }
-  .note { display: block; margin: 16px 0; padding: 12px 14px !important; font-size: 14px; border-radius: 10px; }
-  .note-big { display: block; margin-top: -6px; padding: 14px 16px !important; font-size: 15px; line-height: 1.4; }
-  .row.bars { grid-template-columns: repeat(3, 1fr); gap: 8px; }
-  .row.bars img { height: 54px; object-fit: fill; border-radius: 12px; }
-  .note, .note-big { height: auto !important; margin-bottom: 24px; }
-  .mock { width: calc(100% + 40px) !important; margin: 0 -20px; }
-  .end { width: calc(100% + 40px) !important; margin: 24px -20px 0; }
+  .h2 { font-size: 28px; letter-spacing: .01em; margin: 0 0 14px; }
+  .lbl { font-size: 20px; margin: 24px 0 8px; }
+  .p38, .p38n, .p42 { font-size: 17px; line-height: 1.5; letter-spacing: .01em; }
+  .sec > p.a + p.a, .sec > .a + .a { margin-top: 14px; }
+
+  /* hero keeps its gradient behind the art and the two lead paragraphs */
+  /* same gradient at the same scale as the art (the art is the top 1520px of the 2492px design gradient), so there is no seam */
+  .sec.hero { margin: 0; padding: 0 0 40px; background: linear-gradient(180deg, #006dff 0%, #2a93f5 24%, #5fbeda 45%, #a9f2c9 62%, #e6fcef 80%, #f3fef7 100%) top / 100% calc(100vw * 2492 / 1920) no-repeat, #f3fef7; }
+  .lead { font-size: 24px; line-height: 1.3; padding: 0 20px; margin-top: 18px !important; }
+  .pill { margin: 28px 20px 0 !important; padding: 8px 18px; border-width: 2px; border-radius: 40px; font-size: 15px; }
+  .about { font-size: 21px; text-align: left; }
+
+  /* wide graphics with small text: let them scroll sideways instead of shrinking to nothing */
+  .scroll { overflow-x: auto; margin: 20px -20px 0; padding: 0 20px 6px; scrollbar-width: thin; }
+  .scroll > img { width: auto; min-width: 760px; max-width: none; height: auto; }
+
+  .notes, .notes.two { grid-template-columns: 1fr; row-gap: 0; margin-top: 20px; }
+  .notes li, .notes.two li { min-height: 0; padding: 18px 0 20px; gap: 8px; border-top-width: 1px; }
+  .notes .n { font-size: 18px; }
+  .notes h3 { font-size: 18px; }
+  .notes p { font-size: 15px; line-height: 1.5; }
+
+  .core h2 { font-size: 28px; line-height: 1.2; margin-bottom: 12px; }
+  .core p { font-size: 19px; line-height: 1.45; }
+  .focus { padding-left: 16px; border-left-width: 4px; min-height: 0; }
+
+  /* each screen is followed by what it does */
+  .sec.flow { background: linear-gradient(180deg, #fff 0%, #cfe2f9 48%, #fff 100%); padding-top: 8px; padding-bottom: 8px; }
+  .sec.flow > img.a { margin-top: 36px; border-radius: 10px; box-shadow: 0 10px 28px -16px rgba(2, 44, 198, .45); }
+  .step { gap: 6px; margin-top: 14px; }
+  .step h3 { font-size: 21px; }
+  .step p { font-size: 15px; line-height: 1.5; }
+
+  .iters { grid-template-columns: 1fr; row-gap: 28px; margin-top: 20px; }
+  .iter img { border-radius: 12px; }
+  .iter h3 { font-size: 17px; margin: 12px 0 6px; }
+  .iter p { font-size: 15px; line-height: 1.5; }
+
+  .sg { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 20px; }
+  .sg > .a { width: 100%; }
+  .sg > .wide { grid-column: 1 / -1; }
+  .swatches { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; grid-column: 1 / -1; }
+  .sw { height: 90px; border-radius: 12px; }
+
+  .later h2 { margin-bottom: 16px; }
+  .later ul { grid-template-columns: 1fr; gap: 12px; }
+  .later li { min-height: 0; padding: 18px 18px 20px; border-radius: 18px; gap: 6px; }
+  .later .n { font-size: 13px; }
+  .later h3 { font-size: 18px; }
+  .later p { font-size: 15px; line-height: 1.5; }
+
+  .sec.end { padding: 0; margin-top: 48px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .back { transition: none; } }
 </style>
@@ -130,101 +202,185 @@ h1.a, h2.a, h3.a { white-space: nowrap; }
 
 <div class="wrap">
 <main class="canvas">
-  <div class="sky" aria-hidden="true"></div>
+  <div class="bg hero-bg" aria-hidden="true"></div>
+  <div class="bg flow-bg" aria-hidden="true"></div>
 
-  <!-- ===== Intro ===== -->
-  <header class="sec">
-    <img class="a logo" style="--x:88;--y:64;--w:112" src="assets/work/refo/logo.webp" width="224" height="224" alt="REFO logo">
-    <div class="brand-row" style="display:contents">
-      <h1 class="a t brand" style="--x:88;--y:302;--w:250;--fs:96;--lh:40;--ls:.02em">REFO</h1>
-      <span class="a t brand" style="--x:350;--y:302;--w:21;--fs:96;--lh:40" aria-hidden="true">.</span>
-    </div>
-    <p class="a t md intro" style="--x:392;--y:267;--w:1415;--fs:77;--lh:104;--ls:.02em">Refo is a lending-automation platform that helps banks/fintechs run the whole loan journey with ease</p>
-    <img class="a line" style="--x:391;--y:675;--w:1172" src="assets/work/refo/line.webp" alt="">
-    <div class="chips" style="display:contents">
-      <span class="a chip" style="--x:437;--y:646;--w:224">Onboarding</span>
-      <span class="a chip" style="--x:717;--y:646;--w:364">Document collection</span>
-      <span class="a chip" style="--x:1137;--y:645;--w:260">Policy&nbsp; Checks</span>
-      <span class="a chip" style="--x:1453;--y:645;--w:318">Monitor Approvals</span>
-    </div>
-    <img class="a" style="--x:171;--y:789;--w:1579" src="assets/work/refo/laptop.webp" width="2400" height="1687" alt="REFO dashboard on a laptop, showing cases processed this year and the loan pipeline">
+  <!-- ===== Hero ===== -->
+  <header class="sec hero">
+    <h1 class="sr">REFO: making loan onboarding 3x faster &amp; simpler</h1>
+    <img class="a hero-art" style="--x:0;--y:0;--w:1920" src="assets/work/refo-v2/hero.webp" width="3840" height="3040" alt="REFO's main dashboard on a laptop, with floating cards for 53 current active cases and ₹320 Cr in active case value">
+    <p class="a lead" style="--x:238;--y:1540;--w:1434;text-align:center"><span class="hl">Making REFO’s loan onboarding 3x faster &amp; simpler</span> through an end-to-end application</p>
+    <p class="a pill" style="--x:86;--y:2020;--w:203">About Refo</p>
+    <p class="a lead about" style="--x:400;--y:2014;--w:1434"><span class="hl">Refo is a B2B fintech technology company</span> that provides software infrastructure to banks, NBFCs and fintech companies so they can launch, manage and scale digital lending and credit products.</p>
   </header>
 
-  <!-- ===== Task ===== -->
-  <section class="sec" aria-labelledby="task-h">
-    <h2 id="task-h" class="a t sb h-big" style="--x:418;--y:1991;--w:1310;--fs:77;--lh:104;--ls:.02em">Task</h2>
-    <p class="a t rg" style="--x:418;--y:2150;--w:1356;--fs:42;--lh:57;--ls:.02em">Build a clean, guided dashboard for Refo that turns complex loan approvals into a simple digital journey, reduces errors, and delivers accurate decisions.</p>
-    <div class="row two">
-      <img class="a" style="--x:151;--y:2374;--w:791" src="assets/work/refo/sq1.webp" width="1582" height="1582" alt="REFO logo mark on a green-to-blue gradient" loading="lazy">
-      <img class="a" style="--x:1001;--y:2374;--w:791" src="assets/work/refo/sq2.webp" width="1582" height="1582" alt="REFO app icon on a phone" loading="lazy">
+  <!-- ===== A little context ===== -->
+  <section class="sec" aria-labelledby="ctx-h">
+    <h2 id="ctx-h" class="a h2" style="--x:72;--y:2652;--w:700">A little context</h2>
+    <h3 class="a lbl" style="--x:72;--y:2778;--w:1685">The Challenge</h3>
+    <p class="a p38" style="--x:72;--y:2842;--w:1706">The existing lending process involves multiple stakeholders, extensive data entry, document verification, risk assessments, and approval checkpoints. Managing these activities across different teams can created complexity, information gaps, manual errors, and processing delays.</p>
+    <h3 class="a lbl" style="--x:72;--y:3085;--w:1658">Goal</h3>
+    <p class="a p38" style="--x:72;--y:3149;--w:1658">The challenge was to simplify this complex workflow by designing dashboards and move loan applications smoothly from initiation to final disbursement.</p>
+    <h3 class="a lbl" style="--x:72;--y:3339;--w:1658">My role &amp; team</h3>
+    <p class="a p38" style="--x:72;--y:3403;--w:1658">I worked as a Product Designer alongside a senior designer over three months. I focused on the Relationship Manager’s onboarding flow, from the main dashboard to the last application step.</p>
+  </section>
+
+  <!-- ===== The people behind the loan process ===== -->
+  <section class="sec" aria-labelledby="ppl-h">
+    <h2 id="ppl-h" class="a h2" style="--x:72;--y:3669;--w:1100">The people behind loan process</h2>
+    <div class="a scroll" style="--x:0;--y:3794;--w:1920">
+      <img src="assets/work/refo-v2/roles.webp" width="2879" height="1440" style="width:100%;height:auto" alt="The four teams a loan passes through: RM (application initiation, captures customer and loan details once), Underwriter (credit assessment, bureau, banking, GST and financials in one view), RCU (risk verification, documents and flagged risks side by side) and Disbursement (fund release, what is ready to release and what is pending)" loading="lazy">
     </div>
   </section>
 
-  <!-- ===== Data ===== -->
-  <section class="sec" aria-label="Integrations">
-    <p class="a t rg" style="--x:427;--y:3336;--w:1360;--fs:42;--lh:57;--ls:.02em">Refo can fetch data seamlessly from places like Databases &amp; Warehouses, Cloud storage &amp; files, analyse it and help in&nbsp; building&nbsp; Robust integrations &amp; data infrastructure</p>
-    <img class="a" style="--x:215;--y:3632;--w:1490" src="assets/work/refo/dash.webp" width="2400" height="1472" alt="Company credit overview for a borrower: score, CMR, balances and facilities" loading="lazy">
+  <!-- ===== Where the process was slowing down ===== -->
+  <section class="sec" aria-labelledby="slow-h">
+    <h2 id="slow-h" class="a h2" style="--x:78;--y:4914;--w:1736">Where the process was slowing down</h2>
+    <p class="a p38n" style="--x:78;--y:5015;--w:1736">A single loan passes through four teams before any money is released. Looking at how cases moved between them ,issues kept coming up.</p>
+    <div class="a scroll" style="--x:50;--y:5173;--w:1832">
+      <img src="assets/work/refo-v2/problems.webp" width="1832" height="1280" style="width:100%;height:auto" alt="Four problems: the same borrower details were filled repeatedly, documents like bank statements, GST and ITRs were collected by hand, each team only saw its own part of the picture, and queries and approvals got lost across places" loading="lazy">
+    </div>
+  </section>
+
+  <!-- ===== Issues we heard from the lenders ===== -->
+  <section class="sec" aria-labelledby="lend-h">
+    <h2 id="lend-h" class="a lbl" style="--x:72;--y:6573;--w:1659">Issues we heard from the lenders</h2>
+    <p class="a p38n" style="--x:72;--y:6645;--w:1659">The team at a leading Indian NBFC reviewed our early designs and shared a detailed list of feedback. Below are the recurring themes, grouped from their notes rather than quoted word for word.</p>
+    <ol class="a notes" style="--x:72;--y:6914;--w:1658">
+      <li><p class="n">01</p><p>RMs work across branches and roles. They need to pick the right branch and switch roles easily.</p></li>
+      <li><p class="n">02</p><p>Co-applicants should come from the company’s own directors, along with their relationship to the borrower.</p></li>
+      <li><p class="n">03</p><p>The RCU team is missing. They verify every document before the underwriter sees it.</p></li>
+      <li><p class="n">04</p><p>Covenants set by the underwriter should carry through to post sanction.</p></li>
+      <li><p class="n">05</p><p>Collect the processing fee before starting disbursement.</p></li>
+      <li><p class="n">06</p><p>Deviations should be approved in one place, not spread across screens.</p></li>
+    </ol>
+  </section>
+
+  <!-- ===== Core problem statement ===== -->
+  <section class="sec" aria-labelledby="core-h">
+    <div class="a core" style="--x:72;--y:7586;--w:1586">
+      <h2 id="core-h">Core problem statement</h2>
+      <p><span>“Help Relationship Managers move a loan application from first details to disbursement in one place,</span> without retyping details or chasing other teams.”</p>
+    </div>
+    <p class="a p42 focus" style="--x:72;--y:7922;--w:1723">I focused on designing a structured and intuitive onboarding experience for REFO's Relationship Managers. The flow guides them through borrower information, business details, loan requirements and document collection, making a complex application process easier to navigate.</p>
+    <div class="duo">
+      <img class="a" style="--x:72;--y:8275;--w:824" src="assets/work/refo-v2/logo-tile.webp" width="824" height="824" alt="The REFO logo on a green-to-blue gradient" loading="lazy">
+      <img class="a" style="--x:965;--y:8275;--w:824" src="assets/work/refo-v2/phone-icon.webp" width="824" height="824" alt="The REFO app icon on a phone home screen" loading="lazy">
+    </div>
+  </section>
+
+  <!-- ===== Main dashboard ===== -->
+  <section class="sec" aria-label="Main dashboard">
+    <p class="a p42" style="--x:72;--y:9259;--w:1731;font-weight:500;line-height:calc(64 * var(--u))">Onboarding and applicant details involves 7 smaller steps after onboarding - from applicant details to storing details about collateral details and</p>
+    <img class="a" style="--x:0;--y:9518;--w:1920" src="assets/work/refo-v2/dashboard.webp" width="2880" height="2340" alt="REFO's main dashboard on a desktop monitor: a greeting with cases processed this year, current active cases, active cases value, case ageing, and the list of cases" loading="lazy">
+  </section>
+
+  <!-- ===== The seven application steps ===== -->
+  <section class="sec flow" aria-label="The seven application steps">
+    <img class="a arc" style="--x:1209;--y:11802;--w:383" src="assets/work/refo-v2/arc-1.svg" width="383" height="742" alt="">
+    <img class="a arc" style="--x:407.027;--y:12905.8;--w:298" src="assets/work/refo-v2/arc-2.svg" width="298" height="523" alt="">
+    <img class="a arc" style="--x:1207.8;--y:13889.1;--w:329" src="assets/work/refo-v2/arc-3.svg" width="329" height="740" alt="">
+    <img class="a arc" style="--x:385.656;--y:14992.6;--w:316" src="assets/work/refo-v2/arc-4.svg" width="316" height="864" alt="">
+    <img class="a arc" style="--x:1207.8;--y:16289.1;--w:318" src="assets/work/refo-v2/arc-5.svg" width="318" height="767" alt="">
+    <img class="a arc" style="--x:373.086;--y:17392.6;--w:329" src="assets/work/refo-v2/arc-6.svg" width="329" height="837" alt="">
+
+    <img class="a" style="--x:92;--y:11329;--w:1122" src="assets/work/refo-v2/s1-borrower.webp" width="2244" height="2030" alt="Borrower details screen: company details, directors and shareholders, authorised signatories and the primary address" loading="lazy">
+    <div class="a step" style="--x:1273;--y:11530;--w:601"><h3>Borrower details</h3><p>Capture borrower and business information, including company details, directors, shareholders and authorised signatories.</p></div>
+
+    <img class="a" style="--x:698;--y:12534;--w:1122" src="assets/work/refo-v2/s2-loan.webp" width="2244" height="1322" alt="Loan details screen: requested amount, loan type, tenure and purpose of loan" loading="lazy">
+    <div class="a step" style="--x:91;--y:12677;--w:525"><h3>Loan details</h3><p>Define loan requirements by specifying the requested amount, loan type, tenure and loan purpose.</p></div>
+
+    <img class="a" style="--x:92.75;--y:13421.75;--w:1120.5" src="assets/work/refo-v2/s3-abfl.webp" width="2241" height="1319" alt="ABFL specific screen: line of business, region, MSME status and other lender details" loading="lazy">
+    <div class="a step" style="--x:1271;--y:13620;--w:515"><h3>ABFL Specific</h3><p>Enter lender-specific information such as line of business, region, MSME status and other details.</p></div>
+
+    <img class="a" style="--x:700;--y:14626;--w:1112" src="assets/work/refo-v2/s4-financial.webp" width="2224" height="1302" alt="Financial data screen: bank statements, GST statements and ITRs with upload status" loading="lazy">
+    <div class="a step" style="--x:91;--y:14785;--w:501"><h3>Financial Data</h3><p>Collect financial information through bank statements, GST records, ITRs and financial statements.</p></div>
+
+    <img class="a" style="--x:97;--y:15826;--w:1112" src="assets/work/refo-v2/s5-exposure.webp" width="2224" height="1302" alt="Exposure and rating screen: existing loans with other lenders and credit ratings" loading="lazy">
+    <div class="a step" style="--x:1271;--y:16022;--w:532"><h3>Exposure and Rating</h3><p>Record the borrower’s existing loans with other lenders, including outstanding amounts, facility types and credit ratings.</p></div>
+
+    <img class="a" style="--x:700;--y:17026;--w:1112" src="assets/work/refo-v2/s6-collateral.webp" width="2224" height="1302" alt="Collateral details screen: property details, address and insurance" loading="lazy">
+    <div class="a step" style="--x:91;--y:17185;--w:525"><h3>Collateral Details</h3><p>Add property details such as type, value and location, along with property insurance and its validity.</p></div>
+
+    <img class="a" style="--x:97;--y:18078;--w:1112" src="assets/work/refo-v2/s7-documents.webp" width="2224" height="1302" alt="Additional documents screen: approval mail, PDCs, DPN and acceptance letters with received status" loading="lazy">
+    <div class="a step" style="--x:1271;--y:18274;--w:538"><h3>Additional Documents</h3><p>Upload lender-required documents like approval mail, PDCs, DPN and acceptance letters, and track what has been received.</p></div>
+  </section>
+
+  <!-- ===== Exploring iterations ===== -->
+  <section class="sec" aria-labelledby="it-h">
+    <h2 id="it-h" class="a h2" style="--x:71;--y:19095;--w:1738">Exploring iterations</h2>
+    <p class="a p38n" style="--x:71;--y:19196;--w:1732">The structure of the form stayed the same across versions. Most of our iterations were about how it looked and how well it matched Refo’s brand look and feel .</p>
+    <div class="a iters" style="--x:72;--y:19399;--w:1735">
+      <figure class="iter" style="margin:0">
+        <img src="assets/work/refo-v2/iter-old.webp" width="1618" height="1102" alt="First version of the borrower details form with a solid blue header" loading="lazy">
+        <h3>❌&nbsp; Solid blue header and a plain step list</h3>
+        <p>Our first version used a solid blue banner with a chevron pattern on every form. It did not feel like Refo, so we moved away from it.</p>
+      </figure>
+      <figure class="iter" style="margin:0">
+        <img src="assets/work/refo-v2/iter-new.webp" width="1610" height="1102" alt="Final version of the borrower details form with a light gradient header and a progress stepper" loading="lazy">
+        <h3>✅&nbsp; Light gradient and a progress stepper</h3>
+        <p>The final version uses a soft gradient with Refo’s green stripes, so every step of the form sits in line with the brand.</p>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ===== Small details ===== -->
+  <section class="sec" aria-labelledby="sd-h">
+    <h2 id="sd-h" class="a lbl" style="--x:74;--y:20235;--w:1658">Small details that made the flow easier</h2>
+    <ol class="a notes two" style="--x:74;--y:20339;--w:1658">
+      <li><p class="n">01</p><h3>PAN fills in the rest</h3><p>Entering the business PAN pulls in the company name, GST number and CIN, so the RM types less.</p></li>
+      <li><p class="n">02</p><h3>Spotting existing borrowers</h3><p>If the PAN already exists in the system, the RM is asked to link to that borrower instead of creating a duplicate.</p></li>
+      <li style="min-height:calc(285 * var(--u))"><p class="n">03</p><h3>Directors become co-applicants in one click</h3><p>Directors and authorised signatories are listed from company records, with a ‘Make Co-Applicant’ button next to each.</p></li>
+      <li style="min-height:calc(285 * var(--u))"><p class="n">04</p><h3>Queries and deviations on every screen</h3><p>A side panel lets any team raise, discuss and close a query without leaving the case.</p></li>
+    </ol>
   </section>
 
   <!-- ===== Style guide ===== -->
   <section class="sec" aria-labelledby="sg-h">
-    <h2 id="sg-h" class="a t sb h-mid" style="--x:86;--y:4717;--w:400;--fs:60;--lh:81;--ls:.02em">Style Guide</h2>
-    <div class="row">
-      <img class="a" style="--x:88;--y:4878;--w:801" src="assets/work/refo/sg1.webp" width="1602" height="2062" alt="3D illustration of growth charts in REFO blue" loading="lazy">
-    </div>
-    <div class="row two">
-      <img class="a" style="--x:917;--y:4878;--w:565" src="assets/work/refo/sg-logo.webp" width="1130" height="604" alt="REFO wordmark" loading="lazy">
-      <img class="a" style="--x:1521;--y:4878;--w:275" src="assets/work/refo/sg-icon.webp" width="550" height="604" alt="REFO icon" loading="lazy">
-    </div>
-    <div class="row">
-      <img class="a" style="--x:921;--y:5204;--w:871" src="assets/work/refo/sg-type.webp" width="1742" height="744" alt="Typeface: General Sans in Regular, Medium and Semi Bold" loading="lazy">
-    </div>
-    <div class="swatches" style="display:contents" role="list" aria-label="Colour palette">
-      <div class="a sw" role="listitem" aria-label="Blue #006DFF" style="--x:921;--y:5608;--w:162;background:#006dff"></div>
-      <div class="a sw" role="listitem" aria-label="Green #70E826" style="--x:1097;--y:5608;--w:162;background:#70e826"></div>
-      <div class="a sw" role="listitem" aria-label="Yellow #FFCC16" style="--x:1273;--y:5606;--w:162;background:#ffcc16"></div>
-      <div class="a sw" role="listitem" aria-label="Light grey #F3F2F2" style="--x:1449;--y:5606;--w:162;background:#f3f2f2"></div>
-      <div class="a sw" role="listitem" aria-label="Charcoal #2F2F2F" style="--x:1625;--y:5608;--w:162;background:#2f2f2f"></div>
+    <h2 id="sg-h" class="a h2" style="--x:71;--y:21095;--w:600">Style Guide</h2>
+    <div class="sg" style="display:contents">
+      <img class="a wide" style="--x:71;--y:21232;--w:801" src="assets/work/refo-v2/sg-illustration.webp" width="801" height="1031" alt="REFO brand illustration: a phone with a rising blue bar chart" loading="lazy">
+      <img class="a" style="--x:908;--y:21228;--w:585" src="assets/work/refo-v2/sg-wordmark.webp" width="1170" height="604" alt="The REFO wordmark" loading="lazy">
+      <img class="a" style="--x:1512;--y:21230;--w:275" src="assets/work/refo-v2/sg-logo.webp" width="550" height="604" alt="The REFO logo mark" loading="lazy">
+      <img class="a wide" style="--x:912;--y:21558;--w:871" src="assets/work/refo-v2/sg-type.webp" width="1742" height="744" alt="Typeface: General Sans in Regular, Medium and Semi Bold" loading="lazy">
+      <div class="swatches" style="display:contents" role="img" aria-label="Brand colours: blue #006DFF, green #70E826, yellow #FFCC16, light grey #F3F2F2 and charcoal #2F2F2F">
+        <span class="a sw" style="--x:912;--y:21962;--w:162;background:#006dff"></span>
+        <span class="a sw" style="--x:1091;--y:21962;--w:162;background:#70e826"></span>
+        <span class="a sw" style="--x:1270;--y:21960;--w:162;background:#ffcc16"></span>
+        <span class="a sw" style="--x:1449;--y:21960;--w:162;background:#f3f2f2"></span>
+        <span class="a sw" style="--x:1628;--y:21960;--w:162;background:#2f2f2f"></span>
+      </div>
     </div>
   </section>
 
-  <!-- ===== Impact ===== -->
-  <section class="sec" aria-label="Impact">
-    <p class="a t rg" style="--x:89;--y:6053;--w:1300;--fs:40;--lh:54">The Faster,&nbsp; Cheaper, Smoother lending automation&nbsp; platform</p>
-    <img class="a" style="--x:84;--y:6132;--w:1710" src="assets/work/refo/stats.webp" width="2400" height="644" alt="3x faster customer onboarding, 30% increase in customer conversions, 60% reduction in tech costs, 50% reduction in backend process TAT" loading="lazy">
-    <div class="row bars">
-      <img class="a" style="--x:88;--y:6612;--w:488" src="assets/work/refo/g1.webp" width="976" height="324" alt="" loading="lazy">
-      <img class="a" style="--x:88;--y:6794;--w:488" src="assets/work/refo/g2.webp" width="976" height="324" alt="" loading="lazy">
-      <img class="a" style="--x:88;--y:6976;--w:488" src="assets/work/refo/g3.webp" width="976" height="324" alt="" loading="lazy">
+  <!-- ===== Platform results ===== -->
+  <section class="sec" aria-labelledby="res-h">
+    <h2 id="res-h" class="a h2" style="--x:80;--y:22423;--w:1110">Refo’s platform results</h2>
+    <p class="a" style="--x:80;--y:22513;--w:1110;font-size:calc(40 * var(--u))">The Faster,&nbsp; Cheaper, Smoother lending automation&nbsp; platform</p>
+    <div class="a scroll" style="--x:76;--y:22599;--w:1710">
+      <img src="assets/work/refo-v2/results.webp" width="2565" height="689" style="width:100%;height:auto" alt="Results: 3x faster customer onboarding speed, 30% increase in customer conversions, 60% reduction in tech costs, 50% reduction in backend process TAT" loading="lazy">
     </div>
-    <div class="row two">
-      <img class="a" style="--x:617;--y:6610;--w:578" src="assets/work/refo/img1.webp" width="1156" height="1072" alt="Business loan sign-up steps: Signup, KYC, Esign" loading="lazy">
-      <img class="a" style="--x:1207;--y:6610;--w:584" src="assets/work/refo/img2.webp" width="1168" height="1072" alt="Sign-up flow builder with verification steps" loading="lazy">
+    <div class="duo trio">
+      <img class="a" style="--x:74;--y:23140;--w:488" src="assets/work/refo-v2/gradients.webp" width="732" height="789" alt="REFO brand gradients" loading="lazy">
+      <img class="a" style="--x:608;--y:23136;--w:578" src="assets/work/refo-v2/shot-a.webp" width="867" height="804" alt="REFO sign-up screen for a business loan" loading="lazy">
+      <img class="a" style="--x:1198;--y:23136;--w:584" src="assets/work/refo-v2/shot-b.webp" width="876" height="804" alt="REFO sign-up flow with KYC and verification steps" loading="lazy">
     </div>
   </section>
 
-  <!-- ===== Designs ===== -->
-  <section class="sec" aria-labelledby="rd-h">
-    <h2 id="rd-h" class="a t sb h-mid" style="--x:85;--y:7268;--w:420;--fs:61;--lh:82">Refo Designs</h2>
-    <img class="a" style="--x:424;--y:7438;--w:1366" src="assets/work/refo/d1.webp" width="2400" height="1370" alt="Borrower details form with a stepped side navigation" loading="lazy">
-    <img class="a connector" style="--x:255;--y:7916;--w:170" src="assets/work/refo/v1.webp" alt="" loading="lazy">
-    <span class="a dot" style="--x:235;--y:8287;--w:54" aria-hidden="true"></span>
-    <p class="a note" style="--x:123;--y:8314;--w:279;height:calc(104*var(--u));padding:calc(20*var(--u)) calc(6*var(--u)) 0 calc(15*var(--u))">Sleek form with a clear step guided onboarding steps&nbsp; to help banks enter their details easily</p>
-    <img class="a" style="--x:123;--y:8594;--w:1366" src="assets/work/refo/d2.webp" width="2400" height="1926" alt="Financial data step: bank, GST and ITR statements with upload status" loading="lazy">
-    <img class="a connector" style="--x:1483;--y:9474;--w:109" src="assets/work/refo/v3.webp" alt="" loading="lazy">
-    <span class="a dot" style="--x:1562;--y:9859;--w:54" aria-hidden="true"></span>
-    <p class="a note" style="--x:1450;--y:9886;--w:279;height:calc(160*var(--u));padding:calc(42*var(--u)) calc(10*var(--u)) 0 calc(11*var(--u))">Easy to view progress and steps ,informing the users how long is the process and step they are on</p>
+  <!-- ===== What I would do differently ===== -->
+  <section class="sec" aria-labelledby="diff-h">
+    <div class="a later" style="--x:76;--y:23828;--w:1658">
+      <h2 id="diff-h" class="h2">What I would do differently next time</h2>
+      <ul>
+        <li><p class="n">01</p><h3>Design for every role from day one</h3><p>We started with the Relationship Manager’s journey and brought in the other teams later. The lender pointed out early on that the RCU team was missing. Mapping every role on day one would have caught that sooner.</p></li>
+        <li><p class="n">02</p><h3>Agree on how we measure success upfront</h3><p>I would decide with the team how we track time per application before we start, so the impact is easier to show and compare.</p></li>
+      </ul>
+    </div>
   </section>
 
-  <!-- ===== Mockups ===== -->
-  <section class="sec" aria-label="REFO in use">
-    <img class="a mock" style="--x:0;--y:10250;--w:1920" src="assets/work/refo/mock.webp" width="2400" height="1800" alt="REFO screens on laptops, arranged in a grid" loading="lazy">
-    <div class="row two">
-      <img class="a" style="--x:41;--y:11782;--w:908" src="assets/work/refo/photo.webp" width="1816" height="1382" alt="A loan officer using REFO on a laptop" loading="lazy">
-      <img class="a" style="--x:973;--y:11781;--w:915" src="assets/work/refo/free.webp" width="1831" height="1388" alt="REFO onboarding on a phone" loading="lazy">
-    </div>
-    <p class="a note-big" style="--x:41;--y:12285;--w:1045;height:calc(140*var(--u));padding:calc(19*var(--u)) calc(40*var(--u)) 0 calc(56*var(--u))">Refo onboarding is omnichannel ,&nbsp; meaning the same journey can run across both&nbsp; on app and on the web. The components can also&nbsp; be embedded in the banks ui</p>
-    <img class="a end" style="--x:0;--y:12567;--w:1913" src="assets/work/refo/end.webp" width="2400" height="1300" alt="Thank you for scrolling long! Don't forget to rate the project." loading="lazy">
+  <!-- ===== Closing collage ===== -->
+  <section class="sec end" aria-label="REFO screens">
+    <img class="a" style="--x:0;--y:24425;--w:1920" src="assets/work/refo-v2/collage.webp" width="1920" height="1462" alt="A tilted collage of REFO's application screens: borrower, loan, collateral and additional documents" loading="lazy">
   </section>
 
 </main>
