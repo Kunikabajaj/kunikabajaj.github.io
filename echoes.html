@@ -17,61 +17,84 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Crect width=%27100%27 height=%27100%27 rx=%2724%27 fill=%27%230d0e4f%27/%3E%3Cpath d=%27M50 14C53 38 62 47 86 50 62 53 53 62 50 86 47 62 38 53 14 50 38 47 47 38 50 14Z%27 fill=%27%23ff5fcf%27/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;500;600;700&family=Figtree:wght@600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Figtree:wght@600&display=swap" rel="stylesheet">
 <style>
 /*
-  Built from the Figma frame "Case study – Echoes" (1440 wide). The page column is 1120px, as in the design,
-  so at 1440 it matches the frame. Text is real text in Public Sans; the component and token visuals are
-  2x renders of those frames from Figma. Phones (< 760px) stack everything, and wide visuals with small
-  text scroll sideways instead of shrinking.
+  Built from the Figma frame "Echoes case study v2 (Geist)" (1440 wide). Content sits in a 1120px column, as in the
+  design, so at 1440 it matches the frame. Text is real text in Geist; the token and component visuals are 2x renders
+  of those frames from Figma. Phones (< 760px) stack everything, and wide visuals with small text scroll sideways.
 */
 :root {
-  --sans: 'Public Sans', system-ui, sans-serif;
+  --sans: 'Geist', system-ui, sans-serif;
   --orange: #f37c20; --orange-deep: #e96c0c;
-  --grey: #525252; --card: #fafafa; --peach: #fff3eb;
+  --ink: #09090b; --muted: #71717a; --grey: #525252;
+  --card: #fafafa; --peach: #fff3eb;
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 body { margin: 0; background: #fff; color: #000; font-family: var(--sans); -webkit-font-smoothing: antialiased; }
 img { display: block; max-width: 100%; height: auto; }
-p, h1, h2, h3, ul { margin: 0; }
+p, h1, h2, h3, ul, ol { margin: 0; }
 
-main { max-width: 1120px; margin: 0 auto; padding: 96px 0 120px; }
-@media (max-width: 1199px) { main { padding-left: 40px; padding-right: 40px; max-width: 1200px; } }
+.col { max-width: 1120px; margin-left: auto; margin-right: auto; }
+main { padding-bottom: 120px; }
 main > * + * { margin-top: 96px; }
+@media (max-width: 1199px) { .col { margin-left: 40px; margin-right: 40px; } }
 
-/* ---------- Type ---------- */
-.eyebrow { font-weight: 500; font-size: 12px; line-height: 16px; color: var(--orange); text-transform: uppercase; }
-h1 { margin-top: 12px; font-weight: 700; font-size: 56px; line-height: 64px; max-width: 1000px; }
-h2 { margin-top: 12px; font-weight: 600; font-size: 32px; line-height: 40px; }
-.body { margin-top: 32px; max-width: 760px; font-weight: 300; font-size: 18px; line-height: 24px; color: var(--grey); }
-.cap { margin-top: 24px; font-weight: 300; font-size: 14px; line-height: 20px; color: var(--grey); }
+/* ---------- Shared type ---------- */
+.pill { display: inline-block; padding: 6px 14px; border: 1px solid #e4e4e7; border-radius: 999px; background: #f4f4f5; font-weight: 500; font-size: 14px; line-height: 18px; color: #3f3f46; }
+.head { text-align: center; }
+.head h2 { max-width: 920px; margin: 20px auto 0; font-weight: 600; font-size: 56px; line-height: 1.1; letter-spacing: -.03em; color: var(--ink); }
+.lead { max-width: 720px; margin: 32px auto 0; text-align: center; font-size: 20px; line-height: 1.5; color: var(--muted); }
+.lead.g24 { margin-top: 24px; }
 .lbl { font-weight: 500; font-size: 12px; line-height: 16px; color: var(--orange); text-transform: uppercase; }
+.cap { margin-top: 24px; font-weight: 300; font-size: 14px; line-height: 20px; color: var(--grey); }
 
-/* ---------- Blocks ---------- */
-.card { background: var(--card); border-radius: 16px; }
-.fig { margin-top: 32px; }
-.fig + .fig, .card + .fig, .fig + .card, .card + .card, .pair + .card, .card + .pair { margin-top: 32px; }
-.body + .fig, .body + .card { margin-top: 32px; }
+/* gaps under the intro and between blocks (32 in most places, 24 in a few, as in the design) */
+.blk { margin-top: 32px; }
+.blk.g24 { margin-top: 24px; }
 
-/* a few gaps in the design are tighter than the usual 32 */
-.g16 { margin-top: 16px !important; }
-.g24 { margin-top: 24px !important; }
-.wide { max-width: 1105px; }
+/* ---------- Hero ---------- */
+.hero { position: relative; z-index: 0; padding-top: 96px; padding-bottom: 24px; }
+.dots {
+  position: absolute; left: 0; right: 0; top: 0; height: 760px; z-index: -1; pointer-events: none;
+  background: radial-gradient(circle, #d4d4d8 1.3px, transparent 1.7px) 0 0 / 28px 28px;
+  -webkit-mask-image: linear-gradient(180deg, #000 20%, transparent 100%); mask-image: linear-gradient(180deg, #000 20%, transparent 100%);
+}
+.hero-top { display: flex; align-items: center; gap: 48px; min-height: 560px; }
+.hero-text { flex: 0 0 572px; }
+.hero h1 { margin-top: 24px; font-weight: 600; font-size: 112px; line-height: 1; letter-spacing: -.04em; color: var(--ink); }
+.hero .sub { margin-top: 24px; font-size: 24px; line-height: 1.4; color: #52525b; }
+.chips { margin-top: 24px; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 10px; }
+.chips li { display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px 7px 10px; border: 1px solid #fbd5b5; border-radius: 999px; background: #fff7f0; font-weight: 500; font-size: 15px; line-height: 20px; color: #3f3f46; }
+.chips svg { width: 18px; height: 18px; flex: none; }
+.hero-art { position: relative; flex: 0 0 500px; height: 560px; }
+.hero-art img { position: absolute; left: -40px; top: 0; width: 540px; max-width: none; }
 
 /* TL;DR */
-.tldr { margin-top: 32px; background: var(--peach); border-radius: 16px; padding: 28px 32px; display: grid; grid-template-columns: repeat(5, 1fr); gap: 24px; }
+.tldr { margin: 64px 0 0; background: var(--peach); border-radius: 16px; padding: 28px 32px; display: grid; grid-template-columns: repeat(5, 1fr); gap: 24px; }
 .tldr dt { font-weight: 500; font-size: 12px; line-height: 16px; color: var(--orange); text-transform: uppercase; }
 .tldr dd { margin: 8px 0 0; font-weight: 600; font-size: 14px; line-height: 20px; }
 
-/* two cards side by side */
-.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 32px; align-items: start; }
-.pair > .card + .card { margin-top: 0; }
+/* ---------- Statements ---------- */
+.statement { max-width: 1040px; margin-left: auto; margin-right: auto; padding: 24px 40px; text-align: center; font-weight: 600; font-size: 44px; line-height: 1.2; letter-spacing: -.025em; color: var(--ink); }
+.statement span { color: #a1a1aa; }
+
+/* ---------- Dark sections ---------- */
+.dark { max-width: 1440px; margin-left: auto; margin-right: auto; padding: 120px 0; border-radius: 48px; background: #09090b; }
+.dark .pill { background: #27272a; border-color: #3f3f46; color: #e4e4e7; }
+.dark .head h2 { color: #fafafa; }
+.dark .lead { color: #a1a1aa; }
+
+/* ---------- Blocks ---------- */
+.card { background: var(--card); border-radius: 16px; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start; }
 .goal { background: var(--peach); border-radius: 16px; padding: 24px 28px; }
-.goal p:last-child { margin-top: 8px; font-weight: 700; font-size: 20px; line-height: 28px; }
+.goal p:last-child { margin-top: 8px; max-width: 308px; font-weight: 700; font-size: 20px; line-height: 28px; }
 
 /* requirements: text beside the nav states */
 .req { display: grid; grid-template-columns: 649px 423px; justify-content: space-between; align-items: start; }
+.req h2 { margin-top: 20px; font-weight: 600; font-size: 40px; line-height: 1.1; letter-spacing: -.03em; color: var(--ink); }
 .req ul { margin-top: 24px; padding: 0; list-style: none; font-weight: 500; font-size: 16px; line-height: 24px; color: var(--grey); }
 .req li { position: relative; padding-left: 20px; }
 .req li + li { margin-top: 2px; }
@@ -80,10 +103,11 @@ h2 { margin-top: 12px; font-weight: 600; font-size: 32px; line-height: 40px; }
 /* a card with a label, a line of text and a visual */
 .note { padding: 32px; }
 .note .txt { margin-top: 20px; font-weight: 500; font-size: 16px; line-height: 24px; }
-.note .txt + img { margin-top: 20px; }
+.note .txt + img, .note .txt + .scroll { margin-top: 20px; }
 
 /* decisions */
 .dec { display: grid; grid-template-columns: 390px 1fr; gap: 40px; padding: 32px; align-items: center; }
+.dec + .dec { margin-top: 32px; }
 .dec .vis { background: #fff; border-radius: 8px; }
 .dec h3 { margin-top: 12px; font-weight: 700; font-size: 20px; line-height: 28px; }
 .dec dl { margin: 12px 0 0; }
@@ -97,17 +121,17 @@ h2 { margin-top: 12px; font-weight: 600; font-size: 32px; line-height: 40px; }
 .doc .notes p:nth-child(even) { margin-top: 16px; font-weight: 500; font-size: 16px; line-height: 24px; }
 
 /* adoption timeline */
-.steps { margin-top: 32px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.steps { padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
 .steps li { list-style: none; background: var(--card); border-radius: 16px; border-top: 4px solid var(--orange-deep); padding: 24px; }
-.steps { padding: 0; }
 .steps h3 { margin-top: 8px; font-weight: 700; font-size: 18px; line-height: 24px; }
 .steps p:last-child { margin-top: 8px; font-weight: 300; font-size: 14px; line-height: 20px; color: var(--grey); }
 
 /* next / learned */
 .next { padding: 28px; }
 .next p:last-child { margin-top: 12px; font-weight: 500; font-size: 16px; line-height: 24px; }
-.thanks { margin-top: 32px; font-size: 20px; line-height: 28px; color: var(--grey); }
-.thanks a { color: var(--orange); text-underline-offset: 3px; }
+.thanks { max-width: 720px; margin: 32px auto 0; text-align: center; font-size: 20px; line-height: 1.5; color: var(--muted); }
+.thanks a { color: inherit; text-underline-offset: 3px; }
+.thanks a:hover { color: var(--orange-deep); }
 
 /* back to the home page (same as the other case studies) */
 .back {
@@ -126,28 +150,44 @@ h2 { margin-top: 12px; font-weight: 600; font-size: 32px; line-height: 40px; }
 
 /* ================= Tablets ================= */
 @media (max-width: 1099px) {
+  .hero-top { flex-direction: column; align-items: flex-start; gap: 16px; min-height: 0; }
+  .hero-text { flex: none; max-width: 640px; }
+  .hero-art { flex: none; width: min(500px, 100%); height: auto; aspect-ratio: 500 / 560; align-self: center; }
+  .hero-art img { left: -8%; width: 108%; }
   .req { grid-template-columns: 1fr minmax(280px, 423px); gap: 32px; }
   .dec { grid-template-columns: minmax(240px, 340px) 1fr; gap: 28px; }
   .doc { grid-template-columns: minmax(240px, 360px) 1fr; gap: 28px; }
   .tldr { grid-template-columns: repeat(3, 1fr); }
+  .head h2 { font-size: 44px; }
+  .statement { font-size: 36px; }
 }
 
 /* ================= Phones ================= */
 @media (max-width: 759px) {
-  main { padding: 84px 20px 72px; }
+  .col { margin-left: 20px; margin-right: 20px; }
+  main { padding-bottom: 72px; }
   main > * + * { margin-top: 64px; }
-  h1 { font-size: 32px; line-height: 38px; }
-  h2 { font-size: 24px; line-height: 30px; }
-  .body { margin-top: 16px; font-size: 16px; line-height: 24px; }
-  .tldr { grid-template-columns: 1fr 1fr; padding: 20px; gap: 18px 16px; margin-top: 24px; }
+  .hero { padding-top: 84px; }
+  .dots { height: 620px; }
+  .hero h1 { margin-top: 18px; font-size: 64px; }
+  .hero .sub { margin-top: 16px; font-size: 19px; }
+  .chips { margin-top: 18px; gap: 8px; }
+  .chips li { font-size: 14px; padding: 5px 12px 5px 8px; }
+  .tldr { grid-template-columns: 1fr 1fr; padding: 20px; gap: 18px 16px; margin-top: 32px; }
   .tldr div:last-child { grid-column: 1 / -1; }
-  .pair, .steps { grid-template-columns: 1fr; gap: 12px; margin-top: 20px; }
+  .head h2 { margin-top: 14px; font-size: 32px; }
+  .lead, .lead.g24, .thanks { margin-top: 16px; font-size: 17px; }
+  .statement { padding: 0 20px; font-size: 28px; }
+  .dark { padding: 64px 0; border-radius: 28px; }
+  .blk, .blk.g24 { margin-top: 20px; }
+  .dec + .dec { margin-top: 20px; }
+  .pair, .steps { grid-template-columns: 1fr; gap: 12px; }
   .goal { padding: 18px 20px; }
   .goal p:last-child { font-size: 18px; line-height: 25px; }
   .req { grid-template-columns: 1fr; gap: 24px; }
+  .req h2 { margin-top: 14px; font-size: 30px; }
   .req ul { margin-top: 16px; font-size: 15px; line-height: 22px; }
   .req li + li { margin-top: 8px; }
-  .fig, .card + .card, .fig + .fig, .card + .fig, .fig + .card, .pair + .card, .card + .pair, .body + .fig, .body + .card { margin-top: 20px; }
   .note { padding: 20px; }
   .note .txt { margin-top: 12px; font-size: 15px; line-height: 22px; }
   .dec, .doc { grid-template-columns: 1fr; gap: 20px; padding: 20px; }
@@ -155,13 +195,10 @@ h2 { margin-top: 12px; font-weight: 600; font-size: 32px; line-height: 40px; }
   .steps li { padding: 18px 20px; }
   .next { padding: 20px; }
   .next p:last-child { font-size: 15px; line-height: 22px; }
-  .thanks { font-size: 17px; line-height: 25px; }
-  .g16, .g24 { margin-top: 16px !important; }
 
   /* wide visuals with small text: scroll sideways instead of shrinking */
   .scroll { overflow-x: auto; margin-left: -20px; margin-right: -20px; padding: 0 20px 6px; scrollbar-width: thin; }
   .scroll > img { width: 720px; max-width: none; }
-  .note .scroll { margin-left: -20px; margin-right: -20px; }
 }
 
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .back { transition: none; } }
@@ -175,35 +212,57 @@ h2 { margin-top: 12px; font-weight: 600; font-size: 32px; line-height: 40px; }
 
 <main>
   <!-- ===== Hero ===== -->
-  <header>
-    <p class="eyebrow">Case study · Design system · 2026</p>
-    <h1>Echoes: the design system I built while designing a prepaid payments app at AndPayments</h1>
-    <dl class="tldr">
-      <div><dt>Role</dt><dd>Product designer on the app. I started Echoes on the side.</dd></div>
-      <div><dt>Timeline</dt><dd>About 3 months, alongside app v1 (still in development)</dd></div>
-      <div><dt>Tools</dt><dd>Figma variables, component properties, auto layout</dd></div>
-      <div><dt>Scope</dt><dd>302 variables in 2 tiers · buttons, bottom nav, radio, modal, avatar</dd></div>
-      <div><dt>Outcome</dt><dd>3 other designers on the team use it</dd></div>
-    </dl>
+  <header class="hero">
+    <div class="dots" aria-hidden="true"></div>
+    <div class="col">
+      <div class="hero-top">
+        <div class="hero-text">
+          <p class="pill">Case study · Design system · 2026</p>
+          <h1>Echoes</h1>
+          <p class="sub">The design system I built while designing a prepaid payments app at AndPayments.</p>
+          <ul class="chips" aria-label="What's in it">
+            <li><svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="7.25" fill="none" stroke="#f37c20" stroke-width="1.5"/><path d="M6.2 9.2l1.9 1.9 3.8-4" fill="none" stroke="#f37c20" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Colour tokens</li>
+            <li><svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="7.25" fill="none" stroke="#f37c20" stroke-width="1.5"/><path d="M6.2 9.2l1.9 1.9 3.8-4" fill="none" stroke="#f37c20" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Typography</li>
+            <li><svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="7.25" fill="none" stroke="#f37c20" stroke-width="1.5"/><path d="M6.2 9.2l1.9 1.9 3.8-4" fill="none" stroke="#f37c20" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Spacing &amp; radius</li>
+            <li><svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="7.25" fill="none" stroke="#f37c20" stroke-width="1.5"/><path d="M6.2 9.2l1.9 1.9 3.8-4" fill="none" stroke="#f37c20" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Buttons</li>
+            <li><svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="7.25" fill="none" stroke="#f37c20" stroke-width="1.5"/><path d="M6.2 9.2l1.9 1.9 3.8-4" fill="none" stroke="#f37c20" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Bottom nav</li>
+            <li><svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="7.25" fill="none" stroke="#f37c20" stroke-width="1.5"/><path d="M6.2 9.2l1.9 1.9 3.8-4" fill="none" stroke="#f37c20" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Modal</li>
+            <li><svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="7.25" fill="none" stroke="#f37c20" stroke-width="1.5"/><path d="M6.2 9.2l1.9 1.9 3.8-4" fill="none" stroke="#f37c20" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Avatar</li>
+            <li><svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="7.25" fill="none" stroke="#f37c20" stroke-width="1.5"/><path d="M6.2 9.2l1.9 1.9 3.8-4" fill="none" stroke="#f37c20" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Documentation</li>
+          </ul>
+        </div>
+        <div class="hero-art">
+          <img src="assets/work/echoes/hero-art.webp?v=1" width="1080" height="1120" alt="Echoes components floating together: a 'Block your card?' modal with No and Yes buttons, two avatars, an orange Pay now button and a green Confirm button">
+        </div>
+      </div>
+      <dl class="tldr">
+        <div><dt>Role</dt><dd>Product designer on the app. I started Echoes on the side.</dd></div>
+        <div><dt>Timeline</dt><dd>About 3 months, alongside app v1 (still in development)</dd></div>
+        <div><dt>Tools</dt><dd>Figma variables, component properties, auto layout</dd></div>
+        <div><dt>Scope</dt><dd>302 variables in 2 tiers · buttons, bottom nav, radio, modal, avatar</dd></div>
+        <div><dt>Outcome</dt><dd>3 other designers on the team use it</dd></div>
+      </dl>
+    </div>
   </header>
 
-  <!-- ===== 01 Why ===== -->
-  <section aria-labelledby="why-h">
-    <p class="eyebrow">01 · Why I built it</p>
-    <h2 id="why-h">Four of us were designing v1, and the basics kept drifting</h2>
-    <p class="body g24">While the app was still in its first version, four of us were designing screens at the same time, and small things started to slip. The orange on one screen wasn't quite the orange on the next, the same heading showed up at two different sizes, and buttons had different heights and corners depending on who drew them. I kept bringing it up in our discussions, then started building the colours and text styles myself, on the side. As each piece was ready, the others started using it.</p>
-    <div class="pair g24">
+  <!-- ===== Why ===== -->
+  <section class="col" aria-labelledby="why-h">
+    <div class="head"><p class="pill">Why I built it</p><h2 id="why-h">Four of us were designing v1, and the basics kept drifting</h2></div>
+    <p class="lead g24">While the app was still in its first version, four of us were designing screens at the same time, and small things started to slip. The orange on one screen wasn't quite the orange on the next, the same heading showed up at two different sizes, and buttons had different heights and corners depending on who drew them. I kept bringing it up in our discussions, then started building the colours and text styles myself, on the side. As each piece was ready, the others started using it.</p>
+    <div class="pair blk g24">
       <div class="goal"><p class="lbl">Goal 1</p><p>Everyone's screens should look like the same app.</p></div>
       <div class="goal"><p class="lbl">Goal 2</p><p>Anything we'd draw twice gets built once, as a component.</p></div>
     </div>
-    <img class="fig g24" src="assets/work/echoes/buttons-row.webp" width="2240" height="248" alt="Four Echoes buttons: Pay now (primary), Add card (secondary), Confirm (success) and Block card (error)">
+    <img class="blk g24" src="assets/work/echoes/buttons-row.webp?v=2" width="2240" height="248" alt="Four Echoes buttons: Pay now (primary), Add card (secondary), Confirm (success) and Block card (error)">
     <p class="cap">Now there's one button, and type, state and size are settings on it.</p>
   </section>
 
-  <!-- ===== 02 Requirements ===== -->
-  <section class="req" aria-labelledby="req-h">
+  <p class="statement">Four designers, one orange. <span>Echoes gave everyone the same place to start.</span></p>
+
+  <!-- ===== Requirements ===== -->
+  <section class="col req" aria-labelledby="req-h">
     <div>
-      <p class="eyebrow">02 · What it had to support</p>
+      <p class="pill">What it had to support</p>
       <h2 id="req-h">A prepaid payments app with five tabs</h2>
       <ul>
         <li>Five main tabs: Home, Cards, Scan, Alerts, Profile</li>
@@ -212,49 +271,49 @@ h2 { margin-top: 12px; font-weight: 600; font-size: 32px; line-height: 40px; }
         <li>Used by me and 3 other designers on the app team</li>
       </ul>
     </div>
-    <img src="assets/work/echoes/nav-states.webp" width="846" height="992" alt="The bottom navigation in five states, one for each active tab: Home, Cards, Scan, Alerts and Profile" loading="lazy">
+    <img src="assets/work/echoes/nav-states.webp?v=2" width="846" height="992" alt="The bottom navigation in five states, one for each active tab: Home, Cards, Scan, Alerts and Profile" loading="lazy">
   </section>
 
-  <!-- ===== 03 Colour ===== -->
-  <section aria-labelledby="colour-h">
-    <p class="eyebrow">03 · Colour architecture</p>
-    <h2 id="colour-h">Two layers of colour, so components never touch a raw hex</h2>
-    <p class="body">Base tokens hold the raw values, like Color/Orange/400. Semantic tokens name a job (text, surface, border or icon) and point at a base token. Components only use the semantic layer, so the other designers pick a role instead of guessing a hex.</p>
-    <div class="fig scroll"><img src="assets/work/echoes/token-chain.webp" width="2240" height="408" alt="Token chain: the base token Color/Orange/400 (#F37C20, the raw value) feeds the semantic token Color/Text/Brand-Primary (brand text and icons), which the Secondary button uses. The button uses the role, never the hex." loading="lazy"></div>
-    <div class="card note">
+  <!-- ===== Colour ===== -->
+  <section class="col" aria-labelledby="colour-h">
+    <div class="head"><p class="pill">Colour architecture</p><h2 id="colour-h">Two layers of colour, so components never touch a raw hex</h2></div>
+    <p class="lead">Base tokens hold the raw values, like Color/Orange/400. Semantic tokens name a job (text, surface, border or icon) and point at a base token. Components only use the semantic layer, so the other designers pick a role instead of guessing a hex.</p>
+    <div class="blk scroll"><img src="assets/work/echoes/token-chain.webp?v=2" width="2240" height="408" alt="Token chain: the base token Color/Orange/400 (#F37C20, the raw value) feeds the semantic token Color/Text/Brand-Primary (brand text and icons), which the Secondary button uses. The button uses the role, never the hex." loading="lazy"></div>
+    <div class="card note blk">
       <p class="lbl">The brand orange had to change</p>
       <p class="txt">The first brand orange was lighter and brighter. With white text on it, it failed WCAG AA contrast in Figma's check (4.5:1 for normal text, 3:1 for large text), so I made the brand colour itself deeper until it passed.</p>
-      <img src="assets/work/echoes/brand-change.webp" width="2112" height="288" alt="Before: a 'Pay ₹1,250' button in the lighter, brighter orange (approximate, recreated). After: the same button in Color/Orange/500, #E96C0C, which Echoes uses today." loading="lazy">
+      <img src="assets/work/echoes/brand-change.webp?v=2" width="2112" height="288" alt="Before: a 'Pay ₹1,250' button in the lighter, brighter orange (approximate, recreated). After: the same button in Color/Orange/500, #E96C0C, which Echoes uses today." loading="lazy">
     </div>
-    <div class="fig scroll"><img src="assets/work/echoes/ramps.webp" width="2240" height="864" alt="Base colours: 142 variables in 11 groups. Ten-step ramps for orange, blue, green, red, yellow, purple, pink and grey." loading="lazy"></div>
-    <div class="fig scroll"><img src="assets/work/echoes/semantic.webp" width="2240" height="640" alt="Semantic roles. Text, 11 roles, such as Brand-Primary, Highlight, Success, Error and Warning. Surface, 16 roles, such as Primary, Tertiary and Brand-Primary-Light. Border, 8 roles, such as Default, Medium and Bold. Icon, 14 roles, such as Primary, Secondary and On-surface-bold." loading="lazy"></div>
+    <div class="blk scroll"><img src="assets/work/echoes/ramps.webp?v=2" width="2240" height="864" alt="Base colours: 142 variables in 11 groups. Ten-step ramps for orange, blue, green, red, yellow, purple, pink and grey." loading="lazy"></div>
+    <div class="blk scroll"><img src="assets/work/echoes/semantic.webp?v=2" width="2240" height="640" alt="Semantic roles. Text, 11 roles, such as Brand-Primary, Highlight, Success, Error and Warning. Surface, 16 roles, such as Primary, Tertiary and Brand-Primary-Light. Border, 8 roles, such as Default, Medium and Bold. Icon, 14 roles, such as Primary, Secondary and On-surface-bold." loading="lazy"></div>
   </section>
 
-  <!-- ===== 04 Spacing & radius ===== -->
-  <section aria-labelledby="space-h">
-    <p class="eyebrow">04 · Spacing &amp; radius</p>
-    <h2 id="space-h">A 4px scale, and radius that grows with size</h2>
-    <p class="body">Spacing goes up in steps of 4, with a few half-steps (2, 6, 10, 14) for the tight gaps inside components. Radius started as one value for everything, but small elements looked too round, so now it grows with the size of the component.</p>
-    <div class="fig scroll"><img src="assets/work/echoes/spacing.webp" width="2240" height="304" alt="The spacing scale: 2, 4, 6, 8, 12, 16, 20, 24, 32, 40, 48, 56 and 64" loading="lazy"></div>
-    <img class="fig" src="assets/work/echoes/radius.webp" width="2240" height="876" alt="Radius table: 1px for components 4 to 8px in size, 2px for 8 to 16px, 4px for 16 to 28px and 8px for 28 to 40px" loading="lazy">
+  <!-- ===== Spacing & radius (dark) ===== -->
+  <section class="dark" aria-labelledby="space-h">
+    <div class="col">
+      <div class="head"><p class="pill">Spacing &amp; radius</p><h2 id="space-h">A 4px scale, and radius that grows with size</h2></div>
+      <p class="lead">Spacing goes up in steps of 4, with a few half-steps (2, 6, 10, 14) for the tight gaps inside components. Radius started as one value for everything, but small elements looked too round, so now it grows with the size of the component.</p>
+      <div class="blk scroll"><img src="assets/work/echoes/spacing.webp?v=2" width="2240" height="304" alt="The spacing scale: 2, 4, 6, 8, 12, 16, 20, 24, 32, 40, 48, 56 and 64" loading="lazy"></div>
+      <img class="blk" src="assets/work/echoes/radius.webp?v=2" width="2240" height="876" alt="Radius table: 1px for components 4 to 8px in size, 2px for 8 to 16px, 4px for 16 to 28px and 8px for 28 to 40px" loading="lazy">
+    </div>
   </section>
 
-  <!-- ===== 05 Type ===== -->
-  <section aria-labelledby="type-h">
-    <p class="eyebrow">05 · Type</p>
-    <h2 id="type-h">Public Sans for words, Momo Trust Sans for money</h2>
-    <p class="body wide">The team had already settled on Public Sans before I started, and it works well for interface text. Amounts were the problem. In a payments app the number is the most important thing on the screen, and in Public Sans it didn't stand out or read as clearly as I wanted. The font for numbers was still open, so I picked Momo Trust Sans for amounts and kept Public Sans for everything else.</p>
-    <div class="fig scroll"><img src="assets/work/echoes/type.webp" width="2240" height="856" alt="Type scale, each style showing 'Send ₹1,250 to Asha': Label L12, Body B14 Medium, Body B16 Regular, Heading H18 Bold, Number N18 Semi-bold, Number N20 Bold, Heading H24 Bold and Heading H32 Semi-bold" loading="lazy"></div>
+  <!-- ===== Type (dark) ===== -->
+  <section class="dark" aria-labelledby="type-h">
+    <div class="col">
+      <div class="head"><p class="pill">Type</p><h2 id="type-h">Public Sans for words, Momo Trust Sans for money</h2></div>
+      <p class="lead">The team had already settled on Public Sans before I started, and it works well for interface text. Amounts were the problem. In a payments app the number is the most important thing on the screen, and in Public Sans it didn't stand out or read as clearly as I wanted. The font for numbers was still open, so I picked Momo Trust Sans for amounts and kept Public Sans for everything else.</p>
+      <div class="blk scroll"><img src="assets/work/echoes/type.webp?v=2" width="2240" height="856" alt="Type scale, each style showing 'Send ₹1,250 to Asha': Label L12, Body B14 Medium, Body B16 Regular, Heading H18 Bold, Number N18 Semi-bold, Number N20 Bold, Heading H24 Bold and Heading H32 Semi-bold" loading="lazy"></div>
+    </div>
   </section>
 
-  <!-- ===== 06 Decisions ===== -->
-  <section aria-labelledby="dec-h">
-    <p class="eyebrow">06 · Decisions</p>
-    <h2 id="dec-h">Three calls that shaped the system</h2>
-    <p class="body">Three decisions, each written the same way: what I chose, what else I looked at, why, and what it cost.</p>
+  <!-- ===== Decisions ===== -->
+  <section class="col" aria-labelledby="dec-h">
+    <div class="head"><p class="pill">Decisions</p><h2 id="dec-h">Three calls that shaped the system</h2></div>
+    <p class="lead">Three decisions, each written the same way: what I chose, what else I looked at, why, and what it cost.</p>
 
-    <article class="card dec fig">
-      <img class="vis" src="assets/work/echoes/d1.webp" width="780" height="364" alt="₹12,480.00 set in Public Sans, already final for the app, and in Momo Trust Sans, my pick for amounts" loading="lazy">
+    <article class="card dec blk">
+      <img class="vis" src="assets/work/echoes/d1.webp?v=2" width="780" height="364" alt="₹12,480.00 set in Public Sans, already final for the app, and in Momo Trust Sans, my pick for amounts" loading="lazy">
       <div>
         <p class="lbl">Decision 01</p>
         <h3>A separate font for money</h3>
@@ -267,7 +326,7 @@ h2 { margin-top: 12px; font-weight: 600; font-size: 32px; line-height: 40px; }
     </article>
 
     <article class="card dec">
-      <img class="vis" src="assets/work/echoes/d2.webp" width="780" height="264" alt="Four squares of growing size with corner radius 1px, 2px, 4px and 8px" loading="lazy">
+      <img class="vis" src="assets/work/echoes/d2.webp?v=2" width="780" height="264" alt="Four squares of growing size with corner radius 1px, 2px, 4px and 8px" loading="lazy">
       <div>
         <p class="lbl">Decision 02</p>
         <h3>Corner radius scales with component size</h3>
@@ -280,7 +339,7 @@ h2 { margin-top: 12px; font-weight: 600; font-size: 32px; line-height: 40px; }
     </article>
 
     <article class="card dec">
-      <img class="vis" src="assets/work/echoes/d3.webp" width="780" height="608" alt="Three buttons: Confirm payment in green (success: the payment goes through), Block card in red (something stops) and Pay now in orange (primary: the main action). 6 types × 5 states × 3 sizes = 78." loading="lazy">
+      <img class="vis" src="assets/work/echoes/d3.webp?v=2" width="780" height="608" alt="Three buttons: Confirm payment in green (success: the payment goes through), Block card in red (something stops) and Pay now in orange (primary: the main action). 6 types × 5 states × 3 sizes = 78." loading="lazy">
       <div>
         <p class="lbl">Decision 03</p>
         <h3>Buttons that say what's happening</h3>
@@ -293,50 +352,46 @@ h2 { margin-top: 12px; font-weight: 600; font-size: 32px; line-height: 40px; }
     </article>
   </section>
 
-  <!-- ===== 07 Button ===== -->
-  <section aria-labelledby="btn-h">
-    <p class="eyebrow">07 · Component in depth: button</p>
-    <h2 id="btn-h">One component, six types, five states, three sizes</h2>
-    <p class="body">Type, state and size are variants. The label and the left and right icons are component properties, so one instance covers every case. Success, warning and error are there for confirming payments, blocking cards and showing live status.</p>
-    <div class="fig scroll"><img src="assets/work/echoes/button-states.webp" width="2240" height="736" alt="Button states for Primary, Medium: Default, Hover, Pressed, Focused and Disabled. Button types: Primary, Secondary, Success, Warning, Error, and Tertiary (Large only)." loading="lazy"></div>
-    <div class="pair">
-      <img src="assets/work/echoes/do.webp" width="1096" height="336" alt="Do: a Pay now primary button next to a Cancel secondary button. One primary action per screen; the secondary supports it." loading="lazy">
-      <img src="assets/work/echoes/dont.webp" width="1096" height="336" alt="Don't: Pay now and Cancel both as primary buttons. Two primary buttons compete for attention." loading="lazy">
+  <!-- ===== Button ===== -->
+  <section class="col" aria-labelledby="btn-h">
+    <div class="head"><p class="pill">Button</p><h2 id="btn-h">One component, six types, five states, three sizes</h2></div>
+    <p class="lead">Type, state and size are variants. The label and the left and right icons are component properties, so one instance covers every case. Success, warning and error are there for confirming payments, blocking cards and showing live status.</p>
+    <div class="blk scroll"><img src="assets/work/echoes/button-states.webp?v=2" width="2240" height="768" alt="Button states for Primary, Medium: Default, Hover, Pressed, Focused and Disabled. Button types: Primary, Secondary, Success, Warning, Error, and Tertiary (Large only)." loading="lazy"></div>
+    <div class="pair blk">
+      <img src="assets/work/echoes/do.webp?v=2" width="1096" height="336" alt="Do: a Pay now primary button next to a Cancel secondary button. One primary action per screen; the secondary supports it." loading="lazy">
+      <img src="assets/work/echoes/dont.webp?v=2" width="1096" height="336" alt="Don't: Pay now and Cancel both as primary buttons. Two primary buttons compete for attention." loading="lazy">
     </div>
   </section>
 
-  <!-- ===== 08 Bottom nav ===== -->
-  <section aria-labelledby="nav-h">
-    <p class="eyebrow">08 · Component in depth: bottom navigation</p>
-    <h2 id="nav-h">Active state: filled icon plus brand orange</h2>
-    <p class="body">Five tabs, one variant per active tab. Inactive tabs use outline icons. The active tab gets a filled icon and the brand orange, so you can tell which tab you're on even without the colour.</p>
-    <img class="fig" src="assets/work/echoes/nav-showcase.webp" width="2240" height="512" alt="The bottom navigation with Scan active: a filled orange Scan icon among outline icons for Home, Cards, Alerts and Profile" loading="lazy">
+  <!-- ===== Bottom nav ===== -->
+  <section class="col" aria-labelledby="nav-h">
+    <div class="head"><p class="pill">Bottom navigation</p><h2 id="nav-h">Active state: filled icon plus brand orange</h2></div>
+    <p class="lead">Five tabs, one variant per active tab. Inactive tabs use outline icons. The active tab gets a filled icon and the brand orange, so you can tell which tab you're on even without the colour.</p>
+    <img class="blk" src="assets/work/echoes/nav-showcase.webp?v=2" width="2240" height="512" alt="The bottom navigation with Scan active: a filled orange Scan icon among outline icons for Home, Cards, Alerts and Profile" loading="lazy">
   </section>
 
-  <!-- ===== 09 Modal & avatar ===== -->
-  <section aria-labelledby="more-h">
-    <p class="eyebrow">09 · More components</p>
-    <h2 id="more-h">Modal and avatar</h2>
-    <p class="body g24">Two smaller components the app kept needing. The modal stops you before anything you can't undo, and the avatar shows who's on the other side of a payment.</p>
-    <div class="card note fig">
+  <!-- ===== Modal & avatar ===== -->
+  <section class="col" aria-labelledby="more-h">
+    <div class="head"><p class="pill">More components</p><h2 id="more-h">Modal and avatar</h2></div>
+    <p class="lead g24">Two smaller components the app kept needing. The modal stops you before anything you can't undo, and the avatar shows who's on the other side of a payment.</p>
+    <div class="card note blk g24">
       <p class="lbl">Modal</p>
       <p class="txt">Confirms actions you can't undo, like blocking a card. The heading and the body line can each be turned off, so it covers a full warning, a short note, or a one-line question.</p>
-      <div class="scroll"><img src="assets/work/echoes/modal.webp" width="2112" height="409" alt="Three modal variants: Default with the heading 'Block your card?' and the line 'You won't be able to pay with this card until you unblock it', Sub-heading with only the line, and Heading with only the question. Each has No and Yes buttons." loading="lazy"></div>
+      <div class="scroll"><img src="assets/work/echoes/modal.webp?v=2" width="2112" height="409" alt="Three modal variants: Default with the heading 'Block your card?' and the line 'You won't be able to pay with this card until you unblock it', Sub-heading with only the line, and Heading with only the question. Each has No and Yes buttons." loading="lazy"></div>
     </div>
-    <div class="card note g24">
+    <div class="card note blk g24">
       <p class="lbl">Avatar</p>
       <p class="txt">Shows who you're paying. When there's no photo, it falls back to initials, so a contact never shows up as a blank circle.</p>
-      <img src="assets/work/echoes/avatar.webp" width="782" height="169" style="width:391px" alt="Four avatar variants: Initials with QR, Initials, Photo with QR, and Photo" loading="lazy">
+      <img src="assets/work/echoes/avatar.webp?v=2" width="780" height="169" style="width:390px" alt="Four avatar variants: Initials with QR, Initials, Photo with QR, and Photo" loading="lazy">
     </div>
   </section>
 
-  <!-- ===== 10 Documentation ===== -->
-  <section aria-labelledby="doc-h">
-    <p class="eyebrow">10 · Documentation</p>
-    <h2 id="doc-h">Every foundation page says when to use it</h2>
-    <p class="body">Each colour family starts with a short design note, followed by a table of swatch, token name and hex for every step from 50 to 900.</p>
-    <div class="card doc fig">
-      <img src="assets/work/echoes/doc.webp" width="800" height="217" alt="A thumbnail of the colour documentation pages: one column per colour family, each with a note and a token table" loading="lazy">
+  <!-- ===== Documentation ===== -->
+  <section class="col" aria-labelledby="doc-h">
+    <div class="head"><p class="pill">Documentation</p><h2 id="doc-h">Every foundation page says when to use it</h2></div>
+    <p class="lead">Each colour family starts with a short design note, followed by a table of swatch, token name and hex for every step from 50 to 900.</p>
+    <div class="card doc blk">
+      <img src="assets/work/echoes/doc.webp?v=2" width="800" height="217" alt="A thumbnail of the colour documentation pages: one column per colour family, each with a note and a token table" loading="lazy">
       <div class="notes">
         <p class="lbl">Design note</p><p>What the family is for, in one or two sentences.</p>
         <p class="lbl">Token table</p><p>Swatch, token name and hex for every step, 50 → 900.</p>
@@ -345,23 +400,23 @@ h2 { margin-top: 12px; font-weight: 600; font-size: 32px; line-height: 40px; }
     </div>
   </section>
 
-  <!-- ===== 11 In use ===== -->
-  <section aria-labelledby="use-h">
-    <p class="eyebrow">11 · Echoes in use</p>
-    <h2 id="use-h">The team started using it before the app shipped</h2>
-    <p class="body">Nobody asked for a design system. I started with the pieces that were breaking first, colours and text styles, and the three other designers picked them up as they were ready. Components came next, for the parts I expected we would reuse. The app is still in development, so Echoes is growing with it.</p>
-    <ol class="steps">
+  <p class="statement">A system only works if people use it. <span>Three designers picked Echoes up while the app was still being built.</span></p>
+
+  <!-- ===== In use ===== -->
+  <section class="col" aria-labelledby="use-h">
+    <div class="head"><p class="pill">Echoes in use</p><h2 id="use-h">The team started using it before the app shipped</h2></div>
+    <p class="lead">Nobody asked for a design system. I started with the pieces that were breaking first, colours and text styles, and the three other designers picked them up as they were ready. Components came next, for the parts I expected we would reuse. The app is still in development, so Echoes is growing with it.</p>
+    <ol class="steps blk">
       <li><p class="lbl">First</p><h3>Colours and text styles</h3><p>The pieces that were drifting most. The other designers started using them as they landed.</p></li>
       <li><p class="lbl">Then</p><h3>Components</h3><p>Buttons, bottom navigation and radio buttons: the parts I expected we would reuse.</p></li>
       <li><p class="lbl">Now</p><h3>4 designers, 1 system</h3><p>Me and 3 others design the app with Echoes while it is still in development.</p></li>
     </ol>
   </section>
 
-  <!-- ===== 12 Next ===== -->
-  <section aria-labelledby="next-h">
-    <p class="eyebrow">12 · What v2 needs</p>
-    <h2 id="next-h">What I'd build next, and what I learned</h2>
-    <div class="pair">
+  <!-- ===== Next ===== -->
+  <section class="col" aria-labelledby="next-h">
+    <div class="head"><p class="pill">What v2 needs</p><h2 id="next-h">What I'd build next, and what I learned</h2></div>
+    <div class="pair blk">
       <div class="card next"><p class="lbl">Next</p><p>More components first. Then I want to test the system properly: check that the colours hold up across real screens, find the gaps, and decide what needs tweaking or rebuilding.</p></div>
       <div class="card next"><p class="lbl">Learned</p><p>I'd talk to the team and look at their screens much earlier. Building Echoes showed me that a system designer has to be vocal, with developers as much as with designers.</p></div>
     </div>
