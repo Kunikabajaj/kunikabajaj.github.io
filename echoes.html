@@ -55,20 +55,21 @@ main > * + * { margin-top: 96px; }
 .blk.g24 { margin-top: 24px; }
 
 /* ---------- Hero ---------- */
-.hero { position: relative; z-index: 0; padding-top: 96px; padding-bottom: 24px; overflow-x: clip; }
+.hero { position: relative; z-index: 0; padding-bottom: 24px; overflow-x: clip; }
 .dots {
-  position: absolute; left: 0; right: 0; top: 0; height: 760px; z-index: -1; pointer-events: none;
+  position: absolute; left: 0; right: 0; top: 0; height: 880px; z-index: -1; pointer-events: none;
   background: radial-gradient(circle, #d4d4d8 1.3px, transparent 1.7px) 0 0 / 28px 28px;
   -webkit-mask-image: linear-gradient(180deg, #000 20%, transparent 100%); mask-image: linear-gradient(180deg, #000 20%, transparent 100%);
 }
-.hero-top { display: flex; align-items: flex-start; }
-.hero-text { flex: 0 0 560px; margin-top: 124px; margin-right: -44px; position: relative; z-index: 1; }
+/* the hero is laid out like the 1440 x 880 Figma frame */
+.hero-stage { position: relative; width: 1440px; height: 880px; left: 50%; margin-left: -720px; }
+.hero-text { position: absolute; left: 125px; top: 266px; width: 560px; z-index: 1; }
 .hero h1 { margin-top: 24px; font-weight: 600; font-size: 112px; line-height: 1; letter-spacing: -.04em; color: var(--ink); }
 .hero .sub { margin-top: 24px; font-size: 24px; line-height: 1.4; color: #52525b; }
 .chips { margin-top: 24px; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 10px; }
 .chips li { display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px 7px 10px; border: 1px solid #fbd5b5; border-radius: 999px; background: #fff7f0; font-weight: 500; font-size: 15px; line-height: 20px; color: #3f3f46; }
 .chips svg { width: 18px; height: 18px; flex: none; }
-.hero-art { flex: 0 0 1210px; margin-bottom: -100px; pointer-events: none; }
+.hero-art { position: absolute; left: 646px; top: 157px; width: 794px; pointer-events: none; }
 .hero-art img { display: block; width: 100%; height: auto; max-width: none; }
 
 /* TL;DR */
@@ -148,11 +149,15 @@ main > * + * { margin-top: 96px; }
 .back svg { width: 16px; height: 16px; }
 :focus-visible { outline: 3px solid #2f86ff; outline-offset: 3px; }
 
+/* ================= Narrower laptops: stack the hero ================= */
+@media (max-width: 1279px) {
+  .hero-stage { width: auto; height: auto; left: auto; margin: 0 40px; padding-top: 96px; }
+  .hero-text { position: static; width: auto; max-width: 640px; }
+  .hero-art { position: relative; left: auto; top: auto; width: min(794px, calc(100% + 40px)); margin: -40px -40px 0 auto; }
+}
+
 /* ================= Tablets ================= */
 @media (max-width: 1099px) {
-  .hero-top { flex-direction: column; }
-  .hero-text { flex: none; max-width: 640px; margin: 0; }
-  .hero-art { flex: none; width: 150%; margin: 0 0 -12% -10%; }
   .req { grid-template-columns: 1fr minmax(280px, 423px); gap: 32px; }
   .dec { grid-template-columns: minmax(240px, 340px) 1fr; gap: 28px; }
   .doc { grid-template-columns: minmax(240px, 360px) 1fr; gap: 28px; }
@@ -170,7 +175,8 @@ main > * + * { margin-top: 96px; }
   .dots { height: 620px; }
   .hero h1 { margin-top: 18px; font-size: 64px; }
   .hero .sub { margin-top: 16px; font-size: 19px; }
-  .hero-art { width: 160%; margin: -2% 0 -13% -5%; }
+  .hero-stage { margin: 0 20px; padding-top: 84px; }
+  .hero-art { width: calc(100% + 20px); margin: 0 -20px 0 auto; }
   .chips { margin-top: 18px; gap: 8px; }
   .chips li { font-size: 14px; padding: 5px 12px 5px 8px; }
   .tldr { grid-template-columns: 1fr 1fr; padding: 20px; gap: 18px 16px; margin-top: 32px; }
@@ -214,8 +220,7 @@ main > * + * { margin-top: 96px; }
   <!-- ===== Hero ===== -->
   <header class="hero">
     <div class="dots" aria-hidden="true"></div>
-    <div class="col">
-      <div class="hero-top">
+    <div class="hero-stage">
         <div class="hero-text">
           <p class="pill">Case study · Design system · 2026</p>
           <h1>Echoes</h1>
@@ -232,9 +237,10 @@ main > * + * { margin-top: 96px; }
           </ul>
         </div>
         <div class="hero-art">
-          <img src="assets/work/echoes/hero-art.webp?v=2" width="2419" height="1784" alt="The app home screen built with Echoes in a phone: a greeting, search, the ₹1,000.00 gift wallet balance, four quick actions and the bottom nav, beside cards of Pay now, Confirm and Block card buttons and Blue, Red and Orange 500 colour swatches">
+          <img src="assets/work/echoes/hero-art.webp?v=4" width="1588" height="1446" alt="The app home screen built with Echoes in a phone: a greeting, search, the ₹1,000.00 gift wallet balance, four quick actions and the bottom nav, beside cards of Pay now, Confirm and Block card buttons and Blue, Red and Orange 500 colour swatches">
         </div>
-      </div>
+    </div>
+    <div class="col">
       <dl class="tldr">
         <div><dt>Role</dt><dd>Product designer on the app. I started Echoes on the side.</dd></div>
         <div><dt>Timeline</dt><dd>About 3 months, alongside app v1 (still in development)</dd></div>
