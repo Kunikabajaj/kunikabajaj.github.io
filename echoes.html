@@ -55,24 +55,24 @@ main > * + * { margin-top: 96px; }
 .blk.g24 { margin-top: 24px; }
 
 /* ---------- Hero ---------- */
-.hero { position: relative; z-index: 0; padding-top: 96px; padding-bottom: 24px; }
+.hero { position: relative; z-index: 0; padding-top: 96px; padding-bottom: 24px; overflow-x: clip; }
 .dots {
   position: absolute; left: 0; right: 0; top: 0; height: 760px; z-index: -1; pointer-events: none;
   background: radial-gradient(circle, #d4d4d8 1.3px, transparent 1.7px) 0 0 / 28px 28px;
   -webkit-mask-image: linear-gradient(180deg, #000 20%, transparent 100%); mask-image: linear-gradient(180deg, #000 20%, transparent 100%);
 }
-.hero-top { display: flex; align-items: center; gap: 48px; min-height: 560px; }
-.hero-text { flex: 0 0 572px; }
+.hero-top { display: flex; align-items: flex-start; }
+.hero-text { flex: 0 0 560px; margin-top: 124px; margin-right: -44px; position: relative; z-index: 1; }
 .hero h1 { margin-top: 24px; font-weight: 600; font-size: 112px; line-height: 1; letter-spacing: -.04em; color: var(--ink); }
 .hero .sub { margin-top: 24px; font-size: 24px; line-height: 1.4; color: #52525b; }
 .chips { margin-top: 24px; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 10px; }
 .chips li { display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px 7px 10px; border: 1px solid #fbd5b5; border-radius: 999px; background: #fff7f0; font-weight: 500; font-size: 15px; line-height: 20px; color: #3f3f46; }
 .chips svg { width: 18px; height: 18px; flex: none; }
-.hero-art { position: relative; flex: 0 0 500px; height: 560px; }
-.hero-art img { position: absolute; left: -40px; top: 0; width: 540px; max-width: none; }
+.hero-art { flex: 0 0 1210px; margin-bottom: -100px; pointer-events: none; }
+.hero-art img { display: block; width: 100%; height: auto; max-width: none; }
 
 /* TL;DR */
-.tldr { margin: 64px 0 0; background: var(--peach); border-radius: 16px; padding: 28px 32px; display: grid; grid-template-columns: repeat(5, 1fr); gap: 24px; }
+.tldr { position: relative; margin: 64px 0 0; background: var(--peach); border-radius: 16px; padding: 28px 32px; display: grid; grid-template-columns: repeat(5, 1fr); gap: 24px; }
 .tldr dt { font-weight: 500; font-size: 12px; line-height: 16px; color: var(--orange); text-transform: uppercase; }
 .tldr dd { margin: 8px 0 0; font-weight: 600; font-size: 14px; line-height: 20px; }
 
@@ -150,10 +150,9 @@ main > * + * { margin-top: 96px; }
 
 /* ================= Tablets ================= */
 @media (max-width: 1099px) {
-  .hero-top { flex-direction: column; align-items: flex-start; gap: 16px; min-height: 0; }
-  .hero-text { flex: none; max-width: 640px; }
-  .hero-art { flex: none; width: min(500px, 100%); height: auto; aspect-ratio: 500 / 560; align-self: center; }
-  .hero-art img { left: -8%; width: 108%; }
+  .hero-top { flex-direction: column; }
+  .hero-text { flex: none; max-width: 640px; margin: 0; }
+  .hero-art { flex: none; width: 150%; margin: 0 0 -12% -10%; }
   .req { grid-template-columns: 1fr minmax(280px, 423px); gap: 32px; }
   .dec { grid-template-columns: minmax(240px, 340px) 1fr; gap: 28px; }
   .doc { grid-template-columns: minmax(240px, 360px) 1fr; gap: 28px; }
@@ -171,6 +170,7 @@ main > * + * { margin-top: 96px; }
   .dots { height: 620px; }
   .hero h1 { margin-top: 18px; font-size: 64px; }
   .hero .sub { margin-top: 16px; font-size: 19px; }
+  .hero-art { width: 160%; margin: -2% 0 -13% -5%; }
   .chips { margin-top: 18px; gap: 8px; }
   .chips li { font-size: 14px; padding: 5px 12px 5px 8px; }
   .tldr { grid-template-columns: 1fr 1fr; padding: 20px; gap: 18px 16px; margin-top: 32px; }
@@ -232,7 +232,7 @@ main > * + * { margin-top: 96px; }
           </ul>
         </div>
         <div class="hero-art">
-          <img src="assets/work/echoes/hero-art.webp?v=1" width="1080" height="1120" alt="Echoes components floating together: a 'Block your card?' modal with No and Yes buttons, two avatars, an orange Pay now button and a green Confirm button">
+          <img src="assets/work/echoes/hero-art.webp?v=2" width="2419" height="1784" alt="The app home screen built with Echoes in a phone: a greeting, search, the ₹1,000.00 gift wallet balance, four quick actions and the bottom nav, beside cards of Pay now, Confirm and Block card buttons and Blue, Red and Orange 500 colour swatches">
         </div>
       </div>
       <dl class="tldr">
