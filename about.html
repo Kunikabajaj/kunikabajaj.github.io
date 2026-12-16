@@ -88,12 +88,12 @@ a { color: inherit; }
 /* Right side of the nav: plain white text links, no pill */
 .nav-right { display: flex; align-items: center; gap: clamp(18px, 2.4vw, 32px); }
 .nav-text { color: #fff; font-weight: 600; font-size: 15px; text-decoration: none; text-shadow: 0 1px 10px rgba(4, 4, 40, .45); }
-/* the smallest phones: keep the name and both links on one line */
+/* phones: keep the name and all three links on one line */
 .brand, .nav-text { white-space: nowrap; }
-@media (max-width: 360px) {
-  .nav { gap: 10px; }
+@media (max-width: 430px) {
+  .nav { gap: 6px; }
   .brand { font-size: 13px; padding: 8px 12px; gap: 6px; }
-  .nav-right { gap: 12px; }
+  .nav-right { gap: 9px; }
   .nav-text { font-size: 13px; }
 }
 .nav-text:hover, .nav-text[aria-current] { text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 2px; }
@@ -233,6 +233,7 @@ a { color: inherit; }
     Kunika Bajaj
   </a>
   <div class="nav-right">
+    <a class="nav-text" href="ai-builds.html">AI builds</a>
     <a class="nav-text" href="about.html" aria-current="page">About me</a>
     <a class="nav-text" href="assets/Kunika-Bajaj-Resume.pdf?v=2" target="_blank" rel="noopener">Resume</a>
   </div>
