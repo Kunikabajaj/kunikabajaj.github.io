@@ -1,0 +1,480 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Redesigning PeerUp across 23 journeys · Kunika Bajaj</title>
+<meta name="description" content="How four designers rebuilt PeerUp, an English-speaking practice app with 40 lakh+ downloads, on one design system across 23 journeys and 700+ screens.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Redesigning PeerUp across 23 journeys">
+<meta property="og:description" content="Four designers rebuilt an English-speaking practice app on one design system: 23 journeys, 700+ screens and states.">
+<meta property="og:url" content="https://kunikabajaj.github.io/peerup-redesign.html">
+<meta property="og:image" content="https://kunikabajaj.github.io/assets/work/peerup-redesign/hero.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Crect width=%27100%27 height=%27100%27 rx=%2724%27 fill=%27%230d0e4f%27/%3E%3Cpath d=%27M50 14C53 38 62 47 86 50 62 53 53 62 50 86 47 62 38 53 14 50 38 47 47 38 50 14Z%27 fill=%27%23fff%27/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@6..144,400;6..144,500;6..144,600;6..144,700&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #131216;
+  --soft: #5f5c70;
+  --brand: #7342fa;
+  --panel: #f4f4f6;
+  --tint: #f1edfe;
+  --line: #e6e4ec;
+  --sans: 'Google Sans Flex', 'Figtree', system-ui, sans-serif;
+  --gutter: clamp(20px, 5vw, 64px);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+body { margin: 0; background: #fff; color: var(--ink); font-family: var(--sans); -webkit-font-smoothing: antialiased; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
+
+/* top bar */
+.nav { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  padding: 16px var(--gutter); background: rgba(255,255,255,.88); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+.brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 600; text-decoration: none; font-size: 16px; }
+.brand svg { width: 18px; height: 18px; color: var(--brand); }
+.nav-right { display: flex; gap: 24px; font-size: 15px; }
+.nav-right a { text-decoration: none; color: var(--soft); }
+.nav-right a:hover { color: var(--ink); }
+
+/* layout: side nav + content */
+.layout { display: grid; grid-template-columns: 180px minmax(0, 1089px); gap: 64px; justify-content: center; padding: 56px var(--gutter) 120px; }
+.side { position: sticky; top: 104px; align-self: start; display: flex; flex-direction: column; gap: 10px; font-size: 15px; }
+.side a { text-decoration: none; color: #928fa3; }
+.side a:hover, .side a.on { color: var(--ink); }
+.side .back { color: var(--ink); margin-bottom: 6px; }
+main { min-width: 0; }
+
+/* type */
+.eyebrow { margin: 0 0 12px; font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--brand); }
+h1 { margin: 0; font-size: clamp(36px, 5vw, 60px); line-height: 1.12; font-weight: 600; letter-spacing: -.01em; max-width: 900px; }
+h2 { margin: 0; font-size: clamp(30px, 4vw, 48px); line-height: 1.17; font-weight: 600; letter-spacing: -.01em; max-width: 820px; }
+h3 { margin: 0; font-size: 28px; line-height: 36px; font-weight: 600; }
+p { margin: 0; }
+.body { font-size: 16px; line-height: 24px; color: var(--soft); max-width: 650px; }
+.body + .body { margin-top: 16px; }
+.lead { margin-top: 20px; }
+
+section { margin-top: 110px; }
+section:first-child { margin-top: 0; }
+.group { margin-top: 72px; }
+.group-head { max-width: 650px; display: grid; gap: 12px; margin-bottom: 28px; }
+.group-head .eyebrow { margin: 0; }
+
+/* hero */
+.hero .body { margin-top: 20px; }
+.hero-img { margin-top: 40px; border-radius: 24px; overflow: hidden; }
+.facts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--line); }
+.facts dt { font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: var(--soft); font-weight: 600; }
+.facts dd { margin: 6px 0 0; font-size: 14px; line-height: 20px; font-weight: 500; }
+
+/* archetypes */
+.users { display: grid; gap: 24px; margin-top: 40px; }
+.user { display: grid; grid-template-columns: 240px 1fr; gap: 40px; align-items: center; }
+.user img { border-radius: 16px; background: var(--tint); }
+.user h3 { margin-bottom: 12px; }
+.user blockquote { margin: 20px 0 0; font-size: 20px; line-height: 28px; font-weight: 600; color: var(--brand); max-width: 650px; }
+
+/* problems */
+.problem { display: grid; grid-template-columns: 1fr 260px; gap: 56px; align-items: center; padding: 44px; border-radius: 24px; background: var(--panel); margin-top: 24px; }
+.problem:first-of-type { margin-top: 40px; }
+.problem h3 { margin-bottom: 12px; }
+.problem dl { margin: 24px 0 0; display: grid; gap: 20px; }
+.problem dt { font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--brand); }
+.problem dd { margin: 6px 0 0; font-size: 16px; line-height: 24px; color: var(--soft); }
+
+.hmw { margin-top: 28px; padding: 48px; border-radius: 24px; background: var(--tint); font-size: clamp(24px, 3vw, 40px); line-height: 1.3; font-weight: 500; }
+.hmw strong { color: var(--brand); font-weight: 600; }
+
+/* two-column item rows (goals, lessons, future) */
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 40px; }
+.col { padding: 40px; border-radius: 24px; background: var(--panel); display: grid; gap: 28px; align-content: start; }
+.col .eyebrow { margin: 0; }
+.item h4 { margin: 0 0 8px; font-size: 20px; line-height: 28px; font-weight: 700; }
+.item p { font-size: 16px; line-height: 24px; color: var(--soft); }
+
+/* design system stats */
+.panel-img { border-radius: 24px; overflow: hidden; background: var(--panel); }
+.notes { margin: 20px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px 24px; }
+.notes li { font-size: 14px; line-height: 20px; color: var(--soft); padding-top: 12px; border-top: 1px solid var(--line); }
+
+.closing { margin-top: 110px; padding-top: 40px; border-top: 1px solid var(--line); }
+.foot { margin-top: 64px; display: flex; flex-wrap: wrap; gap: 16px; }
+.btn { display: inline-flex; align-items: center; padding: 14px 22px; border-radius: 999px; background: var(--ink); color: #fff; text-decoration: none; font-weight: 500; font-size: 15px; }
+.btn.ghost { background: transparent; color: var(--ink); border: 1px solid var(--line); }
+
+@media (max-width: 1100px) {
+  .layout { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .side { display: none; }
+}
+@media (max-width: 760px) {
+  .nav-right { gap: 16px; font-size: 14px; }
+  .facts { grid-template-columns: 1fr 1fr; }
+  .user { grid-template-columns: 1fr; gap: 20px; }
+  .user img { max-width: 260px; }
+  .problem { grid-template-columns: 1fr; padding: 28px; gap: 28px; }
+  .problem img { max-width: 240px; margin: 0 auto; }
+  .hmw { padding: 28px; }
+  .cols { grid-template-columns: 1fr; }
+  .col { padding: 28px; }
+  .notes { grid-template-columns: 1fr 1fr; }
+  .panel-img { border-radius: 16px; overflow-x: auto; }
+  .panel-img img { min-width: 640px; }
+}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <a class="brand" href="index.html" aria-label="Kunika Bajaj, home">
+    <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 4C54 34 66 46 96 50 66 54 54 66 50 96 46 66 34 54 4 50 34 46 46 34 50 4Z" fill="currentColor"/></svg>
+    Kunika Bajaj
+  </a>
+  <div class="nav-right">
+    <a href="index.html#work">Work</a>
+    <a href="about.html">About me</a>
+    <a href="assets/Kunika-Bajaj-Resume.pdf?v=2" target="_blank" rel="noopener">Resume</a>
+  </div>
+</header>
+
+<div class="layout">
+  <nav class="side" aria-label="Sections">
+    <a class="back" href="index.html#work" aria-label="Back to work">←</a>
+    <a href="#intro">Introduction</a>
+    <a href="#users">Our users</a>
+    <a href="#problem">Problem</a>
+    <a href="#goals">Goals</a>
+    <a href="#final">Final designs</a>
+    <a href="#learned">What we learned</a>
+    <a href="#future">Future</a>
+    <a href="#graveyard">Design graveyard</a>
+  </nav>
+
+  <main>
+    <section class="hero">
+      <p class="eyebrow">PeerUp · App redesign</p>
+      <h1>Redesigning PeerUp, an English-speaking practice app, across 23 journeys</h1>
+      <p class="body">We rebuilt every journey, from onboarding to debates, quizzes, roleplay and streaks, in an app where learners practise speaking English with AI and real people.</p>
+      <dl class="facts">
+        <div><dt>Timeline</dt><dd>4 months</dd></div>
+        <div><dt>Platform</dt><dd>Android</dd></div>
+        <div><dt>Role</dt><dd>Product Designer with 3 other designers</dd></div>
+        <div><dt>Scope</dt><dd>23 journeys · 700+ screens &amp; states</dd></div>
+      </dl>
+      <img class="hero-img" src="assets/work/peerup-redesign/hero.webp" width="2178" height="1142" alt="Four redesigned PeerUp screens: home with a Practice with Peers card, the AI teacher in onboarding, a peer call, and Words of the Day">
+    </section>
+
+    <section id="intro">
+      <p class="eyebrow">Introduction</p>
+      <h2>A speaking app that had outgrown its first design</h2>
+      <div class="lead">
+        <p class="body">PeerUp helps learners get confident speaking English. The app pairs them with real peers for live calls and with AI characters like Miss Maya for practice, with instant feedback on grammar and vocabulary. It has 40 lakh+ downloads.</p>
+        <p class="body">As the product grew from peer calls into AI teachers, debates, quizzes, roleplay and exercises, each feature had been designed on its own. This redesign rebuilt every journey on one shared system.</p>
+        <p class="body">New modes kept getting added on top of each other, and along the way the app lost the consistency and the small moments of delight that made it feel good to use. We redesigned it to bring both back.</p>
+      </div>
+    </section>
+
+    <section id="users">
+      <p class="eyebrow">Our users</p>
+      <h2>Who we designed for</h2>
+      <div class="lead">
+        <p class="body">Before we started designing, we looked at three sources: Play Store reviews, app data on what learners used and where they dropped off, and what the product team and PMs already knew.</p>
+        <p class="body">We focused on why learners open the app and what it does for them.</p>
+        <p class="body">We defined 3 user archetypes and mapped each one to their jobs-to-be-done.</p>
+      </div>
+      <div class="users">
+        <article class="user">
+          <img src="assets/work/peerup-redesign/u1.webp" width="620" height="620" loading="lazy" alt="3D illustration of a woman in a purple blazer working on a laptop">
+          <div>
+            <h3>The Working Professional</h3>
+            <p class="body">Uses English at work every day but freezes in meetings and on client calls. Practises in short gaps between work, often late in the evening.</p>
+            <blockquote>"When I have a meeting coming up, I want to rehearse speaking out loud, so I can sound confident in front of my team."</blockquote>
+          </div>
+        </article>
+        <article class="user">
+          <img src="assets/work/peerup-redesign/u2.webp" width="620" height="620" loading="lazy" alt="3D illustration of a young man in a purple tie holding a phone and a folder">
+          <div>
+            <h3>The Job Seeker</h3>
+            <p class="body">Preparing for interviews where English is the first filter. Knows the grammar but struggles to answer fluently under pressure.</p>
+            <blockquote>"When I have an interview lined up, I want to practise answering questions with a real person, so I can speak without freezing."</blockquote>
+          </div>
+        </article>
+        <article class="user">
+          <img src="assets/work/peerup-redesign/u3.webp" width="620" height="620" loading="lazy" alt="3D illustration of a student with a backpack looking at her phone">
+          <div>
+            <h3>The Student</h3>
+            <p class="body">In college and aiming for placements or exams like IELTS. Has time to practise and enjoys streaks, leagues and rewards.</p>
+            <blockquote>"When I'm free after class, I want quick daily speaking practice, so I can build fluency before placements and exams."</blockquote>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="problem">
+      <p class="eyebrow">The problem</p>
+      <h2>The app worked, but it felt messy and hard to rely on</h2>
+
+      <article class="problem">
+        <div>
+          <p class="eyebrow">Problem #1</p>
+          <h3>Inconsistent experience</h3>
+          <p class="body">When every journey follows its own rules, learners have to relearn the app on each screen. PeerUp ends up feeling like several apps stitched together.</p>
+          <dl>
+            <div><dt>Example</dt><dd>Each journey was designed on its own. Home uses a game-style display font and gradient cards, while streaks, roleplay and payments use plain flat purple buttons and a different type style.</dd></div>
+            <div><dt>Impact</dt><dd>Trying a new practice mode felt like extra effort, so learners stuck to the few screens they already knew.</dd></div>
+          </dl>
+        </div>
+        <img src="assets/work/peerup-redesign/p1.webp" width="638" height="1312" loading="lazy" alt="The old PeerUp home screen with floating faces and game-style headings">
+      </article>
+
+      <article class="problem">
+        <div>
+          <p class="eyebrow">Problem #2</p>
+          <h3>Brand &amp; product perception</h3>
+          <p class="body">Learners come to PeerUp to sound confident in English. Mismatched visuals and awkward copy made the app look unpolished and harder to trust as a teacher.</p>
+          <dl>
+            <div><dt>Example</dt><dd>Words of the Day, a feature that teaches vocabulary, misspelt its own word as "Collabarate" twice on one screen, under a game-style heading font. A course card elsewhere read "You met someone at the marriage."</dd></div>
+            <div><dt>Impact</dt><dd>If the app can't get its own English right, learners have little reason to trust it with theirs.</dd></div>
+          </dl>
+        </div>
+        <img src="assets/work/peerup-redesign/p2.webp" width="638" height="1312" loading="lazy" alt="The old Words of the Day screen listing Collabarate twice">
+      </article>
+
+      <article class="problem">
+        <div>
+          <p class="eyebrow">Problem #3</p>
+          <h3>Too many taps just to speak</h3>
+          <p class="body">Speaking is the core of PeerUp. Every extra tap before a call is another chance for a nervous learner to give up and close the app.</p>
+          <dl>
+            <div><dt>Example</dt><dd>A reviewer said they had to tap many times to speak and send, which slowed their conversations down.</dd></div>
+            <div><dt>Impact</dt><dd>Fewer learners made it onto a call, and the ones who did found conversations slow.</dd></div>
+          </dl>
+        </div>
+        <img src="assets/work/peerup-redesign/p3.webp" width="638" height="1312" loading="lazy" alt="The old exercise screen with restart, resume and next controls">
+      </article>
+
+      <article class="problem">
+        <div>
+          <p class="eyebrow">Problem #4</p>
+          <h3>Partners leaving mid-call</h3>
+          <p class="body">A call is only useful if both people stay. When a partner drops early, the learner loses the practice they came for.</p>
+          <dl>
+            <div><dt>Example</dt><dd>Reviewers describe partners who cut the call, so a practice session is hit-or-miss.</dd></div>
+            <div><dt>Impact</dt><dd>Learners couldn't count on a full session, which made them less likely to start the next one.</dd></div>
+          </dl>
+        </div>
+        <img src="assets/work/peerup-redesign/p4.webp" width="638" height="1312" loading="lazy" alt="The old call screen asking whether the partner is not speaking">
+      </article>
+
+      <article class="problem">
+        <div>
+          <p class="eyebrow">Problem #5</p>
+          <h3>No one to turn to for help</h3>
+          <p class="body">When something broke or a partner behaved badly, there was nowhere in the app to raise it. Learners were left to sort it out alone.</p>
+          <dl>
+            <div><dt>Example</dt><dd>A reviewer said there was no customer care they could raise a problem with.</dd></div>
+            <div><dt>Impact</dt><dd>Problems ended up as Play Store reviews instead of support requests the team could act on.</dd></div>
+          </dl>
+        </div>
+        <img src="assets/work/peerup-redesign/p5.webp" width="638" height="1312" loading="lazy" alt="The old learn screen with Unit 1 and Unit 2 lessons">
+      </article>
+
+      <div class="group">
+        <p class="eyebrow">Defining the problem</p>
+        <p class="hmw"><strong>How might we</strong> turn PeerUp into one consistent app that gets learners speaking quickly, helps them find other ways to practise, and feels worth trusting?</p>
+      </div>
+    </section>
+
+    <section id="goals">
+      <p class="eyebrow">Goals</p>
+      <h2>What the redesign set out to do</h2>
+      <div class="cols">
+        <div class="col">
+          <p class="eyebrow">Business goals</p>
+          <div class="item"><h4>Keep speaking practice at the centre</h4><p>With debates, quizzes, roleplays and courses added over time, we wanted to bring PeerUp's core back to the front: speaking with real people and AI. We wanted getting on a call to be quick enough to become a habit, and we wanted learners to find the other ways to practise too.</p></div>
+          <div class="item"><h4>Ship features faster</h4><p>Every new practice mode, from debates to quizzes, was designed from scratch. We wanted one component library shared across all journeys, so the team could build the next mode from parts that already exist. That would cut design and build time and keep every screen looking like the same app.</p></div>
+        </div>
+        <div class="col">
+          <p class="eyebrow">User goals</p>
+          <div class="item"><h4>Know what to do next</h4><p>A clear path from home into the right kind of practice.</p></div>
+          <div class="item"><h4>Feel progress</h4><p>Streaks, leagues, rewards and feedback that show improvement.</p></div>
+          <div class="item"><h4>Feel safe and supported on every call</h4><p>Partners who stay for the whole call, and a clear way to report a problem or get help.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="final">
+      <p class="eyebrow">Final designs</p>
+      <h2>Looks new. Still feels like PeerUp.</h2>
+      <p class="body lead">Before the redesign, every journey looked and behaved differently, and speaking practice was buried under everything added over time. Now every journey uses the same design system, and getting onto a call takes one tap. We rebuilt the components, type and icons to change how learners see the brand, and moved speaking back to the centre of the app.</p>
+
+      <div class="group">
+        <div class="group-head">
+          <p class="eyebrow">Foundation</p>
+          <h3>PeerUp Design System</h3>
+          <p class="body">We built one shared library for the whole app: 32 components, 1,512 icons, 242 colour tokens and 30 text styles, all set in Google Sans. Colours come in two layers. Base tokens hold the raw palette, and semantic tokens like text/primary or surface/brand-subtle say where each colour is used. Every one of the 23 journeys was rebuilt from these parts, so a new practice mode now starts from pieces that already exist.</p>
+        </div>
+        <div class="panel-img"><img src="assets/work/peerup-redesign/ds.webp" width="2178" height="1120" loading="lazy" alt="Design system overview: 32 components, 1,512 icons, 242 colour tokens and 30 text styles, with colour swatches, type and sample components"></div>
+      </div>
+
+      <!-- journeys -->
+      <div class="group">
+        <div class="group-head"><p class="eyebrow">Journey 01</p><h3>Onboarding</h3><p class="body">Onboarding used to be a plain form with a small photo in the corner. Now the AI teacher greets you full screen and asks one question at a time, so the first minute already feels like a conversation. Interests are picked from big tiles instead of a list.</p></div>
+        <div class="panel-img"><img src="assets/work/peerup-redesign/c-onboarding.webp" width="2178" height="1237" loading="lazy" alt="Onboarding, before and after"></div>
+        <ul class="notes"><li>The AI teacher leads every step, so it feels personal.</li><li>One question per screen keeps it short.</li><li>Interests as big tiles with icons.</li><li>Same buttons and type as the rest of the app.</li></ul>
+      </div>
+
+      <div class="group">
+        <div class="group-head"><p class="eyebrow">Journey 02</p><h3>Home &amp; calling</h3><p class="body">The old home had a busy grid of floating faces and large AI cards all asking for attention. The new home puts one card on top, Practice with Peers, with a single Start a Call button. The call screen is calmer too, with your partner, their name and the timer in one place.</p></div>
+        <div class="panel-img"><img src="assets/work/peerup-redesign/c-home.webp" width="2178" height="1237" loading="lazy" alt="Home and calling, before and after"></div>
+        <ul class="notes"><li>One main action on home: start a call.</li><li>Peers online as a small stack of faces.</li><li>The AI teacher sits below as a second option.</li><li>The call screen shows who you are talking to and for how long.</li></ul>
+      </div>
+
+      <div class="group">
+        <div class="group-head"><p class="eyebrow">Journey 03</p><h3>AI Teacher</h3><p class="body">Talking to the AI teacher meant reading long captions over a full photo. Now the reply sits in a short card, a clear Tap to Speak button waits at the bottom, and tips only appear when they help.</p></div>
+        <div class="panel-img"><img src="assets/work/peerup-redesign/c-aiteacher.webp" width="2178" height="1237" loading="lazy" alt="AI Teacher, before and after"></div>
+        <ul class="notes"><li>Shorter replies, easier to read while speaking.</li><li>One big Tap to Speak button.</li><li>Tips show up only when needed.</li><li>The header shows who you are talking to.</li></ul>
+      </div>
+
+      <div class="group">
+        <div class="group-head"><p class="eyebrow">Journey 04</p><h3>Feedback after every call</h3><p class="body">After a call, learners got one long block of grammar corrections. We split it into clear cards and added line by line feedback, so each sentence shows what you said, a better way to say it, and why.</p></div>
+        <div class="panel-img"><img src="assets/work/peerup-redesign/c-feedback.webp" width="2178" height="1237" loading="lazy" alt="Feedback after a call, before and after"></div>
+        <ul class="notes"><li>Mistakes in red, fixes in green.</li><li>Line by line view of the whole call.</li><li>Play any line again to hear it.</li><li>One Continue button to move on.</li></ul>
+      </div>
+
+      <div class="group">
+        <div class="group-head"><p class="eyebrow">Journey 05</p><h3>Debates</h3><p class="body">The debate screen squeezed both players, the topic and a red timer together. The new one makes the topic the centre of the screen, labels each side clearly, and ends with a quick rating so we hear how the debate felt.</p></div>
+        <div class="panel-img"><img src="assets/work/peerup-redesign/c-debates.webp" width="2178" height="1237" loading="lazy" alt="Debates, before and after"></div>
+        <ul class="notes"><li>The topic sits in the middle of the screen.</li><li>For and Against labels on each player.</li><li>Thumbs up or down after the debate.</li><li>Reason chips make feedback one tap.</li></ul>
+      </div>
+
+      <div class="group">
+        <div class="group-head"><p class="eyebrow">Journey 06</p><h3>Quizzes</h3><p class="body">Quizzes looked like a form, with a small score and grey answer boxes. Now the question is big, answers are clear rows, both scores sit at the bottom, and a win gets its own celebration screen.</p></div>
+        <div class="panel-img"><img src="assets/work/peerup-redesign/c-quizzes.webp" width="2178" height="1237" loading="lazy" alt="Quizzes, before and after"></div>
+        <ul class="notes"><li>Large question text, quick to read.</li><li>Answer rows with a clear selected state.</li><li>Live score for both players.</li><li>A green You Won screen to finish on.</li></ul>
+      </div>
+
+      <div class="group">
+        <div class="group-head"><p class="eyebrow">Journey 07</p><h3>Learn &amp; lessons</h3><p class="body">The lesson list was a plain vertical timeline. The new path shows each exercise as a step with its own 3D illustration, and finishing one ends on a trophy screen with your call time and trophies earned.</p></div>
+        <div class="panel-img"><img src="assets/work/peerup-redesign/c-learn.webp" width="2178" height="1237" loading="lazy" alt="Learn and lessons, before and after"></div>
+        <ul class="notes"><li>The path shows where you are in the unit.</li><li>Each exercise gets its own illustration.</li><li>A clear Start button for the next step.</li><li>A trophy screen rewards the effort.</li></ul>
+      </div>
+
+      <div class="group">
+        <div class="group-head"><p class="eyebrow">Journey 08</p><h3>Streaks</h3><p class="body">The streak page was mostly a big calendar. We moved the streak count and today's goal to the top, added streak challenges, and gave the flame a 3D look that changes colour as the streak grows.</p></div>
+        <div class="panel-img"><img src="assets/work/peerup-redesign/c-streaks.webp" width="2178" height="1239" loading="lazy" alt="Streaks, before and after"></div>
+        <ul class="notes"><li>The streak number comes first.</li><li>Today's goal with a progress bar.</li><li>A week view instead of a full month.</li><li>Challenges give a reason to come back.</li></ul>
+      </div>
+
+      <div class="group">
+        <div class="group-head"><p class="eyebrow">Journey 09</p><h3>Word of the day</h3><p class="body">Word of the day was a list of words with thin progress bars. The new version has a bold yellow header, numbered words with progress rings, and shows the reward up front: win 100 for using the words in practice.</p></div>
+        <div class="panel-img"><img src="assets/work/peerup-redesign/c-wotd.webp" width="2178" height="1237" loading="lazy" alt="Word of the day, before and after"></div>
+        <ul class="notes"><li>A bold header that is easy to spot.</li><li>Numbered words with progress rings.</li><li>The reward is shown before you start.</li><li>Ticks and Share Progress when done.</li></ul>
+      </div>
+
+      <div class="group">
+        <div class="group-head"><p class="eyebrow">Journey 10</p><h3>Profile</h3><p class="body">The profile mixed stats, achievements and rewards in one long scroll. We kept the photo and key stats on top and moved the rest into tabs, so General, Achievements and Rewards each get their own space.</p></div>
+        <div class="panel-img"><img src="assets/work/peerup-redesign/c-profile.webp" width="2178" height="1213" loading="lazy" alt="Profile, before and after"></div>
+        <ul class="notes"><li>Photo and badges stay on top.</li><li>Three stats: calls, streak, hours.</li><li>Tabs instead of one long page.</li><li>Achievements in a clean grid.</li></ul>
+      </div>
+
+      <div class="group">
+        <div class="group-head"><p class="eyebrow">Journey 11</p><h3>Membership &amp; payments</h3><p class="body">The upgrade screen tried to sell with a long Pro and Elite table. The new screens keep the comparison but make Elite stand out, and each paywall mentions why the learner reached it, for example wanting longer calls.</p></div>
+        <div class="panel-img"><img src="assets/work/peerup-redesign/c-membership.webp" width="2178" height="1237" loading="lazy" alt="Membership and payments, before and after"></div>
+        <ul class="notes"><li>The Elite column is highlighted.</li><li>A short benefit list with icons.</li><li>Paywall copy matches the moment.</li><li>Starting price shown under the button.</li></ul>
+      </div>
+
+      <div class="group">
+        <div class="group-head"><p class="eyebrow">Details</p><h3>Small moments of delight</h3><p class="body">We gave the in-between moments their own 3D illustrations: the first screen of the app, asking for the mic, sending a friend request and coming back after a break. These steps now look like the rest of PeerUp.</p></div>
+        <div class="panel-img"><img src="assets/work/peerup-redesign/delight.webp" width="2178" height="1177" loading="lazy" alt="Four screens with 3D illustrations: mic permission, friend request sent, welcome back and practice English"></div>
+      </div>
+
+      <div class="group">
+        <div class="group-head"><p class="eyebrow">Details</p><h3>Membership screens</h3></div>
+        <div class="panel-img"><img src="assets/work/peerup-redesign/memscreens.webp" width="2178" height="1177" loading="lazy" alt="Pro Pass, Elite Pass, Elite Pass in dark and Elite activation screens"></div>
+      </div>
+    </section>
+
+    <section id="learned">
+      <p class="eyebrow">What we learned</p>
+      <h2>What I would take into the next project</h2>
+      <div class="cols">
+        <div class="col">
+          <p class="eyebrow">About the work</p>
+          <div class="item"><h4>Build the system before the screens</h4><p>With four designers and 23 journeys, we could not design every screen from scratch. Building the design system early meant new journeys came together from parts we already trusted.</p></div>
+          <div class="item"><h4>Reviews are research</h4><p>Play Store reviews pointed us to extra taps, partners leaving early and missing support. Reading them often kept the redesign tied to real problems.</p></div>
+        </div>
+        <div class="col">
+          <p class="eyebrow">About the product</p>
+          <div class="item"><h4>Redesigning shows what to keep</h4><p>Going through every journey showed us which features learners used, what was missing, and what we could remove.</p></div>
+          <div class="item"><h4>Plan time for delight</h4><p>Illustrations and celebration screens were the first things to slip when deadlines got close. They shipped because we gave them their own time.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="future">
+      <p class="eyebrow">Future</p>
+      <h2>If I were still on the team</h2>
+      <div class="cols">
+        <div class="col">
+          <p class="eyebrow">Measure</p>
+          <div class="item"><h4>Measure the launch</h4><p>Track calls started, call length and how many learners come back, to see if the redesign changed how people practise.</p></div>
+        </div>
+        <div class="col">
+          <p class="eyebrow">Improve</p>
+          <div class="item"><h4>Test with learners</h4><p>Run usability tests on the new journeys, starting with home and the call flow.</p></div>
+          <div class="item"><h4>Add a dark mode</h4><p>The design system has one light mode today. A dark theme would help learners who practise late at night.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="graveyard">
+      <p class="eyebrow">Design graveyard</p>
+      <h2>Screens that didn't make it</h2>
+      <p class="body lead">Not every idea made it into the app. These are versions we designed and then set aside for another direction.</p>
+
+      <div class="group">
+        <div class="group-head"><p class="eyebrow">Pass sheets</p><h3>Rewarded passes</h3><p class="body">We tried a few layouts for the sheet that opens when you get, use or run out of a Pro or Elite pass.</p></div>
+        <div class="panel-img"><img src="assets/work/peerup-redesign/g-passes.webp" width="2178" height="1236" loading="lazy" alt="Four pass sheets: Pro pass, Pro pass used, Elite pass, and Elite pass already active"></div>
+      </div>
+      <div class="group">
+        <div class="group-head"><p class="eyebrow">After losing a match</p><h3>Lost match</h3><p class="body">We went from a big word on red, to a cleaner LOST, to a Defeat screen that also shows the trophies lost.</p></div>
+        <div class="panel-img"><img src="assets/work/peerup-redesign/g-lost.webp" width="2178" height="1236" loading="lazy" alt="Three versions of the lost match screen"></div>
+      </div>
+      <div class="group">
+        <div class="group-head"><p class="eyebrow">League win</p><h3>League won</h3><p class="body">Early versions used a podium. Later ones put the winner and a gold medal in the centre.</p></div>
+        <div class="panel-img"><img src="assets/work/peerup-redesign/g-league.webp" width="2178" height="1236" loading="lazy" alt="Three versions of the league won screen"></div>
+      </div>
+      <div class="group">
+        <div class="group-head"><p class="eyebrow">Other ideas</p><h3>Screens we set aside</h3><p class="body">Screens for bans, reports and Pro feedback that we designed but did not ship in this form.</p></div>
+        <div class="panel-img"><img src="assets/work/peerup-redesign/g-setaside.webp" width="2178" height="1236" loading="lazy" alt="Account ban, lock screen alert, complaint received and feedback paywall screens"></div>
+      </div>
+    </section>
+
+    <div class="closing">
+      <p class="body">The redesign hasn't fully launched yet, so there are no numbers to share. The design system has held up so far: it scaled across all 23 journeys, and new features are now built from existing parts.</p>
+      <div class="foot">
+        <a class="btn" href="index.html#work">Back to work</a>
+        <a class="btn ghost" href="peerup.html">Read the PeerUp onboarding case study</a>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script>
+// highlight the side-nav link for the section in view
+(() => {
+  const links = [...document.querySelectorAll('.side a[href^="#"]')];
+  const map = new Map(links.map(a => [a.getAttribute('href').slice(1), a]));
+  const io = new IntersectionObserver(es => {
+    es.forEach(e => { if (e.isIntersecting) { links.forEach(a => a.classList.remove('on')); map.get(e.target.id)?.classList.add('on'); } });
+  }, { rootMargin: '-30% 0px -60% 0px' });
+  map.forEach((_, id) => { const s = document.getElementById(id); if (s) io.observe(s); });
+})();
+</script>
+</body>
+</html>
