@@ -56,8 +56,10 @@ h3 { margin: 0; font-size: 28px; line-height: 36px; font-weight: 600; }
 p { margin: 0; }
 .body { font-size: 16px; line-height: 24px; color: var(--soft); max-width: 650px; }
 .body + .body { margin-top: 16px; }
-.lead { margin-top: 20px; }
-.lead.split { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 53px; margin-top: 31px; }
+section:not(.hero) > .eyebrow { margin-bottom: 16px; }
+.lead { margin-top: 32px; }
+.lead.split { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 53px; margin-top: 32px; }
+.lead.split > .body { color: var(--ink); }
 .lead.lines .body { max-width: none; }
 
 section { margin-top: 110px; }
@@ -67,18 +69,25 @@ section:first-child { margin-top: 0; }
 .group-head .eyebrow { margin: 0; }
 
 /* hero */
-.hero .body { margin-top: 20px; }
+.hero .body { margin-top: 36px; max-width: 938px; }
 .hero-img { margin-top: 40px; border-radius: 24px; overflow: hidden; }
-.facts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--line); }
+.facts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin-top: 36px; padding-top: 24px; border-top: 1px solid var(--line); }
 .facts dt { font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: var(--soft); font-weight: 600; }
 .facts dd { margin: 6px 0 0; font-size: 14px; line-height: 20px; font-weight: 500; }
 
 /* archetypes */
-.users { display: grid; gap: 24px; margin-top: 40px; }
-.user { display: grid; grid-template-columns: 240px 1fr; gap: 40px; align-items: center; }
-.user img { border-radius: 16px; background: var(--tint); }
-.user h3 { margin-bottom: 12px; }
-.user blockquote { margin: 20px 0 0; font-size: 20px; line-height: 28px; font-weight: 600; color: var(--brand); max-width: 650px; }
+.users { display: grid; gap: 96px; margin-top: 108px; }
+.user { display: grid; grid-template-columns: 310px minmax(0, 1fr); gap: 39px; align-items: start; }
+.user img { width: 310px; border-radius: 16px; background: var(--tint); }
+.user > div { display: grid; gap: 20px; padding-top: 4px; }
+.user blockquote { margin: 0; font-size: 20px; line-height: 28px; font-weight: 700; color: var(--brand); }
+.user.pro > div { padding-top: 0; }
+.user.student > div { gap: 16px; }
+.user.pro .body { max-width: 607px; }
+.user.pro blockquote { max-width: 631px; }
+.user.seeker blockquote { max-width: 679px; }
+.user.student .body { max-width: 590px; }
+.user.student blockquote { max-width: 652px; }
 
 /* problems */
 .problem { display: grid; grid-template-columns: 1fr 260px; gap: 56px; align-items: center; padding: 44px; border-radius: 24px; background: var(--panel); margin-top: 24px; }
@@ -117,8 +126,10 @@ section:first-child { margin-top: 0; }
 @media (max-width: 760px) {
   .nav-right { gap: 16px; font-size: 14px; }
   .facts { grid-template-columns: 1fr 1fr; }
-  .user { grid-template-columns: 1fr; gap: 20px; }
-  .user img { max-width: 260px; }
+  .users { gap: 56px; margin-top: 48px; }
+  .user { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .user img { width: 260px; }
+  .user > div { padding-top: 0; }
   .problem { grid-template-columns: 1fr; padding: 28px; gap: 28px; }
   .problem img { max-width: 240px; margin: 0 auto; }
   .problem.flip { grid-template-columns: 1fr; }
@@ -163,7 +174,7 @@ section:first-child { margin-top: 0; }
     <section class="hero">
       <p class="eyebrow">PeerUp · App redesign</p>
       <h1>Redesigning PeerUp, an English-speaking practice app, across 23 journeys</h1>
-      <p class="body">We rebuilt every journey, from onboarding to debates, quizzes, roleplay and streaks, in an app where learners practise speaking English with AI and real people.</p>
+      <p class="body">We rebuilt every journey, from onboarding to debates, AI character, quizzes, roleplay and streaks, in an app where learners practice speaking English with AI, real people and through lessons.</p>
       <dl class="facts">
         <div><dt>Timeline</dt><dd>4 months</dd></div>
         <div><dt>Platform</dt><dd>Android</dd></div>
@@ -197,28 +208,28 @@ section:first-child { margin-top: 0; }
         <p class="body">We defined 3 user archetypes and mapped each one to their jobs-to-be-done.</p>
       </div>
       <div class="users">
-        <article class="user">
+        <article class="user pro">
           <img src="assets/work/peerup-redesign/u1.webp" width="620" height="620" loading="lazy" alt="3D illustration of a woman in a purple blazer working on a laptop">
           <div>
             <h3>The Working Professional</h3>
-            <p class="body">Uses English at work every day but freezes in meetings and on client calls. Practises in short gaps between work, often late in the evening.</p>
-            <blockquote>"When I have a meeting coming up, I want to rehearse speaking out loud, so I can sound confident in front of my team."</blockquote>
+            <p class="body">Uses English at work every day but freezes in meetings and on client calls. Practices in short gaps between work, often late in the evening.</p>
+            <blockquote>“When I have a meeting coming up, I want to rehearse speaking out loud, so I can sound confident in front of my team.”</blockquote>
           </div>
         </article>
-        <article class="user">
+        <article class="user seeker">
           <img src="assets/work/peerup-redesign/u2.webp" width="620" height="620" loading="lazy" alt="3D illustration of a young man in a purple tie holding a phone and a folder">
           <div>
             <h3>The Job Seeker</h3>
             <p class="body">Preparing for interviews where English is the first filter. Knows the grammar but struggles to answer fluently under pressure.</p>
-            <blockquote>"When I have an interview lined up, I want to practise answering questions with a real person, so I can speak without freezing."</blockquote>
+            <blockquote>“When I have an interview lined up, I want to practice answering questions with a real person, so I can speak without freezing.”</blockquote>
           </div>
         </article>
-        <article class="user">
+        <article class="user student">
           <img src="assets/work/peerup-redesign/u3.webp" width="620" height="620" loading="lazy" alt="3D illustration of a student with a backpack looking at her phone">
           <div>
             <h3>The Student</h3>
-            <p class="body">In college and aiming for placements or exams like IELTS. Has time to practise and enjoys streaks, leagues and rewards.</p>
-            <blockquote>"When I'm free after class, I want quick daily speaking practice, so I can build fluency before placements and exams."</blockquote>
+            <p class="body">In college and aiming for placements or exams like IELTS. Has time to practice and enjoys streaks, leagues and rewards.</p>
+            <blockquote>“When I'm free after class, I want quick daily speaking practice, so I can build fluency before placements and exams.”</blockquote>
           </div>
         </article>
       </div>
@@ -295,7 +306,7 @@ section:first-child { margin-top: 0; }
 
       <div class="group">
         <p class="eyebrow">Defining the problem</p>
-        <p class="hmw"><strong>How might we</strong> turn PeerUp into one consistent app that gets learners speaking quickly, helps them find other ways to practise, and feels worth trusting?</p>
+        <p class="hmw"><strong>How might we</strong> turn PeerUp into one consistent app that gets learners speaking quickly, helps them find other ways to practice, and feels worth trusting?</p>
       </div>
     </section>
 
@@ -305,7 +316,7 @@ section:first-child { margin-top: 0; }
       <div class="cols">
         <div class="col">
           <p class="eyebrow">Business goals</p>
-          <div class="item"><h4>Keep speaking practice at the centre</h4><p>With debates, quizzes, roleplays and courses added over time, we wanted to bring PeerUp's core back to the front: speaking with real people and AI. We wanted getting on a call to be quick enough to become a habit, and we wanted learners to find the other ways to practise too.</p></div>
+          <div class="item"><h4>Keep speaking practice at the centre</h4><p>With debates, quizzes, roleplays and courses added over time, we wanted to bring PeerUp's core back to the front: speaking with real people and AI. We wanted getting on a call to be quick enough to become a habit, and we wanted learners to find the other ways to practice too.</p></div>
           <div class="item"><h4>Ship features faster</h4><p>Every new practice mode, from debates to quizzes, was designed from scratch. We wanted one component library shared across all journeys, so the team could build the next mode from parts that already exist. That would cut design and build time and keep every screen looking like the same app.</p></div>
         </div>
         <div class="col">
@@ -432,12 +443,12 @@ section:first-child { margin-top: 0; }
       <div class="cols">
         <div class="col">
           <p class="eyebrow">Measure</p>
-          <div class="item"><h4>Measure the launch</h4><p>Track calls started, call length and how many learners come back, to see if the redesign changed how people practise.</p></div>
+          <div class="item"><h4>Measure the launch</h4><p>Track calls started, call length and how many learners come back, to see if the redesign changed how people practice.</p></div>
         </div>
         <div class="col">
           <p class="eyebrow">Improve</p>
           <div class="item"><h4>Test with learners</h4><p>Run usability tests on the new journeys, starting with home and the call flow.</p></div>
-          <div class="item"><h4>Add a dark mode</h4><p>The design system has one light mode today. A dark theme would help learners who practise late at night.</p></div>
+          <div class="item"><h4>Add a dark mode</h4><p>The design system has one light mode today. A dark theme would help learners who practice late at night.</p></div>
         </div>
       </div>
     </section>
