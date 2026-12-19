@@ -57,6 +57,8 @@ p { margin: 0; }
 .body { font-size: 16px; line-height: 24px; color: var(--soft); max-width: 650px; }
 .body + .body { margin-top: 16px; }
 .lead { margin-top: 20px; }
+.lead.split { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 53px; margin-top: 31px; }
+.lead.lines .body { max-width: none; }
 
 section { margin-top: 110px; }
 section:first-child { margin-top: 0; }
@@ -122,6 +124,7 @@ section:first-child { margin-top: 0; }
   .problem.flip { grid-template-columns: 1fr; }
   .problem.flip img { order: 0; }
   .hmw { padding: 28px; }
+  .lead.split { grid-template-columns: 1fr; }
   .cols { grid-template-columns: 1fr; }
   .col { padding: 28px; }
   .notes { grid-template-columns: 1fr 1fr; }
@@ -176,19 +179,21 @@ section:first-child { margin-top: 0; }
     <section id="intro">
       <p class="eyebrow">Introduction</p>
       <h2>A speaking app that had outgrown its first design</h2>
-      <div class="lead">
+      <div class="lead split">
         <p class="body">PeerUp helps learners get confident speaking English. The app pairs them with real peers for live calls and with AI characters like Miss Maya for practice, with instant feedback on grammar and vocabulary. It has 40 lakh+ downloads.</p>
-        <p class="body">As the product grew from peer calls into AI teachers, debates, quizzes, roleplay and exercises, each feature had been designed on its own. This redesign rebuilt every journey on one shared system.</p>
-        <p class="body">New modes kept getting added on top of each other, and along the way the app lost the consistency and the small moments of delight that made it feel good to use. We redesigned it to bring both back.</p>
+        <div>
+          <p class="body">As the product grew from peer calls into AI teachers, debates, quizzes, roleplay and exercises, each feature had been designed on its own. This redesign rebuilt every journey on one shared system.</p>
+          <p class="body">New modes kept getting added on top of each other, and along the way the app lost the consistency and the small moments of delight that made it feel good to use. We redesigned it to bring both back.</p>
+        </div>
       </div>
     </section>
 
     <section id="users">
       <p class="eyebrow">Our users</p>
       <h2>Who we designed for</h2>
-      <div class="lead">
-        <p class="body">Before we started designing, we looked at three sources: Play Store reviews, app data on what learners used and where they dropped off, and what the product team and PMs already knew.</p>
-        <p class="body">We focused on why learners open the app and what it does for them.</p>
+      <div class="lead lines">
+        <p class="body">Before we started designing, we looked at Play Store reviews and app data on what learners used and where they dropped off.</p>
+        <p class="body">We focused on why learners open the app and what keeps them hooked to it.</p>
         <p class="body">We defined 3 user archetypes and mapped each one to their jobs-to-be-done.</p>
       </div>
       <div class="users">
