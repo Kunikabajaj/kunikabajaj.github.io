@@ -43,7 +43,7 @@ img { display: block; max-width: none; }
 .wrap { container-type: inline-size; max-width: 1920px; margin: 0 auto; }
 .canvas {
   --u: calc(100cqw / 1920);
-  position: relative; height: calc(16795 * var(--u));
+  position: relative; height: calc(15906 * var(--u));
   background: var(--panel); overflow: hidden;
 }
 /* the frame's 40px white border sits over everything, like the stroke in Figma */
@@ -56,7 +56,7 @@ img { display: block; max-width: none; }
 /* Anything with .a is placed at its Figma x / y / width */
 .a {
   position: absolute; margin: 0; z-index: 2;
-  left: calc((var(--x) - var(--ox, 0)) * var(--u));
+  left: calc((var(--x) + var(--dx, 0) - var(--ox, 0)) * var(--u)); /* --dx: desktop-only nudge */
   top: calc((var(--y) - var(--oy, 0)) * var(--u));
   width: calc(var(--w) * var(--u));
 }
@@ -115,6 +115,9 @@ h1.a, h2.a, h3.a { white-space: nowrap; }
 
 /* only the hero title is in Clash Display; every other heading is Figtree, section headings 44px on a 1440 screen */
 .canvas h2, .canvas h3, .thanks { font-weight: 600; letter-spacing: -.02em; color: #000; }
+
+/* Vertical rhythm on desktop (Figma units, measured on the letters): 200 between sections, 90 from a heading or intro line to its content,
+   80 from a section heading to its sub heading, 150 between experiments */
 
 /* ---------- About ---------- */
 .sep { color: rgba(0, 0, 0, .3); font-weight: 400; padding: 0 .6em; }
@@ -185,10 +188,10 @@ h1.a, h2.a, h3.a { white-space: nowrap; }
   content: ''; position: absolute; left: 0; right: 0; top: 0; height: max(1px, calc(1.5 * var(--u)));
   background: linear-gradient(90deg, rgba(63, 59, 59, .1), rgba(63, 59, 59, .5) 30%, rgba(63, 59, 59, .5) 70%, rgba(63, 59, 59, .1));
 }
-.gcol { position: relative; padding: calc(96 * var(--u)) calc(44 * var(--u)) calc(30 * var(--u)); }
+.gcol { position: relative; padding: calc(64 * var(--u)) calc(44 * var(--u)) calc(30 * var(--u)); }
 .gcol:first-child { padding-left: 0; }
 .gcol + .gcol::before {
-  content: ''; position: absolute; left: 0; top: calc(80 * var(--u)); bottom: 0; width: max(1px, calc(1.5 * var(--u)));
+  content: ''; position: absolute; left: 0; top: calc(48 * var(--u)); bottom: 0; width: max(1px, calc(1.5 * var(--u)));
   background: linear-gradient(180deg, rgba(63, 59, 59, 0), rgba(63, 59, 59, .45) 30%, rgba(63, 59, 59, .45) 70%, rgba(63, 59, 59, 0));
 }
 /* every icon sits in the same square slot (64px at 1440 wide), sized so they look equally heavy */
@@ -371,11 +374,11 @@ h1.a, h2.a, h3.a { white-space: nowrap; }
 
   <!-- pink glows -->
   <div class="blob" style="--x:-175;--y:917;--w:884" aria-hidden="true"></div>
-  <div class="blob" style="--x:1244;--y:1787;--w:850" aria-hidden="true"></div>
-  <div class="blob" style="--x:-334;--y:3203;--w:884" aria-hidden="true"></div>
-  <div class="blob" style="--x:1261;--y:4261;--w:884" aria-hidden="true"></div>
-  <div class="blob" style="--x:-315;--y:6916;--w:884" aria-hidden="true"></div>
-  <div class="blob" style="--x:-226;--y:13673;--w:884" aria-hidden="true"></div>
+  <div class="blob" style="--x:1244;--y:1837;--w:850" aria-hidden="true"></div>
+  <div class="blob" style="--x:-334;--y:3160;--w:884" aria-hidden="true"></div>
+  <div class="blob" style="--x:1261;--y:4150;--w:884" aria-hidden="true"></div>
+  <div class="blob" style="--x:-315;--y:6600;--w:884" aria-hidden="true"></div>
+  <div class="blob" style="--x:-226;--y:12760;--w:884" aria-hidden="true"></div>
 
   <!-- ===== Hero ===== -->
   <header class="sec hero">
@@ -405,22 +408,22 @@ h1.a, h2.a, h3.a { white-space: nowrap; }
 
   <!-- ===== About the project ===== -->
   <section class="sec" aria-labelledby="about-h">
-    <h2 id="about-h" class="a t sb h-mid" style="--x:100;--y:1787;--w:1726;--fs:59;--lh:61">About the project</h2>
-    <div class="a card" style="--x:100;--y:1915;--w:556" aria-hidden="true"></div>
-    <div class="a card" style="--x:682;--y:1915;--w:556" aria-hidden="true"></div>
-    <div class="a card" style="--x:1264;--y:1915;--w:556" aria-hidden="true"></div>
+    <h2 id="about-h" class="a t sb h-mid" style="--x:100;--y:1859;--w:1726;--fs:59;--lh:61">About the project</h2>
+    <div class="a card" style="--x:100;--y:2000;--w:556" aria-hidden="true"></div>
+    <div class="a card" style="--x:682;--y:2000;--w:556" aria-hidden="true"></div>
+    <div class="a card" style="--x:1264;--y:2000;--w:556" aria-hidden="true"></div>
     <div class="about-cards">
       <div class="about-card" style="display:contents">
-        <span class="a ic" style="--x:146;--y:1961;--w:88"><img src="assets/work/peerup/ic2-problem.webp" style="--iw:51" width="204" height="192" alt=""></span>
-        <div class="a card-t" style="--x:146;--y:2121;--w:464"><h3>Problem Overview</h3><p>Many users finished onboarding &amp; left before making their first call.</p></div>
+        <span class="a ic" style="--x:146;--y:2046;--w:88"><img src="assets/work/peerup/ic2-problem.webp" style="--iw:51" width="204" height="192" alt=""></span>
+        <div class="a card-t" style="--x:146;--y:2206;--w:464"><h3>Problem Overview</h3><p>Many users finished onboarding &amp; left before making their first call.</p></div>
       </div>
       <div class="about-card" style="display:contents">
-        <span class="a ic" style="--x:728;--y:1961;--w:88"><img src="assets/work/peerup/ic2-goal.webp" style="--iw:48" width="192" height="188" alt=""></span>
-        <div class="a card-t" style="--x:728;--y:2121;--w:464"><h3>Intended Business Goal</h3><p>Get users onto a call during onboarding. Once they’ve felt what a PeerUp call is like, they’re more likely to pay.</p></div>
+        <span class="a ic" style="--x:728;--y:2046;--w:88"><img src="assets/work/peerup/ic2-goal.webp" style="--iw:48" width="192" height="188" alt=""></span>
+        <div class="a card-t" style="--x:728;--y:2206;--w:464"><h3>Intended Business Goal</h3><p>Get users onto a call during onboarding. Once they’ve felt what a PeerUp call is like, they’re more likely to pay.</p></div>
       </div>
       <div class="about-card" style="display:contents">
-        <span class="a ic" style="--x:1310;--y:1961;--w:88"><img src="assets/work/peerup/ic2-role.webp" style="--iw:45" width="180" height="260" alt=""></span>
-        <div class="a card-t" style="--x:1310;--y:2121;--w:464"><h3>My Role in Solving</h3><p>Sole designer, working with 2 PMs over 5 weeks. I ran the experiments &amp; designed the final flow.</p></div>
+        <span class="a ic" style="--x:1310;--y:2046;--w:88"><img src="assets/work/peerup/ic2-role.webp" style="--iw:45" width="180" height="260" alt=""></span>
+        <div class="a card-t" style="--x:1310;--y:2206;--w:464"><h3>My Role in Solving</h3><p>Sole designer, working with 2 PMs over 5 weeks. I ran the experiments &amp; designed the final flow.</p></div>
       </div>
     </div>
   </section>
@@ -428,16 +431,16 @@ h1.a, h2.a, h3.a { white-space: nowrap; }
   <!-- ===== Brand tiles ===== -->
   <section class="sec" aria-label="PeerUp brand and app">
     <div class="row">
-      <img class="a tile tile1" style="--x:100;--y:2554;--w:556" src="assets/work/peerup/tile1.webp" width="1200" height="1528" alt="PeerUp logo over a desk of notes and pens">
-      <img class="a tile-logo" style="--x:250;--y:2795;--w:237" src="assets/work/peerup/tile1-logo.webp" width="474" height="581" alt="">
-      <img class="a tile" style="--x:682;--y:2554;--w:556" src="assets/work/peerup/tile2.webp" width="1252" height="1528" alt="PeerUp home screen: practice with peers and with AI characters">
-      <img class="a tile tile3" style="--x:1264;--y:2554;--w:556" src="assets/work/peerup/tile3.webp?v=7" width="1192" height="1528" alt="The PeerUp app icon on a phone home screen">
+      <img class="a tile tile1" style="--x:100;--y:2572;--w:556" src="assets/work/peerup/tile1.webp" width="1200" height="1528" alt="PeerUp logo over a desk of notes and pens">
+      <img class="a tile-logo" style="--x:250;--y:2813;--w:237" src="assets/work/peerup/tile1-logo.webp" width="474" height="581" alt="">
+      <img class="a tile" style="--x:682;--y:2572;--w:556" src="assets/work/peerup/tile2.webp" width="1252" height="1528" alt="PeerUp home screen: practice with peers and with AI characters">
+      <img class="a tile tile3" style="--x:1264;--y:2572;--w:556" src="assets/work/peerup/tile3.webp?v=7" width="1192" height="1528" alt="The PeerUp app icon on a phone home screen">
     </div>
   </section>
 
   <!-- ===== Impact ===== -->
   <section class="sec impact" aria-label="Impact">
-    <div class="a imp" style="--x:99;--y:3510;--w:1722">
+    <div class="a imp" style="--x:99;--y:3469;--w:1722">
       <svg class="imp-art" viewBox="0 0 1722 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true" fill="none" stroke="#4145b0" stroke-linecap="round" stroke-linejoin="round"><path d="M0 155.0L6 155.1L12 155.4L18 155.9L24 156.7L30 157.6L36 158.7L42 159.9L48 161.2L54 162.6L60 164.0L66 165.3L72 166.6L78 167.8L84 168.7L90 169.4L96 169.8L102 169.9L108 169.5L114 168.8L120 167.6L126 165.9L132 163.7L138 161.2L144 158.1L150 154.8L156 151.1L162 147.1L168 143.0L174 138.8L180 134.6L186 130.6L192 126.8L198 123.3L204 120.2L210 117.7L216 115.8L222 114.6L228 114.0L234 114.3L240 115.3L246 117.0L252 119.5L258 122.7L264 126.5L270 130.7L276 135.4L282 140.4L288 145.5L294 150.6L300 155.7L306 160.4L312 164.8L318 168.6L324 171.9L330 174.4L336 176.2L342 177.3L348 177.5L354 177.0L360 175.8L366 173.9L372 171.5L378 168.7L384 165.5L390 162.3L396 159.1L402 156.1L408 153.4L414 151.3L420 149.8L426 149.1L432 149.3L438 150.5L444 152.6L450 155.7L456 159.8L462 164.7L468 170.4L474 176.8L480 183.7L486 190.8L492 198.1L498 205.1L504 211.9L510 218.0L516 223.2L522 227.4L528 230.4L534 232.0L540 232.1L546 230.6L552 227.4L558 222.5L564 216.1L570 208.1L576 198.7L582 188.2L588 176.6L594 164.3L600 151.6L606 138.6L612 125.7L618 113.3L624 101.5L630 90.7L636 81.2L642 73.0L648 66.5L654 61.7L660 58.8L666 57.7L672 58.5L678 61.1L684 65.3L690 71.1L696 78.2L702 86.3L708 95.3L714 104.8L720 114.6L726 124.3L732 133.6L738 142.4L744 150.3L750 157.2L756 162.8L762 167.1L768 169.9L774 171.3L780 171.2L786 169.9L792 167.2L798 163.5L804 159.0L810 153.8L816 148.2L822 142.6L828 137.2L834 132.2L840 127.9L846 124.7L852 122.6L858 121.8L864 122.6L870 124.8L876 128.7L882 134.2L888 141.1L894 149.4L900 158.9L906 169.4L912 180.6L918 192.2L924 203.9L930 215.4L936 226.5L942 236.7L948 245.8L954 253.5L960 259.7L966 264.0L972 266.4L978 266.8L984 265.1L990 261.3L996 255.6L1002 248.0L1008 238.7L1014 228.0L1020 216.1L1026 203.2L1032 189.7L1038 176.0L1044 162.2L1050 148.8L1056 136.0L1062 124.2L1068 113.5L1074 104.1L1080 96.3L1086 90.2L1092 85.8L1098 83.1L1104 82.1L1110 82.8L1116 84.9L1122 88.5L1128 93.1L1134 98.7L1140 105.0L1146 111.8L1152 118.7L1158 125.6L1164 132.2L1170 138.2L1176 143.6L1182 148.1L1188 151.7L1194 154.2L1200 155.6L1206 155.9L1212 155.2L1218 153.5L1224 150.9L1230 147.6L1236 143.8L1242 139.6L1248 135.2L1254 130.8L1260 126.6L1266 122.8L1272 119.6L1278 117.2L1284 115.6L1290 114.9L1296 115.3L1302 116.7L1308 119.2L1314 122.7L1320 127.1L1326 132.4L1332 138.5L1338 145.1L1344 152.1L1350 159.4L1356 166.7L1362 174.0L1368 180.9L1374 187.4L1380 193.2L1386 198.3L1392 202.5L1398 205.8L1404 208.1L1410 209.4L1416 209.6L1422 208.8L1428 207.0L1434 204.4L1440 201.0L1446 196.9L1452 192.3L1458 187.3L1464 182.0L1470 176.6L1476 171.3L1482 166.0L1488 161.0L1494 156.4L1500 152.3L1506 148.6L1512 145.6L1518 143.1L1524 141.3L1530 140.0L1536 139.4L1542 139.2L1548 139.6L1554 140.4L1560 141.5L1566 142.9L1572 144.5L1578 146.1L1584 147.9L1590 149.5L1596 151.1L1602 152.5L1608 153.7L1614 154.6L1620 155.3L1626 155.7L1632 155.8L1638 155.6L1644 155.2L1650 154.5L1656 153.6L1662 152.6L1668 151.4L1674 150.2L1680 148.9L1686 147.6L1692 146.4L1698 145.2L1704 144.2L1710 143.3L1716 142.5L1722 141.9" stroke-width="2.2" opacity="0.18"/><path d="M0 171.7L6 171.5L12 171.1L18 170.7L24 170.3L30 169.8L36 169.2L42 168.7L48 168.1L54 167.5L60 166.9L66 166.3L72 165.8L78 165.4L84 165.1L90 164.9L96 164.8L102 164.8L108 165.0L114 165.3L120 165.8L126 166.5L132 167.4L138 168.4L144 169.5L150 170.8L156 172.3L162 173.8L168 175.4L174 177.0L180 178.6L186 180.2L192 181.7L198 183.1L204 184.3L210 185.4L216 186.2L222 186.7L228 186.9L234 186.8L240 186.3L246 185.4L252 184.1L258 182.4L264 180.3L270 177.8L276 175.0L282 171.8L288 168.2L294 164.4L300 160.4L306 156.2L312 151.9L318 147.6L324 143.3L330 139.0L336 135.0L342 131.1L348 127.6L354 124.5L360 121.7L366 119.5L372 117.7L378 116.6L384 116.0L390 116.0L396 116.6L402 117.8L408 119.5L414 121.8L420 124.7L426 128.0L432 131.6L438 135.6L444 139.9L450 144.4L456 148.9L462 153.5L468 158.0L474 162.3L480 166.4L486 170.2L492 173.6L498 176.5L504 179.0L510 181.0L516 182.4L522 183.2L528 183.5L534 183.2L540 182.4L546 181.1L552 179.4L558 177.2L564 174.8L570 172.2L576 169.5L582 166.6L588 163.9L594 161.3L600 158.9L606 156.8L612 155.2L618 154.0L624 153.4L630 153.4L636 154.0L642 155.3L648 157.3L654 160.0L660 163.3L666 167.2L672 171.7L678 176.8L684 182.2L690 188.0L696 194.0L702 200.2L708 206.3L714 212.4L720 218.2L726 223.7L732 228.7L738 233.2L744 236.9L750 239.9L756 242.1L762 243.3L768 243.5L774 242.8L780 241.0L786 238.2L792 234.5L798 229.7L804 224.1L810 217.6L816 210.4L822 202.6L828 194.2L834 185.5L840 176.5L846 167.3L852 158.2L858 149.2L864 140.5L870 132.2L876 124.5L882 117.4L888 111.0L894 105.5L900 100.9L906 97.2L912 94.5L918 92.8L924 92.1L930 92.3L936 93.5L942 95.6L948 98.5L954 102.1L960 106.3L966 111.0L972 116.2L978 121.6L984 127.2L990 132.9L996 138.4L1002 143.8L1008 149.0L1014 153.7L1020 158.0L1026 161.7L1032 164.8L1038 167.4L1044 169.2L1050 170.4L1056 170.9L1062 170.7L1068 170.0L1074 168.7L1080 166.8L1086 164.6L1092 162.0L1098 159.2L1104 156.2L1110 153.2L1116 150.2L1122 147.3L1128 144.7L1134 142.3L1140 140.4L1146 138.9L1152 138.0L1158 137.6L1164 137.8L1170 138.7L1176 140.1L1182 142.2L1188 144.9L1194 148.2L1200 152.0L1206 156.2L1212 160.8L1218 165.7L1224 170.9L1230 176.2L1236 181.5L1242 186.8L1248 191.9L1254 196.9L1260 201.5L1266 205.7L1272 209.4L1278 212.7L1284 215.3L1290 217.3L1296 218.7L1302 219.5L1308 219.5L1314 218.9L1320 217.7L1326 215.8L1332 213.4L1338 210.5L1344 207.1L1350 203.3L1356 199.2L1362 194.8L1368 190.3L1374 185.7L1380 181.0L1386 176.4L1392 172.0L1398 167.7L1404 163.6L1410 159.9L1416 156.5L1422 153.5L1428 150.8L1434 148.6L1440 146.9L1446 145.5L1452 144.6L1458 144.1L1464 144.0L1470 144.3L1476 144.8L1482 145.7L1488 146.8L1494 148.1L1500 149.5L1506 151.0L1512 152.7L1518 154.3L1524 155.9L1530 157.5L1536 158.9L1542 160.3L1548 161.5L1554 162.5L1560 163.4L1566 164.1L1572 164.6L1578 164.9L1584 165.0L1590 165.0L1596 164.8L1602 164.4L1608 164.0L1614 163.4L1620 162.8L1626 162.1L1632 161.4L1638 160.6L1644 159.9L1650 159.2L1656 158.5L1662 157.9L1668 157.4L1674 157.0L1680 156.7L1686 156.4L1692 156.3L1698 156.3L1704 156.4L1710 156.6L1716 156.9L1722 157.3" stroke-width="1.6" opacity="0.13"/><path d="M0 133.9L6 135.1L12 136.3L18 137.6L24 139.0L30 140.4L36 141.9L42 143.4L48 145.1L54 146.7L60 148.5L66 150.3L72 152.1L78 153.9L84 155.8L90 157.7L96 159.5L102 161.4L108 163.2L114 164.9L120 166.6L126 168.1L132 169.6L138 171.0L144 172.2L150 173.3L156 174.2L162 175.0L168 175.5L174 175.9L180 176.1L186 176.1L192 175.8L198 175.4L204 174.8L210 174.0L216 173.1L222 172.0L228 170.7L234 169.3L240 167.7L246 166.1L252 164.4L258 162.7L264 161.0L270 159.3L276 157.6L282 156.0L288 154.4L294 153.1L300 151.8L306 150.8L312 149.9L318 149.3L324 149.0L330 148.9L336 149.1L342 149.6L348 150.4L354 151.5L360 152.9L366 154.6L372 156.6L378 158.9L384 161.5L390 164.3L396 167.3L402 170.5L408 173.9L414 177.3L420 180.9L426 184.4L432 188.0L438 191.5L444 194.9L450 198.1L456 201.1L462 203.9L468 206.3L474 208.4L480 210.1L486 211.3L492 212.0L498 212.3L504 211.9L510 211.0L516 209.5L522 207.4L528 204.7L534 201.3L540 197.3L546 192.7L552 187.5L558 181.8L564 175.4L570 168.6L576 161.3L582 153.5L588 145.4L594 137.0L600 128.3L606 119.5L612 110.5L618 101.5L624 92.5L630 83.6L636 74.8L642 66.4L648 58.2L654 50.4L660 43.1L666 36.4L672 30.2L678 24.6L684 19.8L690 15.6L696 12.3L702 9.8L708 8.1L714 7.2L720 7.2L726 8.1L732 9.9L738 12.4L744 15.8L750 20.0L756 24.9L762 30.5L768 36.8L774 43.7L780 51.1L786 59.0L792 67.3L798 76.0L804 84.8L810 93.9L816 103.0L822 112.2L828 121.2L834 130.2L840 138.9L846 147.4L852 155.4L858 163.1L864 170.3L870 177.0L876 183.1L882 188.6L888 193.4L894 197.6L900 201.1L906 203.8L912 205.9L918 207.3L924 208.1L930 208.1L936 207.6L942 206.4L948 204.7L954 202.5L960 199.8L966 196.7L972 193.3L978 189.5L984 185.6L990 181.5L996 177.3L1002 173.1L1008 168.9L1014 164.8L1020 160.9L1026 157.2L1032 153.8L1038 150.7L1044 148.0L1050 145.7L1056 143.8L1062 142.4L1068 141.5L1074 141.1L1080 141.2L1086 141.9L1092 143.0L1098 144.7L1104 146.9L1110 149.5L1116 152.5L1122 156.0L1128 159.8L1134 163.9L1140 168.2L1146 172.8L1152 177.6L1158 182.5L1164 187.4L1170 192.3L1176 197.1L1182 201.8L1188 206.3L1194 210.6L1200 214.6L1206 218.3L1212 221.6L1218 224.5L1224 227.0L1230 229.0L1236 230.4L1242 231.4L1248 231.8L1254 231.7L1260 231.0L1266 229.8L1272 228.0L1278 225.7L1284 222.9L1290 219.7L1296 216.0L1302 211.9L1308 207.4L1314 202.6L1320 197.4L1326 192.1L1332 186.5L1338 180.8L1344 175.0L1350 169.1L1356 163.2L1362 157.4L1368 151.6L1374 146.0L1380 140.6L1386 135.4L1392 130.4L1398 125.7L1404 121.4L1410 117.4L1416 113.7L1422 110.4L1428 107.6L1434 105.1L1440 103.0L1446 101.4L1452 100.1L1458 99.3L1464 98.8L1470 98.7L1476 99.0L1482 99.6L1488 100.5L1494 101.7L1500 103.2L1506 104.9L1512 106.8L1518 108.9L1524 111.2L1530 113.5L1536 116.0L1542 118.5L1548 121.0L1554 123.6L1560 126.1L1566 128.6L1572 131.0L1578 133.4L1584 135.6L1590 137.8L1596 139.8L1602 141.7L1608 143.4L1614 145.0L1620 146.5L1626 147.8L1632 148.9L1638 149.9L1644 150.7L1650 151.4L1656 152.0L1662 152.4L1668 152.7L1674 152.9L1680 153.0L1686 153.0L1692 152.9L1698 152.7L1704 152.5L1710 152.2L1716 151.8L1722 151.4" stroke-width="1.4" opacity="0.1"/><path d="M0 164.7L6 165.9L12 166.9L18 167.7L24 168.2L30 168.4L36 168.2L42 167.7L48 166.9L54 165.8L60 164.5L66 163.0L72 161.5L78 159.9L84 158.3L90 157.0L96 155.8L102 154.9L108 154.3L114 154.0L120 154.1L126 154.5L132 155.1L138 156.0L144 157.0L150 158.0L156 158.9L162 159.6L168 160.0L174 160.1L180 159.8L186 159.0L192 157.8L198 156.1L204 154.1L210 151.9L216 149.5L222 147.1L228 144.8L234 143.0L240 141.5L246 140.8L252 140.7L258 141.4L264 143.0L270 145.4L276 148.6L282 152.5L288 156.8L294 161.5L300 166.3L306 171.0L312 175.4L318 179.2L324 182.4L330 184.6L336 185.8L342 186.1L348 185.2L354 183.5L360 180.8L366 177.5L372 173.8L378 169.8L384 165.8L390 162.0L396 158.8L402 156.2L408 154.4L414 153.5L420 153.5L426 154.4L432 156.0L438 158.2L444 160.8L450 163.4L456 166.0L462 168.1L468 169.5L474 170.0L480 169.4L486 167.7L492 164.8L498 160.8L504 155.8L510 149.9L516 143.6L522 137.1L528 130.7L534 124.8L540 119.8L546 116.0L552 113.6L558 112.8L564 113.9L570 116.6L576 121.1L582 127.2L588 134.5L594 142.7L600 151.5L606 160.5L612 169.2L618 177.3L624 184.3L630 190.0L636 194.2L642 196.7L648 197.4L654 196.5L660 194.1L666 190.4L672 185.8L678 180.6L684 175.3L690 170.2L696 165.6L702 162.0L708 159.5L714 158.3L720 158.4L726 159.9L732 162.6L738 166.2L744 170.5L750 175.1L756 179.6L762 183.6L768 186.8L774 188.7L780 189.0L786 187.7L792 184.7L798 179.8L804 173.3L810 165.5L816 156.6L822 147.0L828 137.2L834 127.7L840 118.9L846 111.3L852 105.3L858 101.2L864 99.2L870 99.4L876 101.8L882 106.2L888 112.5L894 120.2L900 129.0L906 138.4L912 148.0L918 157.3L924 165.8L930 173.2L936 179.1L942 183.4L948 186.0L954 186.8L960 186.0L966 183.8L972 180.5L978 176.4L984 172.0L990 167.7L996 163.7L1002 160.5L1008 158.4L1014 157.5L1020 158.0L1026 159.8L1032 162.9L1038 167.0L1044 171.9L1050 177.3L1056 182.8L1062 188.0L1068 192.5L1074 196.0L1080 198.1L1086 198.7L1092 197.5L1098 194.7L1104 190.2L1110 184.2L1116 176.9L1122 168.7L1128 159.9L1134 150.9L1140 142.2L1146 134.2L1152 127.2L1158 121.5L1164 117.4L1170 115.0L1176 114.3L1182 115.3L1188 117.9L1194 121.9L1200 126.9L1206 132.7L1212 138.8L1218 145.1L1224 151.0L1230 156.4L1236 160.9L1242 164.5L1248 166.9L1254 168.1L1260 168.3L1266 167.5L1272 165.9L1278 163.7L1284 161.2L1290 158.6L1296 156.2L1302 154.3L1308 153.0L1314 152.4L1320 152.8L1326 154.0L1332 156.1L1338 159.0L1344 162.4L1350 166.3L1356 170.4L1362 174.4L1368 178.0L1374 181.2L1380 183.7L1386 185.2L1392 185.8L1398 185.4L1404 184.0L1410 181.7L1416 178.5L1422 174.6L1428 170.3L1434 165.7L1440 161.1L1446 156.6L1452 152.5L1458 148.9L1464 146.0L1470 143.9L1476 142.5L1482 142.0L1488 142.2L1494 143.0L1500 144.5L1506 146.3L1512 148.4L1518 150.7L1524 152.9L1530 154.9L1536 156.7L1542 158.1L1548 159.1L1554 159.6L1560 159.8L1566 159.6L1572 159.0L1578 158.2L1584 157.3L1590 156.3L1596 155.4L1602 154.6L1608 154.1L1614 153.8L1620 153.8L1626 154.2L1632 154.8L1638 155.8L1644 157.0L1650 158.5L1656 160.0L1662 161.6L1668 163.1L1674 164.5L1680 165.8L1686 166.8L1692 167.6L1698 168.0L1704 168.2L1710 168.0L1716 167.5L1722 166.8" stroke-width="1.2" opacity="0.12"/></svg>
       <div class="imp-top">
         <p class="imp-n n-xl">10 lakh+</p>
@@ -456,44 +459,44 @@ h1.a, h2.a, h3.a { white-space: nowrap; }
 
   <!-- ===== Original flows ===== -->
   <section class="sec" aria-labelledby="of-h">
-    <h2 id="of-h" class="a t b h-big" style="--x:100;--y:4649;--w:900;--fs:59;--lh:40">Original Flows</h2>
-    <div class="stage" style="--sox:60;--soy:4740;--sw:1800;--sh:600;--mu:.8px">
+    <h2 id="of-h" class="a t b h-big" style="--x:100;--y:4528;--w:900;--fs:59;--lh:40">Original Flows</h2>
+    <div class="stage" style="--sox:60;--soy:4644;--sw:1776;--sh:600;--mu:.8px">
       <div class="inner">
-        <p class="a note" style="--x:296;--y:4850;--w:170">Back icon looks very outdated</p>
-        <p class="a note" style="--x:494;--y:4850;--w:172">Not even 5% of people are giving the profile picture</p>
-        <p class="a note" style="--x:888;--y:4850;--w:172">The icons are a darker color of purple, why?</p>
-        <p class="a note" style="--x:1085;--y:4850;--w:172">The icon colors look really off &amp; readability is zero</p>
-        <p class="a note" style="--x:1677;--y:4850;--w:172">Once the user is told all is set up, there is no nudge to start a call</p>
-        <svg class="a dd" style="--x:308;--y:4855;--w:29;z-index:5" viewBox="0 0 29 86" fill="none" stroke="#020252" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.0 82.0 C19.0 76.0 22.0 42.0 20.0 4.0"/><path d="M16.6 11.3 L20.0 4.0 L24.1 10.9"/></svg>
-        <svg class="a dd" style="--x:889;--y:4855;--w:18;z-index:5" viewBox="0 0 18 74" fill="none" stroke="#020252" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.0 70.0 C14.0 50.0 10.0 28.0 8.0 4.0"/><path d="M4.8 11.4 L8.0 4.0 L12.3 10.7"/></svg>
-        <svg class="a dd" style="--x:507;--y:4857;--w:29;z-index:5" viewBox="0 0 29 86" fill="none" stroke="#020252" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M25.0 82.0 C13.0 66.0 7.0 36.0 8.0 4.0"/><path d="M4.0 10.9 L8.0 4.0 L11.5 11.2"/></svg>
-        <svg class="a dd" style="--x:1618;--y:5071;--w:75;z-index:5" viewBox="0 0 75 72" fill="none" stroke="#020252" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.0 68.0 C34.0 66.0 56.0 40.0 70.0 4.0"/><path d="M63.9 9.2 L70.0 4.0 L70.9 11.9"/></svg>
-        <img class="a" style="--x:97;--y:4905;--w:172" src="assets/work/peerup/of-name-framed.webp?v=2" width="746" height="1610" alt="Original screen: name">
-        <img class="a" style="--x:294;--y:4905;--w:172" src="assets/work/peerup/of-age-framed.webp?v=2" width="746" height="1610" alt="Original screen: age">
-        <img class="a" style="--x:492;--y:4905;--w:172" src="assets/work/peerup/of-pic-framed.webp?v=2" width="746" height="1610" alt="Original screen: profile picture">
-        <img class="a" style="--x:689;--y:4905;--w:172" src="assets/work/peerup/of-level-framed.webp?v=2" width="746" height="1610" alt="Original screen: English level">
-        <img class="a" style="--x:886;--y:4905;--w:172" src="assets/work/peerup/of-job-framed.webp?v=2" width="746" height="1610" alt="Original screen: work profile">
-        <img class="a" style="--x:1083;--y:4905;--w:172" src="assets/work/peerup/of-interests-framed.webp?v=2" width="746" height="1610" alt="Original screen: interests">
-        <img class="a" style="--x:1281;--y:4905;--w:172" src="assets/work/peerup/of-setup-framed.webp?v=2" width="746" height="1610" alt="Original screen: setup complete">
-        <img class="a" style="--x:1478;--y:4905;--w:172" src="assets/work/peerup/of-paywall-framed.webp?v=2" width="746" height="1610" alt="Original screen: Pro membership offer">
-        <img class="a" style="--x:1675;--y:4905;--w:172" src="assets/work/peerup/of-home-framed.webp?v=2" width="746" height="1610" alt="Original home screen">
-        <p class="a label" style="--x:152;--y:5297;--w:60">Name</p>
-        <p class="a label" style="--x:359;--y:5297;--w:40">Age</p>
-        <p class="a label" style="--x:487;--y:5297;--w:180">Getting a profile picture</p>
-        <p class="a label" style="--x:699;--y:5297;--w:150">Learning their level</p>
-        <p class="a label" style="--x:921;--y:5297;--w:100">Professions</p>
-        <p class="a label" style="--x:1108;--y:5297;--w:120">Other interests</p>
-        <p class="a label" style="--x:1286;--y:5297;--w:160">Knowledge on setup</p>
-        <p class="a label" style="--x:1508;--y:5297;--w:110">Pro plan offer</p>
-        <p class="a label" style="--x:1705;--y:5297;--w:110">Home screen</p>
+        <p class="a note" style="--x:293;--y:4754;--w:170">Back icon looks very outdated</p>
+        <p class="a note" style="--x:488;--y:4754;--w:172">Not even 5% of people are giving the profile picture</p>
+        <p class="a note" style="--x:876;--y:4754;--w:172">The icons are a darker color of purple, why?</p>
+        <p class="a note" style="--x:1070;--y:4754;--w:172">The icon colors look really off &amp; readability is zero</p>
+        <p class="a note" style="--x:1653;--y:4754;--w:172">Once the user is told all is set up, there is no nudge to start a call</p>
+        <svg class="a dd" style="--x:305;--y:4759;--w:29;z-index:5" viewBox="0 0 29 86" fill="none" stroke="#020252" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.0 82.0 C19.0 76.0 22.0 42.0 20.0 4.0"/><path d="M16.6 11.3 L20.0 4.0 L24.1 10.9"/></svg>
+        <svg class="a dd" style="--x:877;--y:4759;--w:18;z-index:5" viewBox="0 0 18 74" fill="none" stroke="#020252" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.0 70.0 C14.0 50.0 10.0 28.0 8.0 4.0"/><path d="M4.8 11.4 L8.0 4.0 L12.3 10.7"/></svg>
+        <svg class="a dd" style="--x:501;--y:4761;--w:29;z-index:5" viewBox="0 0 29 86" fill="none" stroke="#020252" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M25.0 82.0 C13.0 66.0 7.0 36.0 8.0 4.0"/><path d="M4.0 10.9 L8.0 4.0 L11.5 11.2"/></svg>
+        <svg class="a dd" style="--x:1596;--y:4975;--w:75;z-index:5" viewBox="0 0 75 72" fill="none" stroke="#020252" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.0 68.0 C34.0 66.0 56.0 40.0 70.0 4.0"/><path d="M63.9 9.2 L70.0 4.0 L70.9 11.9"/></svg>
+        <img class="a" style="--x:97;--y:4809;--w:172" src="assets/work/peerup/of-name-framed.webp?v=2" width="746" height="1610" alt="Original screen: name">
+        <img class="a" style="--x:291;--y:4809;--w:172" src="assets/work/peerup/of-age-framed.webp?v=2" width="746" height="1610" alt="Original screen: age">
+        <img class="a" style="--x:486;--y:4809;--w:172" src="assets/work/peerup/of-pic-framed.webp?v=2" width="746" height="1610" alt="Original screen: profile picture">
+        <img class="a" style="--x:680;--y:4809;--w:172" src="assets/work/peerup/of-level-framed.webp?v=2" width="746" height="1610" alt="Original screen: English level">
+        <img class="a" style="--x:874;--y:4809;--w:172" src="assets/work/peerup/of-job-framed.webp?v=2" width="746" height="1610" alt="Original screen: work profile">
+        <img class="a" style="--x:1068;--y:4809;--w:172" src="assets/work/peerup/of-interests-framed.webp?v=2" width="746" height="1610" alt="Original screen: interests">
+        <img class="a" style="--x:1263;--y:4809;--w:172" src="assets/work/peerup/of-setup-framed.webp?v=2" width="746" height="1610" alt="Original screen: setup complete">
+        <img class="a" style="--x:1457;--y:4809;--w:172" src="assets/work/peerup/of-paywall-framed.webp?v=2" width="746" height="1610" alt="Original screen: Pro membership offer">
+        <img class="a" style="--x:1651;--y:4809;--w:172" src="assets/work/peerup/of-home-framed.webp?v=2" width="746" height="1610" alt="Original home screen">
+        <p class="a label" style="--x:152;--y:5201;--w:60">Name</p>
+        <p class="a label" style="--x:356;--y:5201;--w:40">Age</p>
+        <p class="a label" style="--x:481;--y:5201;--w:180">Getting a profile picture</p>
+        <p class="a label" style="--x:690;--y:5201;--w:150">Learning their level</p>
+        <p class="a label" style="--x:909;--y:5201;--w:100">Professions</p>
+        <p class="a label" style="--x:1093;--y:5201;--w:120">Other interests</p>
+        <p class="a label" style="--x:1268;--y:5201;--w:160">Knowledge on setup</p>
+        <p class="a label" style="--x:1487;--y:5201;--w:110">Pro plan offer</p>
+        <p class="a label" style="--x:1681;--y:5201;--w:110">Home screen</p>
       </div>
     </div>
   </section>
 
   <!-- ===== Problems ===== -->
   <section class="sec" aria-labelledby="pr-h">
-    <h2 id="pr-h" class="a t b h-big" style="--x:100;--y:5551;--w:1000;--fs:59;--lh:40">Problems Identified</h2>
-    <ul class="a goal-grid prob-cols" style="--x:100;--y:5701;--w:1720">
+    <h2 id="pr-h" class="a t b h-big" style="--x:100;--y:5418;--w:1000;--fs:59;--lh:40">Problems Identified</h2>
+    <ul class="a goal-grid prob-cols" style="--x:100;--y:5549;--w:1720">
       <li class="gcol"><p class="hl">17% of users dropped off right after finishing onboarding.</p></li>
       <li class="gcol"><p>PeerUp is built around speaking, but onboarding never made that clear.</p></li>
       <li class="gcol"><p>Onboarding asked a lot of questions but gave users nothing to interact with or learn in return.</p></li>
@@ -503,8 +506,8 @@ h1.a, h2.a, h3.a { white-space: nowrap; }
 
   <!-- ===== Goals ===== -->
   <section class="sec" aria-labelledby="go-h">
-    <h2 id="go-h" class="a t b h-big" style="--x:100;--y:6250;--w:900;--fs:59;--lh:40">Goals to work on</h2>
-    <ul class="a goal-grid" style="--x:100;--y:6400;--w:1720">
+    <h2 id="go-h" class="a t b h-big" style="--x:100;--y:6051;--w:900;--fs:59;--lh:40">Goals to work on</h2>
+    <ul class="a goal-grid" style="--x:100;--y:6182;--w:1720">
       <li class="gcol"><span class="gicon"><img src="assets/work/peerup/g2-eyes.webp" style="--ih:84" width="292" height="240" alt=""></span><p>Introduce the app’s features &amp; values</p></li>
       <li class="gcol"><span class="gicon"><img src="assets/work/peerup/g2-coin.webp" style="--ih:100" width="236" height="248" alt=""></span><p>Include feature dedicated pricing &amp; purchase screens</p></li>
       <li class="gcol"><span class="gicon"><img src="assets/work/peerup/g2-flow.webp" style="--ih:74" width="212" height="220" alt=""></span><p>Keep the flow short—5 to 7 screens max</p></li>
@@ -514,8 +517,8 @@ h1.a, h2.a, h3.a { white-space: nowrap; }
 
   <!-- ===== Experiments ===== -->
   <section class="sec" aria-labelledby="ex-h">
-    <h2 id="ex-h" class="a t b h-big" style="--x:100;--y:7012;--w:700;--fs:59;--lh:40">Experiments</h2>
-    <ol class="a xcards" style="--x:100;--y:7220;--w:1720">
+    <h2 id="ex-h" class="a t b h-big" style="--x:100;--y:6715;--w:700;--fs:59;--lh:40">Experiments</h2>
+    <ol class="a xcards" style="--x:100;--y:6880;--w:1720">
       <li class="xc">
         <span class="xc-glow" aria-hidden="true"></span>
         <div class="xc-in"><p class="xc-n">01</p><p class="xc-t">Let users discover features by picking a favourite.</p><span class="xc-tag">Chosen</span></div>
@@ -537,85 +540,85 @@ h1.a, h2.a, h3.a { white-space: nowrap; }
 
   <!-- ===== Experiment screens ===== -->
   <section class="sec" aria-labelledby="es-h">
-    <h2 id="es-h" class="a t b h-big" style="--x:100;--y:7946;--w:1000;--fs:59;--lh:40">Experiment screens</h2>
+    <h2 id="es-h" class="a t b h-big" style="--x:100;--y:7511;--w:1000;--fs:59;--lh:40">Experiment screens</h2>
 
-    <h3 class="a t b h-sm" style="--x:100;--y:8070;--w:997;--fs:43;--lh:40">Experiment 1</h3>
-    <p class="a t rg" style="--x:100;--y:8120;--w:1720;--fs:30;--lh:42;--ls:-.02em">Use side-by-side cards for each feature: <b>Feature, How it helps, When to use</b></p>
+    <h3 class="a t b h-sm" style="--x:100;--y:7627;--w:997;--fs:43;--lh:40">Experiment 1</h3>
+    <p class="a t rg" style="--x:100;--y:7681;--w:1720;--fs:30;--lh:42;--ls:-.02em">Use side-by-side cards for each feature: <b>Feature, How it helps, When to use</b></p>
     <div class="row">
-      <img class="a" style="--x:100;--y:8293;--w:374" src="assets/work/peerup/e1-a.webp" width="748" height="1518" alt="Experiment 1: what feature are you excited about?">
-      <img class="a" style="--x:549;--y:8293;--w:374" src="assets/work/peerup/e1-b.webp" width="748" height="1518" alt="Experiment 1: practise with humans card">
-      <img class="a" style="--x:997;--y:8293;--w:374" src="assets/work/peerup/e1-c.webp" width="748" height="1519" alt="Experiment 1: practise with AI characters card">
-      <img class="a" style="--x:1446;--y:8293;--w:374" src="assets/work/peerup/e1-d.webp" width="748" height="1518" alt="Experiment 1: beginner English course card">
+      <img class="a" style="--x:100;--y:7803;--w:374" src="assets/work/peerup/e1-a.webp" width="748" height="1518" alt="Experiment 1: what feature are you excited about?">
+      <img class="a" style="--x:549;--y:7803;--w:374" src="assets/work/peerup/e1-b.webp" width="748" height="1518" alt="Experiment 1: practise with humans card">
+      <img class="a" style="--x:997;--y:7803;--w:374" src="assets/work/peerup/e1-c.webp" width="748" height="1519" alt="Experiment 1: practise with AI characters card">
+      <img class="a" style="--x:1446;--y:7803;--w:374" src="assets/work/peerup/e1-d.webp" width="748" height="1518" alt="Experiment 1: beginner English course card">
     </div>
-    <p class="a t rg" style="--x:100;--y:9116;--w:1720;--fs:30;--lh:42;--ls:-.02em">Users didn’t see a long list of features. They picked the one they were most curious about, &amp; we went on to explain it further.</p>
-    <p class="a t b" style="--x:100;--y:9377;--w:1720;--fs:36;--lh:40;font-style:italic">Experiment 2 was not carried out because that was not fulfilling our innate principles</p>
+    <p class="a t rg" style="--x:100;--y:8612;--w:1720;--fs:30;--lh:42;--ls:-.02em">Users didn’t see a long list of features. They picked the one they were most curious about, &amp; we went on to explain it further.</p>
+    <p class="a t b" style="--x:100;--y:8787;--w:1720;--fs:36;--lh:40;font-style:italic">Experiment 2 was not carried out because that was not fulfilling our innate principles</p>
 
-    <h3 class="a t b h-sm" style="--x:100;--y:9623;--w:997;--fs:43;--lh:40">Experiment 3</h3>
-    <p class="a t rg" style="--x:100;--y:9673;--w:1720;--fs:30;--lh:42;--ls:-.02em">Use your main AI character as well as our mascot, Miss Maya, to show what all app has to offer.</p>
+    <h3 class="a t b h-sm" style="--x:100;--y:8965;--w:997;--fs:43;--lh:40">Experiment 3</h3>
+    <p class="a t rg" style="--x:100;--y:9019;--w:1720;--fs:30;--lh:42;--ls:-.02em">Use your main AI character as well as our mascot, Miss Maya, to show what all app has to offer.</p>
     <div class="row">
-      <img class="a" style="--x:100;--y:9849;--w:421" src="assets/work/peerup/e3-a.webp" width="748" height="1534" alt="Experiment 3: Miss Maya speaking">
-      <img class="a" style="--x:750;--y:9849;--w:421" src="assets/work/peerup/e3-b.webp" width="748" height="1518" alt="Experiment 3: Miss Maya lists the features">
-      <img class="a" style="--x:1399;--y:9849;--w:421" src="assets/work/peerup/e3-c.webp" width="748" height="1518" alt="Experiment 3: user picks an AI call">
+      <img class="a" style="--x:100;--y:9141;--w:421" src="assets/work/peerup/e3-a.webp" width="748" height="1534" alt="Experiment 3: Miss Maya speaking">
+      <img class="a" style="--x:750;--y:9141;--w:421" src="assets/work/peerup/e3-b.webp" width="748" height="1518" alt="Experiment 3: Miss Maya lists the features">
+      <img class="a" style="--x:1399;--y:9141;--w:421" src="assets/work/peerup/e3-c.webp" width="748" height="1518" alt="Experiment 3: user picks an AI call">
     </div>
 
-    <h3 class="a t b h-sm" style="--x:100;--y:10878;--w:1645;--fs:43;--lh:40">Experiment 4</h3>
-    <p class="a t rg" style="--x:100;--y:10928;--w:1720;--fs:30;--lh:42;--ls:-.02em">Initiating a call before the onboarding ends so that people can be activated &amp; have a feel of the app before they reach the home page.</p>
+    <h3 class="a t b h-sm" style="--x:100;--y:10149;--w:1645;--fs:43;--lh:40">Experiment 4</h3>
+    <p class="a t rg" style="--x:100;--y:10203;--w:1720;--fs:30;--lh:42;--ls:-.02em">Initiating a call before the onboarding ends so that people can be activated &amp; have a feel of the app before they reach the home page.</p>
     <div class="row">
-      <img class="a" style="--x:100;--y:11144;--w:421" src="assets/work/peerup/e4-a.webp" width="842" height="1662" alt="Experiment 4: AI call begins during onboarding">
-      <img class="a" style="--x:750;--y:11144;--w:421" src="assets/work/peerup/e4-b.webp" width="842" height="1662" alt="Experiment 4: user's turn to speak">
-      <img class="a" style="--x:1399;--y:11144;--w:421" src="assets/work/peerup/e4-c.webp" width="842" height="1662" alt="Experiment 4: speak for at least two minutes to receive feedback">
+      <img class="a" style="--x:100;--y:10325;--w:421" src="assets/work/peerup/e4-a.webp" width="842" height="1662" alt="Experiment 4: AI call begins during onboarding">
+      <img class="a" style="--x:750;--y:10325;--w:421" src="assets/work/peerup/e4-b.webp" width="842" height="1662" alt="Experiment 4: user's turn to speak">
+      <img class="a" style="--x:1399;--y:10325;--w:421" src="assets/work/peerup/e4-c.webp" width="842" height="1662" alt="Experiment 4: speak for at least two minutes to receive feedback">
     </div>
 
   </section>
 
   <!-- ===== Finalized flow ===== -->
   <section class="sec" aria-labelledby="ff-h">
-    <h2 id="ff-h" class="a t b h-big" style="--x:100;--y:12209;--w:900;--fs:59;--lh:40">Finalized flow</h2>
+    <h2 id="ff-h" class="a t b h-big" style="--x:100;--y:11357;--w:900;--fs:59;--lh:40">Finalized flow</h2>
     <div class="flow-grid" style="display:contents">
-      <img class="a" style="--x:100;--y:12359;--w:410" src="assets/work/peerup/f-1.webp" width="834" height="1704" alt="Final flow 1: what is your name?">
-      <img class="a" style="--x:537;--y:12359;--w:410" src="assets/work/peerup/f-2.webp" width="834" height="1704" alt="Final flow 2: set up your profile picture">
-      <img class="a" style="--x:973;--y:12359;--w:410" src="assets/work/peerup/f-3.webp" width="834" height="1704" alt="Final flow 3: what are you currently doing?">
-      <img class="a" style="--x:1410;--y:12359;--w:410" src="assets/work/peerup/f-4.webp" width="834" height="1704" alt="Final flow 4: what is your work profile?">
-      <img class="a" style="--x:100;--y:13261;--w:410" src="assets/work/peerup/f-5.webp" width="834" height="1704" alt="Final flow 5: choose 3 or more interests">
-      <img class="a" style="--x:537;--y:13261;--w:410" src="assets/work/peerup/f-6.webp" width="834" height="1704" alt="Final flow 6: special offer, 75% off Pro">
-      <img class="a" style="--x:973;--y:13261;--w:410" src="assets/work/peerup/f-7.webp" width="834" height="1704" alt="Final flow 7: become a Pro member">
-      <img class="a" style="--x:1410;--y:13261;--w:410" src="assets/work/peerup/f-8.webp" width="834" height="1704" alt="Final flow 8: first AI call with Miss Maya">
+      <img class="a" style="--x:100;--y:11488;--w:410" src="assets/work/peerup/f-1.webp" width="834" height="1704" alt="Final flow 1: what is your name?">
+      <img class="a" style="--x:537;--y:11488;--w:410" src="assets/work/peerup/f-2.webp" width="834" height="1704" alt="Final flow 2: set up your profile picture">
+      <img class="a" style="--x:973;--y:11488;--w:410" src="assets/work/peerup/f-3.webp" width="834" height="1704" alt="Final flow 3: what are you currently doing?">
+      <img class="a" style="--x:1410;--y:11488;--w:410" src="assets/work/peerup/f-4.webp" width="834" height="1704" alt="Final flow 4: what is your work profile?">
+      <img class="a" style="--x:100;--y:12390;--w:410" src="assets/work/peerup/f-5.webp" width="834" height="1704" alt="Final flow 5: choose 3 or more interests">
+      <img class="a" style="--x:537;--y:12390;--w:410" src="assets/work/peerup/f-6.webp" width="834" height="1704" alt="Final flow 6: special offer, 75% off Pro">
+      <img class="a" style="--x:973;--y:12390;--w:410" src="assets/work/peerup/f-7.webp" width="834" height="1704" alt="Final flow 7: become a Pro member">
+      <img class="a" style="--x:1410;--y:12390;--w:410" src="assets/work/peerup/f-8.webp" width="834" height="1704" alt="Final flow 8: first AI call with Miss Maya">
     </div>
   </section>
 
   <!-- ===== Changes in between ===== -->
   <section class="sec" aria-labelledby="ch-h">
-    <h2 id="ch-h" class="a t b h-big" style="--x:100;--y:14333;--w:1100;--fs:59;--lh:40">Changes in between</h2>
-    <h3 class="a t b h-sm" style="--x:100;--y:14457;--w:600;--fs:43;--lh:40">Icon Changes</h3>
-    <p class="a t rg" style="--x:100;--y:14507;--w:1024;--fs:30;--lh:40">The icons lacked visual appeal, the heavy purple made the screens look dull. After reviewing competitor apps, we switched to colored icons to add liveliness &amp; improve contrast.</p>
-    <div class="stage fit" style="--sox:170;--soy:14713;--sw:1560;--sh:560;--mu:calc((100cqw - 48px) / 1560)">
+    <h2 id="ch-h" class="a t b h-big" style="--x:100;--y:13429;--w:1100;--fs:59;--lh:40">Changes in between</h2>
+    <h3 class="a t b h-sm" style="--x:100;--y:13545;--w:600;--fs:43;--lh:40">Icon Changes</h3>
+    <p class="a t rg" style="--x:100;--y:13599;--w:1024;--fs:30;--lh:40">The icons lacked visual appeal, the heavy purple made the screens look dull. After reviewing competitor apps, we switched to colored icons to add liveliness &amp; improve contrast.</p>
+    <div class="stage fit" style="--sox:170;--soy:13789;--sw:1560;--sh:560;--mu:calc((100cqw - 48px) / 1560)">
       <div class="inner">
-        <img class="a" style="--x:182;--y:14817;--w:196" src="assets/work/peerup/c-s1.webp" width="393" height="833" alt="">
-        <img class="a" style="--x:335;--y:14723;--w:195" src="assets/work/peerup/c-s2.webp" width="391" height="919" alt="">
-        <img class="a" style="--x:472;--y:14842;--w:196" src="assets/work/peerup/c-s3.webp" width="393" height="833" alt="Onboarding screens with the old purple icons">
-        <img class="a" style="--x:785;--y:14729;--w:397" src="assets/work/peerup/c-old.webp" width="794" height="1062" alt="Old icons: heavy purple tiles">
-        <svg class="a glow-up" style="--x:1186;--y:14888;--w:126" viewBox="0 0 150 90" fill="none" stroke="#020252" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Glow up!"><text x="34" y="28" transform="rotate(-6 70 20)" font-family="Caveat, cursive" font-size="30" fill="#c2419d" stroke="none">glow up!</text><path d="M12 64C40 44 80 82 120 54"/><path d="M108 46l13 7-10 11"/></svg>
-        <img class="a" style="--x:1315;--y:14729;--w:393" src="assets/work/peerup/c-new.webp" width="787" height="1062" alt="New icons: coloured illustrations on white">
+        <img class="a" style="--x:182;--dx:-82;--y:13893;--w:196" src="assets/work/peerup/c-s1.webp" width="393" height="833" alt="">
+        <img class="a" style="--x:335;--dx:-82;--y:13799;--w:195" src="assets/work/peerup/c-s2.webp" width="391" height="919" alt="">
+        <img class="a" style="--x:472;--dx:-82;--y:13918;--w:196" src="assets/work/peerup/c-s3.webp" width="393" height="833" alt="Onboarding screens with the old purple icons">
+        <img class="a" style="--x:785;--dx:23;--y:13805;--w:397" src="assets/work/peerup/c-old.webp" width="794" height="1062" alt="Old icons: heavy purple tiles">
+        <svg class="a glow-up" style="--x:1186;--dx:67;--y:13964;--w:126" viewBox="0 0 150 90" fill="none" stroke="#020252" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Glow up!"><text x="34" y="28" transform="rotate(-6 70 20)" font-family="Caveat, cursive" font-size="30" fill="#c2419d" stroke="none">glow up!</text><path d="M12 64C40 44 80 82 120 54"/><path d="M108 46l13 7-10 11"/></svg>
+        <img class="a" style="--x:1315;--dx:112;--y:13805;--w:393" src="assets/work/peerup/c-new.webp" width="787" height="1062" alt="New icons: coloured illustrations on white">
       </div>
     </div>
   </section>
 
   <!-- ===== Happy flow ===== -->
   <section class="sec" aria-labelledby="hf-h">
-    <h2 id="hf-h" class="a t b h-big" style="--x:100;--y:15713;--w:782;--fs:59;--lh:74">Happy flow to<br>the final concept</h2>
-    <p class="a t sb" style="--x:100;--y:15891;--w:600;--fs:40;--lh:40;color:var(--ink-2);--m:19px">(Reorder flow concept)</p>
-    <div class="stage fit" style="--sox:1060;--soy:15472;--sw:660;--sh:900;--mu:calc(min(100cqw, 420px) / 660)">
+    <h2 id="hf-h" class="a t b h-big" style="--x:100;--y:14909;--w:782;--fs:59;--lh:74">Happy flow to<br>the final concept</h2>
+    <p class="a t sb" style="--x:100;--y:15087;--w:600;--fs:40;--lh:40;color:var(--ink-2);--m:19px">(Reorder flow concept)</p>
+    <div class="stage fit" style="--sox:1060;--soy:14528;--sw:660;--sh:900;--mu:calc(min(100cqw, 420px) / 660)">
       <div class="inner" style="margin:0 auto">
-        <img class="a" style="--x:1074;--y:15480;--w:139" src="assets/work/peerup/h-burst.svg" alt="">
-        <img class="a" style="--x:1150;--y:15555;--w:416" src="assets/work/peerup/h-phone.webp" width="832" height="1626" alt="">
-        <video class="a phone-video" style="--x:1185;--y:15588;--w:344" src="assets/work/peerup/happy-flow.mp4" poster="assets/work/peerup/happy-flow-poster.webp" autoplay muted loop playsinline preload="metadata" aria-label="Screen recording of the final PeerUp onboarding: name, a welcome gift, a first AI call with Miss Maya, feedback, then the home screen"></video>
-        <img class="a" style="--x:1586;--y:15505;--w:122" src="assets/work/peerup/h-arrow.svg" alt="">
+        <img class="a" style="--x:1074;--y:14536;--w:139" src="assets/work/peerup/h-burst.svg" alt="">
+        <img class="a" style="--x:1150;--y:14611;--w:416" src="assets/work/peerup/h-phone.webp" width="832" height="1626" alt="">
+        <video class="a phone-video" style="--x:1185;--y:14644;--w:344" src="assets/work/peerup/happy-flow.mp4" poster="assets/work/peerup/happy-flow-poster.webp" autoplay muted loop playsinline preload="metadata" aria-label="Screen recording of the final PeerUp onboarding: name, a welcome gift, a first AI call with Miss Maya, feedback, then the home screen"></video>
+        <img class="a" style="--x:1586;--y:14561;--w:122" src="assets/work/peerup/h-arrow.svg" alt="">
       </div>
     </div>
   </section>
 
   <section class="sec" aria-label="Thank you">
-    <p class="a t b h-big thanks" style="--x:610;--y:16548;--w:700;text-align:center;--fs:59;--lh:122">THANK YOU !!</p>
+    <p class="a t b h-big thanks" style="--x:610;--y:15584;--w:700;text-align:center;--fs:59;--lh:122">THANK YOU !!</p>
   </section>
 
 </main>
