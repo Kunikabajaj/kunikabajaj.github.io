@@ -208,6 +208,14 @@ h1.a, h2.a, h3.a { white-space: nowrap; }
 /* the headline problem reads a step larger */
 .prob-cols .gcol p.hl { font-size: calc(40 * var(--u)); font-weight: 600; }
 
+/* ---------- Brand tiles: same columns, gaps and corners as the overview cards above ---------- */
+@media (min-width: 900px) {
+  img.tile { height: calc(764 * var(--u)); object-fit: cover; border-radius: calc(56 * var(--u)); }
+  /* tile 1 and tile 3 have Figma's white page border baked into their outer side: crop it off */
+  img.tile1 { object-position: right; }
+  img.tile3 { object-position: left; }
+}
+
 /* ---------- Experiments: white cards on a small stack, with a soft violet glow ---------- */
 #ex-h { z-index: 4; }
 .xcards { z-index: 3; list-style: none; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: calc(26 * var(--u)); }
@@ -286,12 +294,13 @@ h1.a, h2.a, h3.a { white-space: nowrap; }
   /* the logo rides on the first tile as the row scrolls: same share of the tile as in Figma (x 194/600, y 241/764, w 237/600) */
   .row { position: relative; }
   /* the first tile carries Figma's 40px white page border on its left (80px of 1200 in the file): trim it on phones and round all four corners like the other tiles */
-  .row > img.a.tile1 { clip-path: inset(0 0 0 6.67% round calc(var(--rh, 380px) * .0327)); margin-left: calc(var(--rh, 380px) * 1200 / 1528 * -.0667); }
+  .row > img.a.tile { clip-path: inset(0 round 26px); }
+  .row > img.a.tile1 { clip-path: inset(0 0 0 6.67% round 26px); margin-left: calc(var(--rh, 380px) * 1200 / 1528 * -.0667); }
   /* the last tile has the same border baked into its right side (80px of 1192) */
-  .row > img.a.tile3 { clip-path: inset(0 6.71% 0 0 round calc(var(--rh, 380px) * .0327)); margin-right: calc(var(--rh, 380px) * 1192 / 1528 * -.0671); }
+  .row > img.a.tile3 { clip-path: inset(0 6.71% 0 0 round 26px); margin-right: calc(var(--rh, 380px) * 1192 / 1528 * -.0671); }
   .row > img.a.tile-logo { position: absolute; z-index: 3; --tw: calc(var(--rh, 380px) * 1200 / 1528); left: calc(24px + var(--tw) * (.323 - .0667)); top: calc(4px + var(--rh, 380px) * .315); width: calc(var(--tw) * .395); height: auto; }
   .what { display: grid; gap: 14px; }
-  .about-cards { display: grid; gap: 20px; margin-top: 20px; }
+  .about-cards { display: grid; gap: 20px; margin-top: 28px; }
   .about-card { display: block !important; position: relative; padding: 22px; border: 1px solid rgba(128, 112, 245, .2); border-radius: 26px; background: linear-gradient(180deg, #fff, #fdfcff) padding-box; box-shadow: 0 0 10px 1px rgba(128, 112, 245, .17), 0 0 24px 3px rgba(128, 112, 245, .14); }
   .about-card .ic { position: static; width: 64px !important; height: 64px; border-radius: 14px; margin-bottom: 14px; }
   .about-card .ic img { width: calc(var(--iw, 48) * .72px); }
@@ -404,21 +413,21 @@ h1.a, h2.a, h3.a { white-space: nowrap; }
   <!-- ===== About the project ===== -->
   <section class="sec" aria-labelledby="about-h">
     <h2 id="about-h" class="a t sb h-mid" style="--x:100;--y:1790;--w:1726;--fs:50;--lh:61">About the project</h2>
-    <div class="a card" style="--x:100;--y:1887;--w:556" aria-hidden="true"></div>
-    <div class="a card" style="--x:682;--y:1887;--w:556" aria-hidden="true"></div>
-    <div class="a card" style="--x:1264;--y:1887;--w:556" aria-hidden="true"></div>
+    <div class="a card" style="--x:100;--y:1915;--w:556" aria-hidden="true"></div>
+    <div class="a card" style="--x:682;--y:1915;--w:556" aria-hidden="true"></div>
+    <div class="a card" style="--x:1264;--y:1915;--w:556" aria-hidden="true"></div>
     <div class="about-cards">
       <div class="about-card" style="display:contents">
-        <span class="a ic" style="--x:146;--y:1933;--w:88"><img src="assets/work/peerup/ic2-problem.webp" style="--iw:51" width="204" height="192" alt=""></span>
-        <div class="a card-t" style="--x:146;--y:2093;--w:464"><h3>Problem Overview</h3><p>Many users finished onboarding &amp; left before making their first call.</p></div>
+        <span class="a ic" style="--x:146;--y:1961;--w:88"><img src="assets/work/peerup/ic2-problem.webp" style="--iw:51" width="204" height="192" alt=""></span>
+        <div class="a card-t" style="--x:146;--y:2121;--w:464"><h3>Problem Overview</h3><p>Many users finished onboarding &amp; left before making their first call.</p></div>
       </div>
       <div class="about-card" style="display:contents">
-        <span class="a ic" style="--x:728;--y:1933;--w:88"><img src="assets/work/peerup/ic2-goal.webp" style="--iw:48" width="192" height="188" alt=""></span>
-        <div class="a card-t" style="--x:728;--y:2093;--w:464"><h3>Intended Business Goal</h3><p>Get users onto a call during onboarding. Once they’ve felt what a PeerUp call is like, they’re more likely to pay.</p></div>
+        <span class="a ic" style="--x:728;--y:1961;--w:88"><img src="assets/work/peerup/ic2-goal.webp" style="--iw:48" width="192" height="188" alt=""></span>
+        <div class="a card-t" style="--x:728;--y:2121;--w:464"><h3>Intended Business Goal</h3><p>Get users onto a call during onboarding. Once they’ve felt what a PeerUp call is like, they’re more likely to pay.</p></div>
       </div>
       <div class="about-card" style="display:contents">
-        <span class="a ic" style="--x:1310;--y:1933;--w:88"><img src="assets/work/peerup/ic2-role.webp" style="--iw:45" width="180" height="260" alt=""></span>
-        <div class="a card-t" style="--x:1310;--y:2093;--w:464"><h3>My Role in Solving</h3><p>Sole designer, working with 2 PMs over 5 weeks. I ran the experiments &amp; designed the final flow.</p></div>
+        <span class="a ic" style="--x:1310;--y:1961;--w:88"><img src="assets/work/peerup/ic2-role.webp" style="--iw:45" width="180" height="260" alt=""></span>
+        <div class="a card-t" style="--x:1310;--y:2121;--w:464"><h3>My Role in Solving</h3><p>Sole designer, working with 2 PMs over 5 weeks. I ran the experiments &amp; designed the final flow.</p></div>
       </div>
     </div>
   </section>
@@ -426,10 +435,10 @@ h1.a, h2.a, h3.a { white-space: nowrap; }
   <!-- ===== Brand tiles ===== -->
   <section class="sec" aria-label="PeerUp brand and app">
     <div class="row">
-      <img class="a tile1" style="--x:0;--y:2526;--w:600" src="assets/work/peerup/tile1.webp" width="1200" height="1528" alt="PeerUp logo over a desk of notes and pens">
-      <img class="a tile-logo" style="--x:194;--y:2767;--w:237" src="assets/work/peerup/tile1-logo.webp" width="474" height="581" alt="">
-      <img class="a" style="--x:649;--y:2526;--w:626" src="assets/work/peerup/tile2.webp" width="1252" height="1528" alt="PeerUp home screen: practice with peers and with AI characters">
-      <img class="a tile3" style="--x:1324;--y:2526;--w:596" src="assets/work/peerup/tile3.webp?v=7" width="1192" height="1528" alt="The PeerUp app icon on a phone home screen">
+      <img class="a tile tile1" style="--x:100;--y:2554;--w:556" src="assets/work/peerup/tile1.webp" width="1200" height="1528" alt="PeerUp logo over a desk of notes and pens">
+      <img class="a tile-logo" style="--x:250;--y:2795;--w:237" src="assets/work/peerup/tile1-logo.webp" width="474" height="581" alt="">
+      <img class="a tile" style="--x:682;--y:2554;--w:556" src="assets/work/peerup/tile2.webp" width="1252" height="1528" alt="PeerUp home screen: practice with peers and with AI characters">
+      <img class="a tile tile3" style="--x:1264;--y:2554;--w:556" src="assets/work/peerup/tile3.webp?v=7" width="1192" height="1528" alt="The PeerUp app icon on a phone home screen">
     </div>
   </section>
 
