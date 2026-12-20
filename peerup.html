@@ -18,7 +18,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,400;0,500;0,600;0,700;1,600;1,700&family=Caveat&display=swap" rel="stylesheet">
-<link href="https://api.fontshare.com/v2/css?f[]=clash-display@500&display=swap" rel="stylesheet">
 <style>
 /* Clash Display is free from Fontshare (ITF Free Font License); served from here so the headings never fall back */
 @font-face { font-family: 'Clash Display'; font-weight: 600; font-display: swap; src: url('assets/fonts/ClashDisplay-Semibold.otf') format('opentype'); }
@@ -114,8 +113,8 @@ h1.a, h2.a, h3.a { white-space: nowrap; }
 @keyframes heroRise { from { opacity: 0; translate: 0 calc(260 * var(--u)); scale: .92; } }
 @keyframes chipIn { from { opacity: 0; translate: var(--fx) calc(40 * var(--u)); rotate: var(--fr); scale: .6; } }
 
-/* every heading on the page in Clash Display Medium, section headings 44px on a 1440 screen, about twice the text size; all other text is Figtree */
-.canvas h2, .canvas h3, .thanks { font-family: 'Clash Display', 'Figtree', sans-serif; font-weight: 500; color: #000; }
+/* only the hero title is in Clash Display; every other heading is Figtree, section headings 44px on a 1440 screen */
+.canvas h2, .canvas h3, .thanks { font-weight: 600; letter-spacing: -.02em; color: #000; }
 
 /* ---------- About ---------- */
 .sep { color: rgba(0, 0, 0, .3); font-weight: 400; padding: 0 .6em; }
@@ -147,7 +146,7 @@ h1.a, h2.a, h3.a { white-space: nowrap; }
 .imp-art { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; overflow: visible; }
 .imp > div { position: relative; z-index: 1; }
 .imp-n {
-  margin: 0; font-family: 'Clash Display', 'Figtree', sans-serif; font-weight: 600;
+  margin: 0; font-weight: 700;
   line-height: .9; letter-spacing: -.01em; text-transform: uppercase; white-space: nowrap;
 }
 .n-xl {
@@ -229,7 +228,7 @@ h1.a, h2.a, h3.a { white-space: nowrap; }
   border: max(1px, calc(2 * var(--u))) solid rgba(128, 112, 245, .2); border-radius: calc(56 * var(--u));
   background: linear-gradient(180deg, #fff, #fdfcff) padding-box;
 }
-.xc-n { margin: 0; font-family: 'Clash Display', 'Figtree', sans-serif; font-weight: 600; font-size: calc(52 * var(--u)); line-height: 1; letter-spacing: -.01em; color: #17171f; }
+.xc-n { margin: 0; font-weight: 700; font-size: calc(52 * var(--u)); line-height: 1; letter-spacing: -.01em; color: #17171f; }
 .xc-t { margin: calc(28 * var(--u)) 0 0; font-size: calc(32 * var(--u)); line-height: 1.32; color: var(--soft); }
 .xc-tag {
   position: absolute; right: calc(42 * var(--u)); top: calc(48 * var(--u)); padding: calc(14 * var(--u)) calc(20 * var(--u)); border-radius: 999px;
