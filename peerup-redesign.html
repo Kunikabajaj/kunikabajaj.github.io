@@ -60,6 +60,7 @@ section:not(.hero) > .eyebrow { margin-bottom: 16px; }
 .lead { margin-top: 32px; }
 .lead.split { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 53px; margin-top: 32px; }
 .lead.split > .body { color: var(--ink); }
+.lead.lines { margin-bottom: 0; padding-left: 24px; }
 .lead.lines .body { max-width: none; }
 
 section { margin-top: 110px; }
@@ -202,11 +203,11 @@ section:first-child { margin-top: 0; }
     <section id="users">
       <p class="eyebrow">Our users</p>
       <h2>Who we designed for</h2>
-      <div class="lead lines">
-        <p class="body">Before we started designing, we looked at Play Store reviews and app data on what learners used and where they dropped off.</p>
-        <p class="body">We focused on why learners open the app and what keeps them hooked to it.</p>
-        <p class="body">We defined 3 user archetypes and mapped each one to their jobs-to-be-done.</p>
-      </div>
+      <ul class="lead lines">
+        <li class="body">Before we started designing, we looked at Play Store reviews and app data on what learners used and where they dropped off.</li>
+        <li class="body">We focused on why learners open the app and what keeps them hooked to it.</li>
+        <li class="body">We defined 3 user archetypes and mapped each one to their jobs-to-be-done.</li>
+      </ul>
       <div class="users">
         <article class="user pro">
           <img src="assets/work/peerup-redesign/u1.webp" width="620" height="620" loading="lazy" alt="3D illustration of a woman in a purple blazer working on a laptop">
