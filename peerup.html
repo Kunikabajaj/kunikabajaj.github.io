@@ -18,6 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,400;0,500;0,600;0,700;1,600;1,700&family=Caveat&display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f[]=clash-display@500&display=swap" rel="stylesheet">
 <style>
 /* Clash Display is free from Fontshare (ITF Free Font License); served from here so the headings never fall back */
 @font-face { font-family: 'Clash Display'; font-weight: 600; font-display: swap; src: url('assets/fonts/ClashDisplay-Semibold.otf') format('opentype'); }
@@ -113,8 +114,8 @@ h1.a, h2.a, h3.a { white-space: nowrap; }
 @keyframes heroRise { from { opacity: 0; translate: 0 calc(260 * var(--u)); scale: .92; } }
 @keyframes chipIn { from { opacity: 0; translate: var(--fx) calc(40 * var(--u)); rotate: var(--fr); scale: .6; } }
 
-/* every heading on the page in Clash Display, like the title; all other text is Figtree */
-.canvas h2, .canvas h3, .thanks { font-family: 'Clash Display', 'Figtree', sans-serif; font-weight: 600; color: #000; }
+/* every heading on the page in Clash Display Medium, section headings 44px on a 1440 screen, about twice the text size; all other text is Figtree */
+.canvas h2, .canvas h3, .thanks { font-family: 'Clash Display', 'Figtree', sans-serif; font-weight: 500; color: #000; }
 
 /* ---------- About ---------- */
 .sep { color: rgba(0, 0, 0, .3); font-weight: 400; padding: 0 .6em; }
@@ -126,7 +127,7 @@ h1.a, h2.a, h3.a { white-space: nowrap; }
   box-shadow: 0 0 calc(14 * var(--u)) calc(1 * var(--u)) rgba(128, 112, 245, .17), 0 0 calc(40 * var(--u)) calc(6 * var(--u)) rgba(128, 112, 245, .14);
 }
 .card-t { z-index: 3; }
-.card-t h3 { margin: 0 0 calc(20 * var(--u)); font-size: calc(30 * var(--u)); line-height: calc(40 * var(--u)); font-weight: 700; }
+.card-t h3 { margin: 0 0 calc(20 * var(--u)); font-size: calc(30 * var(--u)); line-height: calc(40 * var(--u)); font-weight: 600; }
 .card-t p { margin: 0; font-size: calc(30 * var(--u)); line-height: 1.4; letter-spacing: -.02em; color: var(--soft); }
 .ic {
   z-index: 3; height: calc(88 * var(--u));
@@ -271,7 +272,7 @@ h1.a, h2.a, h3.a { white-space: nowrap; }
   .sec.hero { margin: 0 8px; padding: 88px 16px 0; overflow: hidden; border-radius: 0; }
   .hero-bg { position: absolute; inset: 0; width: auto; height: auto; }
   .kicker { --m: 13px; position: relative; }
-  .title { --m: 34px; position: relative; line-height: 1.05 !important; white-space: normal; }
+  .title { --m: max(34px, 6.4vw); position: relative; line-height: 1.05 !important; white-space: normal; }
   h1.a, h2.a, h3.a { white-space: normal; }
   .hero-hand { clip-path: none; }
   .hero .stage { display: block; position: relative; margin: 20px auto 0; width: 100%; aspect-ratio: 1240 / 1050; --ox: 360; --oy: 432; --u: calc(100cqw / 1290); }
@@ -394,18 +395,18 @@ h1.a, h2.a, h3.a { white-space: nowrap; }
   <!-- ===== What is PeerUp ===== -->
   <section class="sec what" aria-labelledby="what-h">
     <div>
-      <p class="a t rg" style="--x:100;--y:1417;--w:509;--fs:50;--lh:74;--m:22px;--ls:-.02em">What is</p>
-      <h2 id="what-h" class="a t b h-big" style="--x:100;--y:1470;--w:560;--fs:130;--lh:163;--ls:-.02em">PeerUp?</h2>
+      <p class="a t rg" style="--x:100;--y:1377;--w:509;--fs:50;--lh:74;--m:22px;--ls:-.02em">What is</p>
+      <h2 id="what-h" class="a t b h-big" style="--x:100;--y:1414;--w:560;--fs:86;--lh:163;--ls:-.02em">PeerUp?</h2>
     </div>
     <div>
-      <p class="a t sb" style="--x:774;--y:1417;--w:1030;--fs:30;--lh:42;--ls:-.02em">Learning App<span class="sep">I</span>2025</p>
-      <p class="a t rg soft" style="--x:774;--y:1509;--w:1030;--fs:30;--lh:42;--ls:-.02em">PeerUp helps working professionals communicate more effectively at the workplace. The platform uses AI to create personalised practice plans, enabling learners to practise spoken English &amp; workplace scenarios with both AI &amp; real peers. With instant feedback &amp; targeted exercises from an AI coach, learners build confidence &amp; improve their communication skills faster.</p>
+      <p class="a t sb" style="--x:774;--y:1377;--w:1030;--fs:30;--lh:42;--ls:-.02em">Learning App<span class="sep">I</span>2025</p>
+      <p class="a t rg soft" style="--x:774;--y:1469;--w:1030;--fs:30;--lh:42;--ls:-.02em">PeerUp helps working professionals communicate more effectively at the workplace. The platform uses AI to create personalised practice plans, enabling learners to practise spoken English &amp; workplace scenarios with both AI &amp; real peers. With instant feedback &amp; targeted exercises from an AI coach, learners build confidence &amp; improve their communication skills faster.</p>
     </div>
   </section>
 
   <!-- ===== About the project ===== -->
   <section class="sec" aria-labelledby="about-h">
-    <h2 id="about-h" class="a t sb h-mid" style="--x:100;--y:1790;--w:1726;--fs:50;--lh:61">About the project</h2>
+    <h2 id="about-h" class="a t sb h-mid" style="--x:100;--y:1787;--w:1726;--fs:59;--lh:61">About the project</h2>
     <div class="a card" style="--x:100;--y:1915;--w:556" aria-hidden="true"></div>
     <div class="a card" style="--x:682;--y:1915;--w:556" aria-hidden="true"></div>
     <div class="a card" style="--x:1264;--y:1915;--w:556" aria-hidden="true"></div>
@@ -456,7 +457,7 @@ h1.a, h2.a, h3.a { white-space: nowrap; }
 
   <!-- ===== Original flows ===== -->
   <section class="sec" aria-labelledby="of-h">
-    <h2 id="of-h" class="a t b h-big" style="--x:100;--y:4635;--w:900;--fs:100;--lh:40">Original Flows</h2>
+    <h2 id="of-h" class="a t b h-big" style="--x:100;--y:4649;--w:900;--fs:59;--lh:40">Original Flows</h2>
     <div class="stage" style="--sox:60;--soy:4740;--sw:1800;--sh:600;--mu:.8px">
       <div class="inner">
         <p class="a note" style="--x:296;--y:4850;--w:170">Back icon looks very outdated</p>
@@ -492,7 +493,7 @@ h1.a, h2.a, h3.a { white-space: nowrap; }
 
   <!-- ===== Problems ===== -->
   <section class="sec" aria-labelledby="pr-h">
-    <h2 id="pr-h" class="a t b h-big" style="--x:100;--y:5537;--w:1000;--fs:100;--lh:40">Problems Identified</h2>
+    <h2 id="pr-h" class="a t b h-big" style="--x:100;--y:5551;--w:1000;--fs:59;--lh:40">Problems Identified</h2>
     <ul class="a goal-grid prob-cols" style="--x:100;--y:5701;--w:1720">
       <li class="gcol"><p class="hl">17% of users dropped off right after finishing onboarding.</p></li>
       <li class="gcol"><p>PeerUp is built around speaking, but onboarding never made that clear.</p></li>
@@ -503,7 +504,7 @@ h1.a, h2.a, h3.a { white-space: nowrap; }
 
   <!-- ===== Goals ===== -->
   <section class="sec" aria-labelledby="go-h">
-    <h2 id="go-h" class="a t b h-big" style="--x:100;--y:6236;--w:900;--fs:100;--lh:40">Goals to work on</h2>
+    <h2 id="go-h" class="a t b h-big" style="--x:100;--y:6250;--w:900;--fs:59;--lh:40">Goals to work on</h2>
     <ul class="a goal-grid" style="--x:100;--y:6400;--w:1720">
       <li class="gcol"><span class="gicon"><img src="assets/work/peerup/g2-eyes.webp" style="--ih:84" width="292" height="240" alt=""></span><p>Introduce the app’s features &amp; values</p></li>
       <li class="gcol"><span class="gicon"><img src="assets/work/peerup/g2-coin.webp" style="--ih:100" width="236" height="248" alt=""></span><p>Include feature dedicated pricing &amp; purchase screens</p></li>
@@ -514,7 +515,7 @@ h1.a, h2.a, h3.a { white-space: nowrap; }
 
   <!-- ===== Experiments ===== -->
   <section class="sec" aria-labelledby="ex-h">
-    <h2 id="ex-h" class="a t b h-big" style="--x:100;--y:6998;--w:700;--fs:100;--lh:40">Experiments</h2>
+    <h2 id="ex-h" class="a t b h-big" style="--x:100;--y:7012;--w:700;--fs:59;--lh:40">Experiments</h2>
     <ol class="a xcards" style="--x:100;--y:7220;--w:1720">
       <li class="xc">
         <span class="xc-glow" aria-hidden="true"></span>
@@ -537,9 +538,9 @@ h1.a, h2.a, h3.a { white-space: nowrap; }
 
   <!-- ===== Experiment screens ===== -->
   <section class="sec" aria-labelledby="es-h">
-    <h2 id="es-h" class="a t b h-big" style="--x:100;--y:7932;--w:1000;--fs:100;--lh:40">Experiment screens</h2>
+    <h2 id="es-h" class="a t b h-big" style="--x:100;--y:7946;--w:1000;--fs:59;--lh:40">Experiment screens</h2>
 
-    <h3 class="a t b h-sm" style="--x:100;--y:8064;--w:997;--fs:60;--lh:40">Experiment 1</h3>
+    <h3 class="a t b h-sm" style="--x:100;--y:8070;--w:997;--fs:43;--lh:40">Experiment 1</h3>
     <p class="a t rg" style="--x:100;--y:8120;--w:1720;--fs:30;--lh:42;--ls:-.02em">Use side-by-side cards for each feature: <b>Feature, How it helps, When to use</b></p>
     <div class="row">
       <img class="a" style="--x:100;--y:8293;--w:374" src="assets/work/peerup/e1-a.webp" width="748" height="1518" alt="Experiment 1: what feature are you excited about?">
@@ -550,7 +551,7 @@ h1.a, h2.a, h3.a { white-space: nowrap; }
     <p class="a t rg" style="--x:100;--y:9116;--w:1720;--fs:30;--lh:42;--ls:-.02em">Users didn’t see a long list of features. They picked the one they were most curious about, &amp; we went on to explain it further.</p>
     <p class="a t b" style="--x:100;--y:9377;--w:1720;--fs:36;--lh:40;font-style:italic">Experiment 2 was not carried out because that was not fulfilling our innate principles</p>
 
-    <h3 class="a t b h-sm" style="--x:100;--y:9617;--w:997;--fs:60;--lh:40">Experiment 3</h3>
+    <h3 class="a t b h-sm" style="--x:100;--y:9623;--w:997;--fs:43;--lh:40">Experiment 3</h3>
     <p class="a t rg" style="--x:100;--y:9673;--w:1720;--fs:30;--lh:42;--ls:-.02em">Use your main AI character as well as our mascot, Miss Maya, to show what all app has to offer.</p>
     <div class="row">
       <img class="a" style="--x:100;--y:9849;--w:421" src="assets/work/peerup/e3-a.webp" width="748" height="1534" alt="Experiment 3: Miss Maya speaking">
@@ -558,7 +559,7 @@ h1.a, h2.a, h3.a { white-space: nowrap; }
       <img class="a" style="--x:1399;--y:9849;--w:421" src="assets/work/peerup/e3-c.webp" width="748" height="1518" alt="Experiment 3: user picks an AI call">
     </div>
 
-    <h3 class="a t b h-sm" style="--x:100;--y:10872;--w:1645;--fs:60;--lh:40">Experiment 4</h3>
+    <h3 class="a t b h-sm" style="--x:100;--y:10878;--w:1645;--fs:43;--lh:40">Experiment 4</h3>
     <p class="a t rg" style="--x:100;--y:10928;--w:1720;--fs:30;--lh:42;--ls:-.02em">Initiating a call before the onboarding ends so that people can be activated &amp; have a feel of the app before they reach the home page.</p>
     <div class="row">
       <img class="a" style="--x:100;--y:11144;--w:421" src="assets/work/peerup/e4-a.webp" width="842" height="1662" alt="Experiment 4: AI call begins during onboarding">
@@ -570,7 +571,7 @@ h1.a, h2.a, h3.a { white-space: nowrap; }
 
   <!-- ===== Finalized flow ===== -->
   <section class="sec" aria-labelledby="ff-h">
-    <h2 id="ff-h" class="a t b h-big" style="--x:100;--y:12195;--w:900;--fs:100;--lh:40">Finalized flow</h2>
+    <h2 id="ff-h" class="a t b h-big" style="--x:100;--y:12209;--w:900;--fs:59;--lh:40">Finalized flow</h2>
     <div class="flow-grid" style="display:contents">
       <img class="a" style="--x:100;--y:12359;--w:410" src="assets/work/peerup/f-1.webp" width="834" height="1704" alt="Final flow 1: what is your name?">
       <img class="a" style="--x:537;--y:12359;--w:410" src="assets/work/peerup/f-2.webp" width="834" height="1704" alt="Final flow 2: set up your profile picture">
@@ -585,8 +586,8 @@ h1.a, h2.a, h3.a { white-space: nowrap; }
 
   <!-- ===== Changes in between ===== -->
   <section class="sec" aria-labelledby="ch-h">
-    <h2 id="ch-h" class="a t b h-big" style="--x:100;--y:14319;--w:1100;--fs:100;--lh:40">Changes in between</h2>
-    <h3 class="a t b h-sm" style="--x:100;--y:14451;--w:600;--fs:60;--lh:40">Icon Changes</h3>
+    <h2 id="ch-h" class="a t b h-big" style="--x:100;--y:14333;--w:1100;--fs:59;--lh:40">Changes in between</h2>
+    <h3 class="a t b h-sm" style="--x:100;--y:14457;--w:600;--fs:43;--lh:40">Icon Changes</h3>
     <p class="a t rg" style="--x:100;--y:14507;--w:1024;--fs:30;--lh:40">The icons lacked visual appeal, the heavy purple made the screens look dull. After reviewing competitor apps, we switched to colored icons to add liveliness &amp; improve contrast.</p>
     <div class="stage fit" style="--sox:170;--soy:14713;--sw:1560;--sh:560;--mu:calc((100cqw - 48px) / 1560)">
       <div class="inner">
@@ -602,7 +603,7 @@ h1.a, h2.a, h3.a { white-space: nowrap; }
 
   <!-- ===== Happy flow ===== -->
   <section class="sec" aria-labelledby="hf-h">
-    <h2 id="hf-h" class="a t b h-big" style="--x:100;--y:15632;--w:782;--fs:100;--lh:122">Happy flow to<br>the final concept</h2>
+    <h2 id="hf-h" class="a t b h-big" style="--x:100;--y:15713;--w:782;--fs:59;--lh:74">Happy flow to<br>the final concept</h2>
     <p class="a t sb" style="--x:100;--y:15891;--w:600;--fs:40;--lh:40;color:var(--ink-2);--m:19px">(Reorder flow concept)</p>
     <div class="stage fit" style="--sox:1060;--soy:15472;--sw:660;--sh:900;--mu:calc(min(100cqw, 420px) / 660)">
       <div class="inner" style="margin:0 auto">
@@ -615,7 +616,7 @@ h1.a, h2.a, h3.a { white-space: nowrap; }
   </section>
 
   <section class="sec" aria-label="Thank you">
-    <p class="a t b h-big thanks" style="--x:636;--y:16548;--w:700;--fs:100;--lh:122">THANK YOU !!</p>
+    <p class="a t b h-big thanks" style="--x:610;--y:16548;--w:700;text-align:center;--fs:59;--lh:122">THANK YOU !!</p>
   </section>
 
 </main>
