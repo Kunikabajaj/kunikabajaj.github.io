@@ -112,8 +112,8 @@ section:first-child { margin-top: 0; }
 
 /* design system stats */
 .panel-img { border-radius: 24px; overflow: hidden; background: var(--panel); }
-.palette { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px 24px; padding: 48px; border-radius: 24px; background: var(--panel); }
-.ramp.wide { grid-column: 1 / -1; }
+.palette { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px 24px; padding: 40px 48px 48px; border-radius: 24px; background: var(--panel); }
+.palette h4, .ramp.wide { grid-column: 1 / -1; }
 .ramp p { margin-bottom: 12px; font-size: 16px; line-height: 24px; color: var(--soft); }
 .ramp ol { position: relative; display: flex; height: 104px; margin: 0; padding: 0; list-style: none; border-radius: 12px; overflow: hidden; }
 .ramp ol::after { content: ''; position: absolute; inset: 0; border: 1px solid rgb(19 18 22 / .08); border-radius: inherit; }
@@ -121,13 +121,16 @@ section:first-child { margin-top: 0; }
 .ramp li.on-dark { color: #fff; }
 .type-panel { margin-top: 28px; border-radius: 24px; overflow: hidden; background: var(--panel); }
 .type-card { container-type: inline-size; padding: 40px 48px 48px; }
-.type-card h4 { margin: 0; padding-bottom: 28px; border-bottom: 1px solid #e3e2e9; font-size: 20px; line-height: 28px; font-weight: 500; }
+.palette h4, .type-card h4 { margin: 0; padding-bottom: 28px; border-bottom: 1px solid #e3e2e9; font-size: 20px; line-height: 28px; font-weight: 500; }
 .face { margin-top: 36px; font-size: min(16cqi, 96px); line-height: 1.084; font-weight: 700; letter-spacing: -.01em; white-space: nowrap; }
 .type-scale { width: 100%; border-collapse: separate; border-spacing: 0; table-layout: fixed; text-align: left; }
 .type-scale th, .type-scale td { width: 33.33%; padding: 20px 0; font-size: 16px; line-height: 24px; font-weight: inherit; }
 .type-scale th:first-child { padding-left: 48px; }
 .type-scale thead th { padding-top: 16px; padding-bottom: 16px; background: #e3e2e9; font-size: 12px; line-height: 16px; font-weight: 500; letter-spacing: .04em; text-transform: uppercase; color: var(--soft); }
 .type-scale tbody tr + tr > * { border-top: 1px solid #e3e2e9; }
+.board { margin-top: 28px; border-radius: 24px; overflow: hidden; background: #efebff; }
+.board h4 { margin: 0 48px; padding: 40px 0 28px; border-bottom: 1px solid #dbd2fe; font-size: 20px; line-height: 28px; font-weight: 500; }
+.board .panel-img { margin: 0 12px; border-radius: 0; background: none; }
 .notes { margin: 20px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px 24px; }
 .notes li { font-size: 14px; line-height: 20px; color: var(--soft); padding-top: 12px; border-top: 1px solid var(--line); }
 
@@ -162,11 +165,15 @@ section:first-child { margin-top: 0; }
   .ramp li { padding-top: 12px; font-size: 10px; }
   .type-panel { border-radius: 16px; }
   .type-card { padding: 24px 20px; }
-  .type-card h4 { padding-bottom: 20px; font-size: 18px; line-height: 24px; }
+  .palette h4, .type-card h4 { padding-bottom: 20px; font-size: 18px; line-height: 24px; }
   .face { margin-top: 20px; }
   .type-scale th:first-child { padding-left: 20px; }
   .panel-img { border-radius: 16px; overflow-x: auto; }
   .panel-img img { min-width: 640px; }
+  .board { border-radius: 16px; }
+  .board h4 { margin: 0 20px; padding: 24px 0 20px; font-size: 18px; line-height: 24px; }
+  .board .panel-img { margin: 0; }
+  .board .panel-img img { min-width: 1200px; }
 }
 </style>
 </head>
@@ -353,6 +360,7 @@ section:first-child { margin-top: 0; }
           <p class="body">We built one shared library for the whole app: 32 components, 1,512 icons, 242 colour tokens and 30 text styles, all set in Google Sans. Colours come in two layers. Base tokens hold the raw palette, and semantic tokens like text/primary or surface/brand-subtle say where each colour is used. Every one of the 23 journeys was rebuilt from these parts, so a new practice mode now starts from pieces that already exist.</p>
         </div>
         <div class="palette">
+          <h4>Colours</h4>
           <div class="ramp wide"><p>Primary / Purple</p><ol><li style="background:#efebff">50</li><li style="background:#dbd2fe">100</li><li style="background:#c0b4f9">200</li><li style="background:#a491f3">300</li><li style="background:#8e75f0">400</li><li style="background:#7342fa" class="on-dark">500</li><li style="background:#5b13ec" class="on-dark">600</li><li style="background:#430fbd" class="on-dark">700</li><li style="background:#2c0891" class="on-dark">800</li><li style="background:#250868" class="on-dark">900</li></ol></div>
           <div class="ramp wide"><p>Neutral / Grey</p><ol><li style="background:#f4f4f6">50</li><li style="background:#ececef">100</li><li style="background:#e3e2e9">200</li><li style="background:#d9d8df">300</li><li style="background:#928fa3">400</li><li style="background:#5f5c70" class="on-dark">500</li><li style="background:#474554" class="on-dark">600</li><li style="background:#34323e" class="on-dark">700</li><li style="background:#24222a" class="on-dark">800</li><li style="background:#131216" class="on-dark">900</li></ol></div>
           <div class="ramp"><p>Success / Green</p><ol><li style="background:#cdf9cd">100</li><li style="background:#90e990">300</li><li style="background:#48cb48">500</li></ol></div>
@@ -375,6 +383,10 @@ section:first-child { margin-top: 0; }
             <tr style="font-weight:600"><th scope="row">Overline</th><td>SemiBold</td><td>10</td></tr>
           </tbody>
         </table>
+        </div>
+        <div class="board">
+          <h4>Components</h4>
+          <div class="panel-img"><img src="assets/work/peerup-redesign/ds-components.webp?v=4" width="3195" height="2750" loading="lazy" alt="PeerUp components laid out together: profile card, daily words, payment, call time, streak, notifications, partner filters, call feedback, achievements, AI teacher card, bottom nav, buttons, interests and a quiz question"></div>
         </div>
       </div>
 
