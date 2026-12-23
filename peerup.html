@@ -43,7 +43,7 @@ img { display: block; max-width: none; }
 .wrap { container-type: inline-size; max-width: 1920px; margin: 0 auto; }
 .canvas {
   --u: calc(100cqw / 1920);
-  position: relative; height: calc(18163 * var(--u));
+  position: relative; height: calc(16484 * var(--u));
   background: var(--panel); overflow: hidden;
 }
 /* the frame's 40px white border sits over everything, like the stroke in Figma */
@@ -149,7 +149,7 @@ h1.a, h2.a, h3.a { white-space: nowrap; }
   padding: calc(40 * var(--u)) 0;
 }
 /* faint sound waves behind the numbers, like the map lines in the reference */
-.imp-art { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; overflow: visible; }
+.imp-art { position: absolute; inset: 0 0 auto; width: 100%; height: calc(905 * var(--u)); z-index: 0; pointer-events: none; overflow: visible; }
 .imp > div { position: relative; z-index: 1; }
 .imp-n {
   margin: 0; font-weight: 700;
@@ -168,8 +168,24 @@ h1.a, h2.a, h3.a { white-space: nowrap; }
   margin: calc(16 * var(--u)) 0 0; color: var(--soft);
   font: 700 calc(26 * var(--u)) / 1.2 var(--sans); letter-spacing: .1em; text-transform: uppercase;
 }
-.imp-row { display: grid; grid-template-columns: 1fr 1fr; gap: calc(40 * var(--u)); margin-top: calc(80 * var(--u)); }
-.imp-conv { margin-top: calc(72 * var(--u)); }
+/* below the downloads: the three rates in one column on the left, the happy flow phone on the right */
+.imp-split { display: grid; grid-template-columns: 860fr 862fr; align-items: center; margin-top: calc(90 * var(--u)); }
+.imp-rates { display: grid; gap: calc(104 * var(--u)); padding-left: calc(120 * var(--u)); text-align: left; }
+/* pull the plus signs onto the same left edge as the labels */
+.imp-rates .imp-n { margin-left: -.07em; }
+.ph3 { --p: var(--u); position: relative; justify-self: center; perspective: calc(1900 * var(--p)); }
+/* ring and line that fades out towards the phone */
+.ph3-line { position: absolute; right: calc(100% + 34 * var(--p)); top: 9%; width: calc(250 * var(--p)); height: 2px; background: linear-gradient(90deg, #6e68cd, rgba(110, 104, 205, 0)); }
+.ph3-line::before { content: ''; position: absolute; right: 100%; top: 50%; width: calc(20 * var(--p)); height: calc(20 * var(--p)); box-sizing: border-box; border: calc(6 * var(--p)) solid #6e68cd; border-radius: 50%; translate: 0 -50%; }
+.ph3-body { position: relative; width: calc(440 * var(--p)); height: calc(921 * var(--p)); transform-style: preserve-3d; transform: rotateX(3deg) rotateY(-17deg) rotateZ(.6deg); }
+.ph3-body > i, .ph3-face { position: absolute; inset: 0; border-radius: calc(70 * var(--p)); }
+.ph3-body > i { background: #1b1b20; transform: translateZ(calc(var(--i) * -3.2 * var(--p))); }
+.ph3-body > i:nth-of-type(n+5):nth-of-type(-n+13) { background: #34343c; }
+.ph3-body > i:last-of-type { background: #6c6c78; }
+.ph3-face { background: #08080a; box-shadow: inset 0 0 0 calc(2 * var(--p)) #3a3a42; }
+.ph3-shadow { position: absolute; inset: calc(40 * var(--p)) calc(20 * var(--p)) calc(-20 * var(--p)); border-radius: calc(80 * var(--p)); background: rgba(62, 50, 150, .42); filter: blur(calc(46 * var(--p))); transform: translateZ(calc(-90 * var(--p))); }
+.ph3-btn { position: absolute; right: calc(-1.5 * var(--p)); top: calc(250 * var(--p)); width: calc(18 * var(--p)); height: calc(120 * var(--p)); border-radius: calc(8 * var(--p)); background: #15151a; box-shadow: 0 0 0 calc(1 * var(--p)) #4c4c56; transform-origin: 100% 50%; transform: translateZ(calc(-17 * var(--p))) rotateY(90deg); }
+.ph3-island { position: absolute; left: 50%; top: calc(29 * var(--p)); width: calc(116 * var(--p)); height: calc(33 * var(--p)); margin-left: calc(-58 * var(--p)); border-radius: 99px; background: radial-gradient(circle at 86% 50%, #23264a 0, #10111f calc(5 * var(--p)), #000 calc(7 * var(--p))); }
 
 /* ---------- Flows ---------- */
 .note { font-size: calc(19 * var(--u)); text-wrap: balance; line-height: 1.3; font-weight: 500; color: #020252; translate: 0 -100%; }
@@ -241,8 +257,8 @@ h1.a, h2.a, h3.a { white-space: nowrap; }
   background: linear-gradient(90deg, #5a50d8, #8f87f3); color: #fff; font: 600 calc(21 * var(--u)) / 1 var(--sans); white-space: nowrap;
 }
 
-/* the final-flow recording plays inside the phone's screen */
-.phone-video { z-index: 3; height: calc(746 * var(--u)); border-radius: calc(40 * var(--u)); object-fit: cover; background: #fff; }
+/* the happy flow recording fills the tilted phone's screen */
+.phone-video { position: absolute; left: calc(14 * var(--p)); top: calc(14 * var(--p)); width: calc(412 * var(--p)); height: calc(893 * var(--p)); border-radius: calc(56 * var(--p)); object-fit: cover; background: #08080a; }
 
 /* back to the home page */
 .back {
@@ -274,13 +290,14 @@ h1.a, h2.a, h3.a { white-space: nowrap; }
   img.a { width: 100%; }
 
   /* hero */
-  .sec.hero { margin: 0 8px; padding: 88px 16px 0; overflow: hidden; border-radius: 0; }
+  .sec.hero { margin: 0 8px; padding: 88px 16px 0; overflow: hidden; overflow: clip; border-radius: 0; }
   .hero-bg { position: absolute; inset: 0; width: auto; height: auto; }
   .kicker { --m: 13px; position: relative; }
   .title { --m: max(34px, 6.4vw); position: relative; line-height: 1.05 !important; white-space: normal; }
   h1.a, h2.a, h3.a { white-space: normal; }
   .hero-hand { clip-path: none; }
-  .hero .stage { display: block; position: relative; margin: 20px auto 0; width: 100%; aspect-ratio: 1240 / 1050; --ox: 360; --oy: 432; --u: calc(100cqw / 1290); }
+  /* no scroll box here: the hand is a little taller than the stage, so a scroll box could slide and cut the top of the phone */
+  .hero .stage { overflow: visible; display: block; position: relative; margin: 20px auto 0; width: 100%; aspect-ratio: 1240 / 1050; --ox: 360; --oy: 432; --u: calc(100cqw / 1290); }
   .hero .stage .a { position: absolute; left: calc((var(--x) - var(--ox)) * var(--u)); top: calc((var(--y) - var(--oy)) * var(--u)); width: calc(var(--w) * var(--u)); }
   .hero .stage .chip { width: auto; height: auto; padding: 6px 12px 6px 9px; font-size: 13px; gap: 4px; }
   .hero .stage .chip span { font-size: 14px; }
@@ -339,8 +356,10 @@ h1.a, h2.a, h3.a { white-space: nowrap; }
   .n-xl { font-size: clamp(34px, 15vw, 96px); }
   .n-l { font-size: clamp(28px, 10vw, 64px); }
   .imp-l { font-size: 11px; margin-top: 8px; }
-  .imp-row { gap: 12px; margin-top: 30px; }
-  .imp-conv { margin-top: 28px; }
+  .imp-art { height: 330px; }
+  .imp-split { grid-template-columns: 1fr 1fr; margin-top: 40px; }
+  .imp-rates { gap: 34px; padding-left: 36px; }
+  .ph3 { --p: .66px; }
 
   .list { margin-top: 24px !important; }
   .list li { padding-left: 22px; margin-bottom: 14px; }
@@ -370,6 +389,14 @@ h1.a, h2.a, h3.a { white-space: nowrap; }
   .sec > h3.a + p.a { margin-top: 6px; }
   .sec > .row + p.a, .sec > p.a + p.a { margin-top: 18px; }
 }
+/* no free space beside the phone here */
+@media (max-width: 767px) { .ph3-line { display: none; } }
+@media (max-width: 599px) {
+  .imp-split { grid-template-columns: 1fr; gap: 44px; }
+  .imp-rates { gap: 28px; padding-left: 0; text-align: center; }
+  .imp-rates .imp-n { margin-left: 0; }
+  .ph3 { --p: .58px; }
+}
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .back { transition: none; } .kicker, .title, .hero-hand, .chip { animation: none; } }
 </style>
 </head>
@@ -387,8 +414,8 @@ h1.a, h2.a, h3.a { white-space: nowrap; }
   <div class="blob" style="--x:1244;--y:1837;--w:850" aria-hidden="true"></div>
   <div class="blob" style="--x:-334;--y:3160;--w:884" aria-hidden="true"></div>
   <div class="blob" style="--x:1261;--y:4150;--w:884" aria-hidden="true"></div>
-  <div class="blob" style="--x:-315;--y:6600;--w:884" aria-hidden="true"></div>
-  <div class="blob" style="--x:-226;--y:15017;--w:884" aria-hidden="true"></div>
+  <div class="blob" style="--x:-315;--y:7112;--w:884" aria-hidden="true"></div>
+  <div class="blob" style="--x:-226;--y:15529;--w:884" aria-hidden="true"></div>
 
   <!-- ===== Hero ===== -->
   <header class="sec hero">
@@ -396,10 +423,10 @@ h1.a, h2.a, h3.a { white-space: nowrap; }
     <p class="a t kicker" style="--x:882;--y:134;--w:157;--fs:35;--lh:43">PEERUP</p>
     <h1 class="a t title" style="--x:239;--y:193;--w:1440;--fs:124;--lh:124"><span style="letter-spacing:.01em">Lifting PeerUp’s</span><br><span style="letter-spacing:.03em">conversion to 37%</span></h1>
     <div class="stage">
-      <img class="a hero-hand" style="--x:699;--y:438;--w:788" src="assets/work/peerup/hero-hand.webp" width="1576" height="2076" alt="PeerUp's AI mentor, Miss Maya, mid-call on a phone held by a wooden hand">
+      <img class="a hero-hand" style="--x:699;--y:438;--w:788" src="assets/work/peerup/n-hero-hand.webp?v=4" width="1576" height="2076" alt="PeerUp's AI mentor, Miss Maya, mid-call on a phone held by a wooden hand">
       <span class="a chip pink r" style="--x:1178;--y:642;--w:297;--d:.45s"><span aria-hidden="true">🌍</span>10+ languages</span>
       <span class="a chip blue l" style="--x:161;--y:765;--w:467;--d:.55s"><span aria-hidden="true">🎤</span>workplace communication</span>
-      <span class="a chip pink" style="--x:495;--y:1001;--w:324;--d:.65s"><span aria-hidden="true">✨</span>onboarding flow</span>
+      <span class="a chip pink" style="--x:468;--y:1001;--w:324;--d:.65s"><span aria-hidden="true">✨</span>onboarding flow</span>
       <span class="a chip blue r" style="--x:1326;--y:1033;--w:263;--d:.75s"><span aria-hidden="true">📞</span>AI voice call</span>
     </div>
   </header>
@@ -442,9 +469,9 @@ h1.a, h2.a, h3.a { white-space: nowrap; }
   <section class="sec" aria-label="PeerUp brand and app">
     <div class="row">
       <img class="a tile tile1" style="--x:100;--y:2572;--w:556" src="assets/work/peerup/tile1.webp" width="1200" height="1528" alt="PeerUp logo over a desk of notes and pens">
-      <img class="a tile-logo" style="--x:250;--y:2813;--w:237" src="assets/work/peerup/tile1-logo.webp" width="474" height="581" alt="">
-      <img class="a tile" style="--x:682;--y:2572;--w:556" src="assets/work/peerup/tile2.webp" width="1252" height="1528" alt="PeerUp home screen: practice with peers and with AI characters">
-      <img class="a tile tile3" style="--x:1264;--y:2572;--w:556" src="assets/work/peerup/tile3.webp?v=7" width="1192" height="1528" alt="The PeerUp app icon on a phone home screen">
+      <img class="a tile-logo" style="--x:250;--y:2813;--w:237" src="assets/work/peerup/n-tile-logo.webp" width="948" height="1162" alt="">
+      <img class="a tile" style="--x:682;--y:2572;--w:556" src="assets/work/peerup/n-tile-home-lilac.webp" width="1252" height="1528" alt="New PeerUp home screen: practice with peers and talk with Miss Maya">
+      <img class="a tile tile3" style="--x:1264;--y:2572;--w:556" src="assets/work/peerup/n-tile-icon-lilac.webp" width="1192" height="1528" alt="The PeerUp app icon on a phone home screen">
     </div>
   </section>
 
@@ -456,57 +483,64 @@ h1.a, h2.a, h3.a { white-space: nowrap; }
         <p class="imp-n n-xl">10 lakh+</p>
         <p class="imp-l">app downloads</p>
       </div>
-      <div class="imp-row">
-        <div><p class="imp-n n-l c-violet">+8%</p><p class="imp-l">activation rate</p></div>
-        <div><p class="imp-n n-l c-pink">+17%</p><p class="imp-l">completion rate</p></div>
-      </div>
-      <div class="imp-conv">
-        <p class="imp-n n-l c-deep">+12 pts</p>
-        <p class="imp-l">conversion rate, 25% → 37%</p>
+      <div class="imp-split">
+        <div class="imp-rates">
+          <div><p class="imp-n n-l c-violet">+8%</p><p class="imp-l">activation rate</p></div>
+          <div><p class="imp-n n-l c-pink">+17%</p><p class="imp-l">completion rate</p></div>
+          <div><p class="imp-n n-l c-deep">+12 pts</p><p class="imp-l">conversion rate, 25% → 37%</p></div>
+        </div>
+        <!-- the happy flow recording, inside a tilted phone (the thin layers behind the face give it its thickness) -->
+        <div class="ph3">
+          <span class="ph3-line" aria-hidden="true"></span>
+          <div class="ph3-body">
+            <span class="ph3-shadow" aria-hidden="true"></span>
+            <i style="--i:16" aria-hidden="true"></i><i style="--i:15" aria-hidden="true"></i><i style="--i:14" aria-hidden="true"></i><i style="--i:13" aria-hidden="true"></i><i style="--i:12" aria-hidden="true"></i><i style="--i:11" aria-hidden="true"></i><i style="--i:10" aria-hidden="true"></i><i style="--i:9" aria-hidden="true"></i><i style="--i:8" aria-hidden="true"></i><i style="--i:7" aria-hidden="true"></i><i style="--i:6" aria-hidden="true"></i><i style="--i:5" aria-hidden="true"></i><i style="--i:4" aria-hidden="true"></i><i style="--i:3" aria-hidden="true"></i><i style="--i:2" aria-hidden="true"></i><i style="--i:1" aria-hidden="true"></i>
+            <b class="ph3-btn" aria-hidden="true"></b>
+            <div class="ph3-face">
+              <video class="phone-video" src="assets/work/peerup/n-happy-flow.mp4?v=3" poster="assets/work/peerup/n-happy-flow-poster.webp?v=2" autoplay muted loop playsinline preload="metadata" aria-label="Screen recording of the final PeerUp onboarding, with a tap on each choice: name, profile, interests, picking a feature, a gift box that opens to show 75% off Pro, the Pro plan, a first AI call with Miss Maya, then the home screen"></video>
+              <span class="ph3-island" aria-hidden="true"></span>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </section>
 
   <!-- ===== Original flows ===== -->
   <section class="sec" aria-labelledby="of-h">
-    <h2 id="of-h" class="a t b h-big" style="--x:100;--y:4528;--w:900;--fs:59;--lh:40">Original Flows</h2>
-    <div class="stage" style="--sox:60;--soy:4644;--sw:1776;--sh:600;--mu:.8px">
+    <h2 id="of-h" class="a t b h-big" style="--x:100;--y:5040;--w:900;--fs:59;--lh:40">Original Flows</h2>
+    <div class="stage" style="--sox:60;--soy:5156;--sw:1776;--sh:600;--mu:.8px">
       <div class="inner">
-        <p class="a note" style="--x:293;--y:4754;--w:170">Back icon looks very outdated</p>
-        <p class="a note" style="--x:488;--y:4754;--w:172">Not even 5% of people are giving the profile picture</p>
-        <p class="a note" style="--x:876;--y:4754;--w:172">The icons are a darker color of purple, why?</p>
-        <p class="a note" style="--x:1070;--y:4754;--w:172">The icon colors look really off &amp; readability is zero</p>
-        <p class="a note" style="--x:1653;--y:4754;--w:172">Once the user is told all is set up, there is no nudge to start a call</p>
-        <svg class="a dd" style="--x:305;--y:4759;--w:29;z-index:5" viewBox="0 0 29 86" fill="none" stroke="#020252" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.0 82.0 C19.0 76.0 22.0 42.0 20.0 4.0"/><path d="M16.6 11.3 L20.0 4.0 L24.1 10.9"/></svg>
-        <svg class="a dd" style="--x:877;--y:4759;--w:18;z-index:5" viewBox="0 0 18 74" fill="none" stroke="#020252" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.0 70.0 C14.0 50.0 10.0 28.0 8.0 4.0"/><path d="M4.8 11.4 L8.0 4.0 L12.3 10.7"/></svg>
-        <svg class="a dd" style="--x:501;--y:4761;--w:29;z-index:5" viewBox="0 0 29 86" fill="none" stroke="#020252" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M25.0 82.0 C13.0 66.0 7.0 36.0 8.0 4.0"/><path d="M4.0 10.9 L8.0 4.0 L11.5 11.2"/></svg>
-        <svg class="a dd" style="--x:1596;--y:4975;--w:75;z-index:5" viewBox="0 0 75 72" fill="none" stroke="#020252" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.0 68.0 C34.0 66.0 56.0 40.0 70.0 4.0"/><path d="M63.9 9.2 L70.0 4.0 L70.9 11.9"/></svg>
-        <img class="a" style="--x:97;--y:4809;--w:172" src="assets/work/peerup/of-name-framed.webp?v=2" width="746" height="1610" alt="Original screen: name">
-        <img class="a" style="--x:291;--y:4809;--w:172" src="assets/work/peerup/of-age-framed.webp?v=2" width="746" height="1610" alt="Original screen: age">
-        <img class="a" style="--x:486;--y:4809;--w:172" src="assets/work/peerup/of-pic-framed.webp?v=2" width="746" height="1610" alt="Original screen: profile picture">
-        <img class="a" style="--x:680;--y:4809;--w:172" src="assets/work/peerup/of-level-framed.webp?v=2" width="746" height="1610" alt="Original screen: English level">
-        <img class="a" style="--x:874;--y:4809;--w:172" src="assets/work/peerup/of-job-framed.webp?v=2" width="746" height="1610" alt="Original screen: work profile">
-        <img class="a" style="--x:1068;--y:4809;--w:172" src="assets/work/peerup/of-interests-framed.webp?v=2" width="746" height="1610" alt="Original screen: interests">
-        <img class="a" style="--x:1263;--y:4809;--w:172" src="assets/work/peerup/of-setup-framed.webp?v=2" width="746" height="1610" alt="Original screen: setup complete">
-        <img class="a" style="--x:1457;--y:4809;--w:172" src="assets/work/peerup/of-paywall-framed.webp?v=2" width="746" height="1610" alt="Original screen: Pro membership offer">
-        <img class="a" style="--x:1651;--y:4809;--w:172" src="assets/work/peerup/of-home-framed.webp?v=2" width="746" height="1610" alt="Original home screen">
-        <p class="a label" style="--x:152;--y:5201;--w:60">Name</p>
-        <p class="a label" style="--x:356;--y:5201;--w:40">Age</p>
-        <p class="a label" style="--x:481;--y:5201;--w:180">Getting a profile picture</p>
-        <p class="a label" style="--x:690;--y:5201;--w:150">Learning their level</p>
-        <p class="a label" style="--x:909;--y:5201;--w:100">Professions</p>
-        <p class="a label" style="--x:1093;--y:5201;--w:120">Other interests</p>
-        <p class="a label" style="--x:1268;--y:5201;--w:160">Knowledge on setup</p>
-        <p class="a label" style="--x:1487;--y:5201;--w:110">Pro plan offer</p>
-        <p class="a label" style="--x:1681;--y:5201;--w:110">Home screen</p>
+        <p class="a note" style="--x:488;--y:5266;--w:172">Not even 5% of people are giving the profile picture</p>
+        <p class="a note" style="--x:1653;--y:5266;--w:172">Once the user is told all is set up, there is no nudge to start a call</p>
+        <svg class="a dd" style="--x:501;--y:5273;--w:29;z-index:5" viewBox="0 0 29 86" fill="none" stroke="#020252" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M25.0 82.0 C13.0 66.0 7.0 36.0 8.0 4.0"/><path d="M4.0 10.9 L8.0 4.0 L11.5 11.2"/></svg>
+        <svg class="a dd" style="--x:1596;--y:5487;--w:75;z-index:5" viewBox="0 0 75 72" fill="none" stroke="#020252" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.0 68.0 C34.0 66.0 56.0 40.0 70.0 4.0"/><path d="M63.9 9.2 L70.0 4.0 L70.9 11.9"/></svg>
+        <img class="a" style="--x:97;--y:5321;--w:172" src="assets/work/peerup/n-ofn-name.webp" width="746" height="1610" alt="Onboarding screen: name">
+        <img class="a" style="--x:291;--y:5321;--w:172" src="assets/work/peerup/n-ofn-age.webp" width="746" height="1610" alt="Onboarding screen: age">
+        <img class="a" style="--x:486;--y:5321;--w:172" src="assets/work/peerup/n-ofn-pic.webp?v=3" width="746" height="1610" alt="Onboarding screen: profile picture">
+        <img class="a" style="--x:680;--y:5321;--w:172" src="assets/work/peerup/n-ofn-level.webp" width="746" height="1610" alt="Onboarding screen: English level">
+        <img class="a" style="--x:874;--y:5321;--w:172" src="assets/work/peerup/n-ofn-job.webp" width="746" height="1610" alt="Onboarding screen: ideal job">
+        <img class="a" style="--x:1068;--y:5321;--w:172" src="assets/work/peerup/n-ofn-interests.webp" width="746" height="1610" alt="Onboarding screen: interests">
+        <img class="a" style="--x:1263;--y:5321;--w:172" src="assets/work/peerup/n-ofn-setup.webp" width="746" height="1610" alt="Onboarding screen: onboarding finished">
+        <img class="a" style="--x:1457;--y:5321;--w:172" src="assets/work/peerup/n-ofn-paywall.webp" width="746" height="1610" alt="Onboarding screen: Pro membership offer">
+        <img class="a" style="--x:1651;--y:5321;--w:172" src="assets/work/peerup/n-ofn-home.webp" width="746" height="1610" alt="Home screen">
+        <p class="a label" style="--x:152;--y:5713;--w:60">Name</p>
+        <p class="a label" style="--x:356;--y:5713;--w:40">Age</p>
+        <p class="a label" style="--x:481;--y:5713;--w:180">Getting a profile picture</p>
+        <p class="a label" style="--x:690;--y:5713;--w:150">Learning their level</p>
+        <p class="a label" style="--x:909;--y:5713;--w:100">Professions</p>
+        <p class="a label" style="--x:1093;--y:5713;--w:120">Other interests</p>
+        <p class="a label" style="--x:1268;--y:5713;--w:160">Knowledge on setup</p>
+        <p class="a label" style="--x:1487;--y:5713;--w:110">Pro plan offer</p>
+        <p class="a label" style="--x:1681;--y:5713;--w:110">Home screen</p>
       </div>
     </div>
   </section>
 
   <!-- ===== Problems ===== -->
   <section class="sec" aria-labelledby="pr-h">
-    <h2 id="pr-h" class="a t b h-big" style="--x:100;--y:5418;--w:1000;--fs:59;--lh:40">Problems Identified</h2>
-    <ul class="a goal-grid prob-cols" style="--x:100;--y:5549;--w:1720">
+    <h2 id="pr-h" class="a t b h-big" style="--x:100;--y:5930;--w:1000;--fs:59;--lh:40">Problems Identified</h2>
+    <ul class="a goal-grid prob-cols" style="--x:100;--y:6061;--w:1720">
       <li class="gcol"><p class="hl">17% of users dropped off right after finishing onboarding.</p></li>
       <li class="gcol"><p>PeerUp is built around speaking, but onboarding never made that clear.</p></li>
       <li class="gcol"><p>Onboarding asked a lot of questions but gave users nothing to interact with or learn in return.</p></li>
@@ -516,8 +550,8 @@ h1.a, h2.a, h3.a { white-space: nowrap; }
 
   <!-- ===== Goals ===== -->
   <section class="sec" aria-labelledby="go-h">
-    <h2 id="go-h" class="a t b h-big" style="--x:100;--y:6051;--w:900;--fs:59;--lh:40">Goals to work on</h2>
-    <ul class="a goal-grid" style="--x:100;--y:6182;--w:1720">
+    <h2 id="go-h" class="a t b h-big" style="--x:100;--y:6563;--w:900;--fs:59;--lh:40">Goals to work on</h2>
+    <ul class="a goal-grid" style="--x:100;--y:6694;--w:1720">
       <li class="gcol"><span class="gicon"><img src="assets/work/peerup/g2-eyes.webp" style="--ih:84" width="292" height="240" alt=""></span><p>Introduce the app’s features &amp; values</p></li>
       <li class="gcol"><span class="gicon"><img src="assets/work/peerup/g2-coin.webp" style="--ih:100" width="236" height="248" alt=""></span><p>Include feature dedicated pricing &amp; purchase screens</p></li>
       <li class="gcol"><span class="gicon"><img src="assets/work/peerup/g2-flow.webp" style="--ih:74" width="212" height="220" alt=""></span><p>Keep the flow short—5 to 7 screens max</p></li>
@@ -527,8 +561,8 @@ h1.a, h2.a, h3.a { white-space: nowrap; }
 
   <!-- ===== Experiments ===== -->
   <section class="sec" aria-labelledby="ex-h">
-    <h2 id="ex-h" class="a t b h-big" style="--x:100;--y:6715;--w:700;--fs:59;--lh:40">Experiments</h2>
-    <ol class="a xcards" style="--x:100;--y:6880;--w:1720">
+    <h2 id="ex-h" class="a t b h-big" style="--x:100;--y:7227;--w:700;--fs:59;--lh:40">Experiments</h2>
+    <ol class="a xcards" style="--x:100;--y:7392;--w:1720">
       <li class="xc">
         <span class="xc-glow" aria-hidden="true"></span>
         <div class="xc-in"><p class="xc-n">01</p><p class="xc-t">Let users discover features by picking a favourite.</p><span class="xc-tag">Chosen</span></div>
@@ -550,43 +584,43 @@ h1.a, h2.a, h3.a { white-space: nowrap; }
 
   <!-- ===== Experiment screens ===== -->
   <section class="sec" aria-labelledby="es-h">
-    <h2 id="es-h" class="a t b h-big" style="--x:100;--y:7511;--w:1000;--fs:59;--lh:40">Experiment screens</h2>
+    <h2 id="es-h" class="a t b h-big" style="--x:100;--y:8023;--w:1000;--fs:59;--lh:40">Experiment screens</h2>
 
-    <h3 class="a t b h-sm" style="--x:100;--y:7627;--w:997;--fs:43;--lh:40">Experiment 1</h3>
-    <p class="a t rg" style="--x:100;--y:7681;--w:1720;--fs:30;--lh:42;--ls:-.02em">Use side-by-side cards for each feature: <b>Feature, How it helps, When to use</b></p>
+    <h3 class="a t b h-sm" style="--x:100;--y:8139;--w:997;--fs:43;--lh:40">Experiment 1</h3>
+    <p class="a t rg" style="--x:100;--y:8193;--w:1720;--fs:30;--lh:42;--ls:-.02em">Use side-by-side cards for each feature: <b>Feature, How it helps, When to use</b></p>
     <div class="row">
-      <img class="a" style="--x:100;--y:7803;--w:374" src="assets/work/peerup/e1-a.webp" width="748" height="1518" alt="Experiment 1: what feature are you excited about?">
-      <img class="a" style="--x:549;--y:7803;--w:374" src="assets/work/peerup/e1-b.webp" width="748" height="1518" alt="Experiment 1: practise with humans card">
-      <img class="a" style="--x:997;--y:7803;--w:374" src="assets/work/peerup/e1-c.webp" width="748" height="1519" alt="Experiment 1: practise with AI characters card">
-      <img class="a" style="--x:1446;--y:7803;--w:374" src="assets/work/peerup/e1-d.webp" width="748" height="1518" alt="Experiment 1: beginner English course card">
+      <img class="a" style="--x:100;--y:8315;--w:374" src="assets/work/peerup/n-e1-pick.webp" width="748" height="1518" alt="Experiment 1: which feature excites you?">
+      <img class="a" style="--x:549;--y:8315;--w:374" src="assets/work/peerup/n-e1-humans.webp?v=3" width="748" height="1518" alt="Experiment 1: talk with real people, 1,03,034 people talk daily on PeerUp">
+      <img class="a" style="--x:997;--y:8315;--w:374" src="assets/work/peerup/n-e1-ai.webp?v=5" width="748" height="1518" alt="Experiment 1: practice with AI characters, 1000+ AI characters">
+      <img class="a" style="--x:1446;--y:8315;--w:374" src="assets/work/peerup/n-e1-course.webp?v=3" width="748" height="1518" alt="Experiment 1: courses, 1,03,034 people have improved their English">
     </div>
-    <p class="a t rg" style="--x:100;--y:8612;--w:1720;--fs:30;--lh:42;--ls:-.02em">Users didn’t see a long list of features. They picked the one they were most curious about, &amp; we went on to explain it further.</p>
-    <p class="a t b" style="--x:100;--y:8787;--w:1720;--fs:36;--lh:40;font-style:italic">Experiment 2 was not carried out because that was not fulfilling our innate principles</p>
+    <p class="a t rg" style="--x:100;--y:9124;--w:1720;--fs:30;--lh:42;--ls:-.02em">Users didn’t see a long list of features. They picked the one they were most curious about, &amp; we went on to explain it further.</p>
+    <p class="a t b" style="--x:100;--y:9299;--w:1720;--fs:36;--lh:40;font-style:italic">Experiment 2 was not carried out because that was not fulfilling our innate principles</p>
 
-    <h3 class="a t b h-sm" style="--x:100;--y:8965;--w:997;--fs:43;--lh:40">Experiment 3</h3>
-    <p class="a t rg" style="--x:100;--y:9019;--w:1720;--fs:30;--lh:42;--ls:-.02em">Use your main AI character as well as our mascot, Miss Maya, to show what all app has to offer.</p>
+    <h3 class="a t b h-sm" style="--x:100;--y:9477;--w:997;--fs:43;--lh:40">Experiment 3</h3>
+    <p class="a t rg" style="--x:100;--y:9531;--w:1720;--fs:30;--lh:42;--ls:-.02em">Use your main AI character as well as our mascot, Miss Maya, to show what all app has to offer.</p>
     <div class="row">
-      <img class="a" style="--x:100;--y:9141;--w:410" src="assets/work/peerup/e3-a-m.webp" width="748" height="1534" alt="Experiment 3: Miss Maya speaking">
-      <img class="a" style="--x:537;--y:9141;--w:410" src="assets/work/peerup/e3-b-m4.webp" width="748" height="1518" alt="Experiment 3: Miss Maya lists the features">
-      <img class="a" style="--x:973;--y:9141;--w:410" src="assets/work/peerup/e3-c-m4.webp" width="748" height="1518" alt="Experiment 3: user picks an AI call">
-      <img class="a" style="--x:1410;--y:9141;--w:410" src="assets/work/peerup/e3-d-m5.webp" width="748" height="1518" alt="Experiment 3: Miss Maya connects the AI call with Mr. Einstein">
+      <img class="a" style="--x:100;--y:9653;--w:410" src="assets/work/peerup/n-e3-speak.webp" width="748" height="1534" alt="Experiment 3: Miss Maya explains what the app offers">
+      <img class="a" style="--x:537;--y:9653;--w:410" src="assets/work/peerup/n-e3-hint.webp" width="748" height="1518" alt="Experiment 3: Maya lists the features, with a hint option">
+      <img class="a" style="--x:973;--y:9653;--w:410" src="assets/work/peerup/n-e3-reply.webp?v=2" width="748" height="1518" alt="Experiment 3: user asks for an AI call with Mr. Einstein">
+      <img class="a" style="--x:1410;--y:9653;--w:410" src="assets/work/peerup/n-e3-connect.webp?v=2" width="748" height="1518" alt="Experiment 3: Maya connects the user to Mr. Einstein">
     </div>
 
-    <h3 class="a t b h-sm" style="--x:100;--y:10149;--w:1645;--fs:43;--lh:40">Experiment 4</h3>
-    <p class="a t rg" style="--x:100;--y:10203;--w:1720;--fs:30;--lh:42;--ls:-.02em">Initiating a call before the onboarding ends so that people can be activated &amp; have a feel of the app before they reach the home page.</p>
+    <h3 class="a t b h-sm" style="--x:100;--y:10661;--w:1645;--fs:43;--lh:40">Experiment 4</h3>
+    <p class="a t rg" style="--x:100;--y:10715;--w:1720;--fs:30;--lh:42;--ls:-.02em">Initiating a call before the onboarding ends so that people can be activated &amp; have a feel of the app before they reach the home page.</p>
     <div class="row">
-      <img class="a" style="--x:100;--y:10325;--w:410" src="assets/work/peerup/e4-a-m.webp" width="842" height="1662" alt="Experiment 4: AI call begins during onboarding">
-      <img class="a" style="--x:537;--y:10325;--w:410" src="assets/work/peerup/e4-b-m.webp" width="842" height="1662" alt="Experiment 4: user’s turn to speak, with a hint option">
-      <img class="a" style="--x:973;--y:10325;--w:410" src="assets/work/peerup/e4-d-m2.webp" width="842" height="1662" alt="Experiment 4: user answers and gets a Perfect Dialogue tag">
-      <img class="a" style="--x:1410;--y:10325;--w:410" src="assets/work/peerup/e4-e-m2.webp" width="842" height="1662" alt="Experiment 4: user gets an Advance Word tag for saying meticulously">
+      <img class="a" style="--x:100;--y:10837;--w:410" src="assets/work/peerup/n-e4-speak.webp" width="842" height="1662" alt="Experiment 4: Miss Maya starts the call">
+      <img class="a" style="--x:537;--y:10837;--w:410" src="assets/work/peerup/n-e4-hint.webp" width="842" height="1662" alt="Experiment 4: user’s turn to speak, with a hint option">
+      <img class="a" style="--x:973;--y:10837;--w:410" src="assets/work/peerup/n-e4-perfect.webp?v=2" width="842" height="1662" alt="Experiment 4: user’s reply earns a Perfect Dialogue tag">
+      <img class="a" style="--x:1410;--y:10837;--w:410" src="assets/work/peerup/n-e4-word.webp?v=2" width="842" height="1662" alt="Experiment 4: user’s reply earns an Advance Word tag">
     </div>
 
   </section>
 
   <!-- ===== Finalized flow ===== -->
   <section class="sec" aria-labelledby="ff-h">
-    <h2 id="ff-h" class="a t b h-big" style="--x:100;--y:11357;--w:900;--fs:59;--lh:40">Finalized flow</h2>
-    <svg class="a flow-lines" style="--x:0;--y:11400;--w:1920" viewBox="0 0 1920 3700" width="1920" height="3700" fill="none" aria-hidden="true">
+    <h2 id="ff-h" class="a t b h-big" style="--x:100;--y:11869;--w:900;--fs:59;--lh:40">Finalized flow</h2>
+    <svg class="a flow-lines" style="--x:0;--y:11912;--w:1920" viewBox="0 0 1920 3700" width="1920" height="3700" fill="none" aria-hidden="true">
       <g stroke="#7f79dc" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
         <path d="M1425 913C1425 969 1326 1001 1195 1001H1030C899 1001 800 1037 800 1093V1123M789 1111L800 1123L811 1111"/>
         <path d="M1685 1991C1685 2047 1586 2079 1455 2079H470C339 2079 240 2115 240 2171V2201M229 2189L240 2201L251 2189"/>
@@ -595,82 +629,51 @@ h1.a, h2.a, h3.a { white-space: nowrap; }
       <g fill="#6a63d6"><circle cx="1425" cy="873" r="24" opacity=".14"/><circle cx="1425" cy="873" r="18" opacity=".28"/><circle cx="1425" cy="873" r="12"/></g><g fill="#6a63d6"><circle cx="1685" cy="1951" r="24" opacity=".14"/><circle cx="1685" cy="1951" r="18" opacity=".28"/><circle cx="1685" cy="1951" r="12"/></g><g fill="#6a63d6"><circle cx="825" cy="3029" r="24" opacity=".14"/><circle cx="825" cy="3029" r="18" opacity=".28"/><circle cx="825" cy="3029" r="12"/></g>
     </svg>
     <div class="flow-part l">
-      <h3 class="a t b h-sm" style="--x:100;--y:11473;--w:600;--fs:43;--lh:40">Onboarding basics</h3>
-      <p class="a t rg" style="--x:100;--y:11527;--w:800;--fs:30;--lh:42;--ls:-.02em">These screens have been there from the start</p>
+      <h3 class="a t b h-sm" style="--x:100;--y:11985;--w:600;--fs:43;--lh:40">Onboarding basics</h3>
+      <p class="a t rg" style="--x:100;--y:12039;--w:800;--fs:30;--lh:42;--ls:-.02em">These screens have been there from the start</p>
       <div class="flow-grid">
-        <img class="a" style="--x:80;--y:11638;--w:300" src="assets/work/peerup/f-1.webp" width="834" height="1704" alt="Final flow 1: what is your name?">
-        <img class="a" style="--x:380;--y:11638;--w:300" src="assets/work/peerup/f-2-m2.webp" width="834" height="1704" alt="Final flow 2: set up your profile picture">
-        <img class="a" style="--x:680;--y:11638;--w:300" src="assets/work/peerup/f-3.webp" width="834" height="1704" alt="Final flow 3: what are you currently doing?">
-        <img class="a" style="--x:980;--y:11638;--w:300" src="assets/work/peerup/f-4.webp" width="834" height="1704" alt="Final flow 4: what is your work profile?">
-        <img class="a" style="--x:1280;--y:11638;--w:300" src="assets/work/peerup/f-5.webp" width="834" height="1704" alt="Final flow 5: choose 3 or more interests">
+        <img class="a" style="--x:80;--y:12150;--w:300" src="assets/work/peerup/n-name.webp" width="834" height="1704" alt="Final flow: what is your name?">
+        <img class="a" style="--x:380;--y:12150;--w:300" src="assets/work/peerup/n-pic.webp?v=3" width="834" height="1704" alt="Final flow: select your profile picture">
+        <img class="a" style="--x:680;--y:12150;--w:300" src="assets/work/peerup/n-doing.webp" width="834" height="1704" alt="Final flow: what are you currently doing?">
+        <img class="a" style="--x:980;--y:12150;--w:300" src="assets/work/peerup/n-job.webp" width="834" height="1704" alt="Final flow: what’s your job profile?">
+        <img class="a" style="--x:1280;--y:12150;--w:300" src="assets/work/peerup/n-interests.webp" width="834" height="1704" alt="Final flow: choose 3 or more interests">
       </div>
     </div>
     <svg class="flow-link" viewBox="0 0 327 128" fill="none" aria-hidden="true"><path d="M80 32V34C80 53 104 66 138 66H189C223 66 247 79 247 98V118M240.4 110.8L247 118L253.6 110.8" stroke="#7f79dc" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><g fill="#6a63d6"><circle cx="80" cy="14" r="12" opacity=".14"/><circle cx="80" cy="14" r="9" opacity=".28"/><circle cx="80" cy="14" r="6"/></g></svg>
     <div class="flow-part r">
-      <h3 class="a t b h-sm" style="--x:660;--y:12551;--w:600;--fs:43;--lh:40">Experiment 1</h3>
-      <p class="a t rg" style="--x:660;--y:12605;--w:800;--fs:30;--lh:42;--ls:-.02em">What feature are you excited about?</p>
+      <h3 class="a t b h-sm" style="--x:660;--y:13063;--w:600;--fs:43;--lh:40">Experiment 1</h3>
+      <p class="a t rg" style="--x:660;--y:13117;--w:800;--fs:30;--lh:42;--ls:-.02em">What feature are you excited about?</p>
       <div class="flow-grid">
-        <img class="a" style="--x:640;--y:12716;--w:300" src="assets/work/peerup/f-pick.webp" width="834" height="1704" alt="Final flow 6: what feature are you excited about?">
-        <img class="a" style="--x:940;--y:12716;--w:300" src="assets/work/peerup/f-humans.webp" width="834" height="1704" alt="Final flow 7: practice with humans, 1,03,034 people talk daily on PeerUp">
-        <img class="a" style="--x:1240;--y:12716;--w:300" src="assets/work/peerup/f-ai.webp" width="834" height="1704" alt="Final flow: practice with AI characters, 1000+ AI characters">
-        <img class="a" style="--x:1540;--y:12716;--w:300" src="assets/work/peerup/f-course.webp" width="834" height="1704" alt="Final flow: beginner level English course">
+        <img class="a" style="--x:640;--y:13228;--w:300" src="assets/work/peerup/n-pick.webp" width="834" height="1704" alt="Final flow: which feature excites you?">
+        <img class="a" style="--x:940;--y:13228;--w:300" src="assets/work/peerup/n-humans.webp?v=3" width="834" height="1704" alt="Final flow: talk with real people, 1,03,034 people talk daily on PeerUp">
+        <img class="a" style="--x:1240;--y:13228;--w:300" src="assets/work/peerup/n-ai.webp?v=5" width="834" height="1704" alt="Final flow: practice with AI characters, 1000+ AI characters">
+        <img class="a" style="--x:1540;--y:13228;--w:300" src="assets/work/peerup/n-course.webp?v=3" width="834" height="1704" alt="Final flow: courses, 1,03,034 people have improved their English">
       </div>
     </div>
     <svg class="flow-link" viewBox="0 0 327 128" fill="none" aria-hidden="true"><path d="M247 32V34C247 53 223 66 189 66H138C104 66 80 79 80 98V118M73.4 110.8L80 118L86.6 110.8" stroke="#7f79dc" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><g fill="#6a63d6"><circle cx="247" cy="14" r="12" opacity=".14"/><circle cx="247" cy="14" r="9" opacity=".28"/><circle cx="247" cy="14" r="6"/></g></svg>
     <div class="flow-part l">
-      <h3 class="a t b h-sm" style="--x:100;--y:13629;--w:600;--fs:43;--lh:40">Paywall</h3>
-      <p class="a t rg" style="--x:100;--y:13683;--w:800;--fs:30;--lh:42;--ls:-.02em">A gift box opens, then the offer and the Pro plan</p>
+      <h3 class="a t b h-sm" style="--x:100;--y:14141;--w:600;--fs:43;--lh:40">Paywall</h3>
+      <p class="a t rg" style="--x:100;--y:14195;--w:800;--fs:30;--lh:42;--ls:-.02em">A gift box opens, then the offer and the Pro plan</p>
       <div class="flow-grid">
-        <img class="a" style="--x:80;--y:13794;--w:300" src="assets/work/peerup/f-gift.webp" width="834" height="1704" alt="Final flow: a gift box opens, special gift for you">
-        <img class="a" style="--x:380;--y:13794;--w:300" src="assets/work/peerup/f-6.webp" width="834" height="1704" alt="Final flow 8: special offer, 75% off Pro">
-        <img class="a" style="--x:680;--y:13794;--w:300" src="assets/work/peerup/f-7.webp" width="834" height="1704" alt="Final flow 9: become a Pro member">
+        <img class="a" style="--x:80;--y:14306;--w:300" src="assets/work/peerup/n-gift.webp" width="834" height="1704" alt="Final flow: an open gift box full of coins, special gift for you">
+        <img class="a" style="--x:380;--y:14306;--w:300" src="assets/work/peerup/n-offer.webp" width="834" height="1704" alt="Final flow: PRO crown with a 75% off tag, limited time offer">
+        <img class="a" style="--x:680;--y:14306;--w:300" src="assets/work/peerup/n-pay.webp" width="834" height="1704" alt="Final flow: Pro membership benefits">
       </div>
     </div>
     <svg class="flow-link" viewBox="0 0 327 128" fill="none" aria-hidden="true"><path d="M80 32V34C80 53 104 66 138 66H189C223 66 247 79 247 98V118M240.4 110.8L247 118L253.6 110.8" stroke="#7f79dc" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><g fill="#6a63d6"><circle cx="80" cy="14" r="12" opacity=".14"/><circle cx="80" cy="14" r="9" opacity=".28"/><circle cx="80" cy="14" r="6"/></g></svg>
     <div class="flow-part r">
-      <h3 class="a t b h-sm" style="--x:960;--y:14707;--w:600;--fs:43;--lh:40">Experiment 4</h3>
-      <p class="a t rg" style="--x:960;--y:14761;--w:800;--fs:30;--lh:42;--ls:-.02em">A call with Miss Maya, then the home page</p>
+      <h3 class="a t b h-sm" style="--x:960;--y:15219;--w:600;--fs:43;--lh:40">Experiment 4</h3>
+      <p class="a t rg" style="--x:960;--y:15273;--w:800;--fs:30;--lh:42;--ls:-.02em">A call with Miss Maya, then the home page</p>
       <div class="flow-grid">
-        <img class="a" style="--x:940;--y:14872;--w:300" src="assets/work/peerup/f-8-s.webp" width="834" height="1704" alt="Final flow 10: first AI call with Miss Maya">
-        <img class="a" style="--x:1240;--y:14872;--w:300" src="assets/work/peerup/f-end-s.webp" width="834" height="1704" alt="Final flow 11: ending the call, speak for at least 2 minutes to receive feedback">
-        <img class="a" style="--x:1540;--y:14872;--w:300" src="assets/work/peerup/f-home.webp" width="834" height="1704" alt="Final flow 12: PeerUp home screen">
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== Changes in between ===== -->
-  <section class="sec" aria-labelledby="ch-h">
-    <h2 id="ch-h" class="a t b h-big" style="--x:100;--y:15686;--w:1100;--fs:59;--lh:40">Changes in between</h2>
-    <h3 class="a t b h-sm" style="--x:100;--y:15802;--w:600;--fs:43;--lh:40">Icon Changes</h3>
-    <p class="a t rg" style="--x:100;--y:15856;--w:1024;--fs:30;--lh:40">The icons lacked visual appeal, the heavy purple made the screens look dull. After reviewing competitor apps, we switched to colored icons to add liveliness &amp; improve contrast.</p>
-    <div class="stage fit" style="--sox:170;--soy:16046;--sw:1560;--sh:560;--mu:calc((100cqw - 48px) / 1560)">
-      <div class="inner">
-        <img class="a" style="--x:182;--dx:-82;--y:16150;--w:196" src="assets/work/peerup/c-s1.webp" width="393" height="833" alt="">
-        <img class="a" style="--x:335;--dx:-82;--y:16056;--w:195" src="assets/work/peerup/c-s2.webp" width="391" height="919" alt="">
-        <img class="a" style="--x:472;--dx:-82;--y:16175;--w:196" src="assets/work/peerup/c-s3.webp" width="393" height="833" alt="Onboarding screens with the old purple icons">
-        <img class="a" style="--x:785;--dx:23;--y:16062;--w:397" src="assets/work/peerup/c-old.webp" width="794" height="1062" alt="Old icons: heavy purple tiles">
-        <svg class="a glow-up" style="--x:1186;--dx:67;--y:16221;--w:126" viewBox="0 0 150 90" fill="none" stroke="#020252" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Glow up!"><text x="34" y="28" transform="rotate(-6 70 20)" font-family="Caveat, cursive" font-size="30" fill="#c2419d" stroke="none">glow up!</text><path d="M12 64C40 44 80 82 120 54"/><path d="M108 46l13 7-10 11"/></svg>
-        <img class="a" style="--x:1315;--dx:112;--y:16062;--w:393" src="assets/work/peerup/c-new.webp" width="787" height="1062" alt="New icons: coloured illustrations on white">
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== Happy flow ===== -->
-  <section class="sec" aria-labelledby="hf-h">
-    <h2 id="hf-h" class="a t b h-big" style="--x:100;--y:17166;--w:782;--fs:59;--lh:74">Happy flow to<br>the final concept</h2>
-    <p class="a t sb" style="--x:100;--y:17344;--w:600;--fs:40;--lh:40;color:var(--ink-2);--m:19px">(Reorder flow concept)</p>
-    <div class="stage fit" style="--sox:1060;--soy:16785;--sw:660;--sh:900;--mu:calc(min(100cqw, 420px) / 660)">
-      <div class="inner" style="margin:0 auto">
-        <img class="a" style="--x:1074;--y:16793;--w:139" src="assets/work/peerup/h-burst.svg" alt="">
-        <img class="a" style="--x:1150;--y:16868;--w:416" src="assets/work/peerup/h-phone.webp" width="832" height="1626" alt="">
-        <video class="a phone-video" style="--x:1185;--y:16901;--w:344" src="assets/work/peerup/happy-flow.mp4" poster="assets/work/peerup/happy-flow-poster.webp" autoplay muted loop playsinline preload="metadata" aria-label="Screen recording of the final PeerUp onboarding: name, a welcome gift, a first AI call with Miss Maya, feedback, then the home screen"></video>
-        <img class="a" style="--x:1586;--y:16818;--w:122" src="assets/work/peerup/h-arrow.svg" alt="">
+        <img class="a" style="--x:940;--y:15384;--w:300" src="assets/work/peerup/n-call.webp" width="834" height="1704" alt="Final flow: first AI call with Miss Maya">
+        <img class="a" style="--x:1240;--y:15384;--w:300" src="assets/work/peerup/n-end.webp" width="834" height="1704" alt="Final flow: do you want to end the conversation with Miss Maya?">
+        <img class="a" style="--x:1540;--y:15384;--w:300" src="assets/work/peerup/n-home.webp" width="834" height="1704" alt="Final flow: PeerUp home screen">
       </div>
     </div>
   </section>
 
   <section class="sec" aria-label="Thank you">
-    <p class="a t b h-big thanks" style="--x:610;--y:17841;--w:700;text-align:center;--fs:59;--lh:122">THANK YOU !!</p>
+    <p class="a t b h-big thanks" style="--x:610;--y:16162;--w:700;text-align:center;--fs:59;--lh:122">THANK YOU !!</p>
   </section>
 
 </main>
