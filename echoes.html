@@ -128,6 +128,19 @@ main > * + * { margin-top: 96px; }
 
 /* adoption timeline */
 .steps { padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.tokens { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; background: var(--card); border-radius: 16px; padding: 32px; }
+.tk { background: #fff; border-radius: 12px; padding: 20px 18px; }
+.tk .use { margin-top: 2px; font-size: 13px; line-height: 20px; color: #71717a; }
+.tk ul { margin: 0; padding: 0; list-style: none; }
+.tk li { display: flex; align-items: center; gap: 12px; margin-top: 14px; font-size: 12px; line-height: 16px; color: #71717a; }
+.tk b { display: block; font-weight: 500; font-size: 13.5px; line-height: 18px; color: #09090b; }
+.sw { flex: none; box-sizing: border-box; display: flex; align-items: center; justify-content: center; width: 38px; height: 38px; border: 1px solid #e4e4e7; border-radius: 8px; font-weight: 600; font-size: 17px; }
+.sw.on { background: #525252; }
+.tk-text .sw { color: var(--c); }
+.tk-surface .sw { background: var(--c); border-color: rgba(0, 0, 0, .1); }
+.tk-border .sw { border: 3px solid var(--c); }
+.tk-border .sw.on { outline: 1px solid #d4d4d8; }
+.tk-icon svg { width: 20px; height: 20px; fill: var(--c); }
 .steps li { list-style: none; background: var(--card); border-radius: 16px; border-top: 4px solid var(--orange-deep); padding: 24px; }
 /* the three sides of the app: same cards, without the timeline bar */
 .sides li { border-top: 0; }
@@ -219,6 +232,8 @@ main > * + * { margin-top: 96px; }
   .next p:last-child { font-size: 15px; line-height: 22px; }
 
   /* wide visuals with small text: scroll sideways instead of shrinking */
+  .tokens { display: flex; gap: 12px; overflow-x: auto; padding: 20px; margin-left: -20px; margin-right: -20px; border-radius: 0; scroll-snap-type: x proximity; scroll-padding: 20px; scrollbar-width: thin; }
+  .tk { flex: 0 0 236px; box-sizing: border-box; scroll-snap-align: start; }
   .scroll { overflow-x: auto; margin-left: -20px; margin-right: -20px; padding: 0 20px 6px; scrollbar-width: thin; }
   .scroll > img { width: 720px; max-width: none; }
 }
@@ -307,14 +322,71 @@ main > * + * { margin-top: 96px; }
   <section class="col" aria-labelledby="colour-h">
     <div class="head"><h2 id="colour-h" class="fill">A three-layer design system, so components never touch a raw hex</h2></div>
     <p class="lead">The three layers are base, semantic and component. Base tokens hold the raw values, like Color/Orange/400. Semantic tokens name a job (text, surface, border or icon) and point at a base token. Components only use the semantic layer, so the other designers pick a role instead of guessing a hex.</p>
-    <div class="blk scroll"><img src="assets/work/echoes/token-chain.webp?v=5" width="2240" height="408" alt="Token chain: the base token Color/Orange/400 (#F37C20, the raw value) feeds the semantic token Color/Text/Brand-Primary (brand text and icons), which the Secondary button uses. The button uses the role, never the hex." loading="lazy"></div>
+    <div class="blk scroll"><img src="assets/work/echoes/token-chain.webp?v=6" width="2240" height="408" alt="Token chain: the base token Color/Orange/400 (#F37C20, the raw value) feeds the semantic token Color/Text/Brand-Primary (brand text), which the Secondary button uses. The button uses the role, never the hex." loading="lazy"></div>
     <div class="card note blk">
       <p class="lbl">The brand orange had to change</p>
       <p class="txt">The first brand orange was lighter and brighter. With white text on it, it failed WCAG AA contrast in Figma's check (4.5:1 for normal text, 3:1 for large text), so I made the brand colour itself deeper until it passed.</p>
       <img src="assets/work/echoes/brand-change.webp?v=4" width="2112" height="288" alt="Before: a 'Pay ₹1,250' button in the lighter, brighter orange (approximate, recreated). After: the same button in Color/Orange/500, #E96C0C, which Echoes uses today." loading="lazy">
     </div>
     <div class="blk scroll"><img src="assets/work/echoes/ramps.webp?v=4" width="2240" height="864" alt="Base colours: 142 variables in 11 groups. Ten-step ramps for orange, blue, green, red, yellow, purple, pink and grey." loading="lazy"></div>
-    <div class="blk scroll"><img src="assets/work/echoes/semantic.webp?v=4" width="2240" height="640" alt="Semantic roles. Text, 11 roles, such as Brand-Primary, Highlight, Success, Error and Warning. Surface, 16 roles, such as Primary, Tertiary and Brand-Primary-Light. Border, 8 roles, such as Default, Medium and Bold. Icon, 14 roles, such as Primary, Secondary and On-surface-bold." loading="lazy"></div>
+    <div class="tokens blk" role="group" aria-label="Semantic colour tokens" tabindex="0">
+      <div class="tk tk-text">
+        <p class="lbl">Text · 11</p>
+        <p class="use">What people read</p>
+        <ul>
+          <li><span class="sw" style="--c:#f37c20" aria-hidden="true">Aa</span><span><b>Brand-Primary</b>Orange/400</span></li>
+          <li><span class="sw" style="--c:#8a4de5" aria-hidden="true">Aa</span><span><b>Highlight</b>Purple/500</span></li>
+          <li><span class="sw" style="--c:#4ad025" aria-hidden="true">Aa</span><span><b>Success</b>Green/500</span></li>
+          <li><span class="sw" style="--c:#e72727" aria-hidden="true">Aa</span><span><b>Error</b>Red/500</span></li>
+          <li><span class="sw" style="--c:#f7c618" aria-hidden="true">Aa</span><span><b>Warning</b>Yellow/500</span></li>
+          <li><span class="sw" style="--c:#000" aria-hidden="true">Aa</span><span><b>Primary</b>Black</span></li>
+          <li><span class="sw" style="--c:#525252" aria-hidden="true">Aa</span><span><b>Primary-Subtle</b>Grey/800</span></li>
+          <li><span class="sw" style="--c:#186ddc" aria-hidden="true">Aa</span><span><b>Secondary</b>Blue/600</span></li>
+        </ul>
+      </div>
+      <div class="tk tk-surface">
+        <p class="lbl">Surface · 16</p>
+        <p class="use">What sits behind it</p>
+        <ul>
+          <li><span class="sw" style="--c:#fff" aria-hidden="true"></span><span><b>Primary</b>White</span></li>
+          <li><span class="sw" style="--c:#ababab" aria-hidden="true"></span><span><b>Tertiary</b>Grey/300</span></li>
+          <li><span class="sw" style="--c:#fee2cd" aria-hidden="true"></span><span><b>Brand-Primary</b>Orange/100</span></li>
+          <li><span class="sw" style="--c:#dfe7fb" aria-hidden="true"></span><span><b>Brand-Secondary</b>Blue/100</span></li>
+          <li><span class="sw" style="--c:#fff3eb" aria-hidden="true"></span><span><b>Brand-Primary-Light</b>Orange/50</span></li>
+          <li><span class="sw" style="--c:#f6ccac" aria-hidden="true"></span><span><b>Brand-Primary-Bold</b>Orange/200</span></li>
+          <li><span class="sw" style="--c:#ebf1ff" aria-hidden="true"></span><span><b>Brand-Secondary-Light</b>Blue/50</span></li>
+          <li><span class="sw" style="--c:#c8daf9" aria-hidden="true"></span><span><b>Brand-Secondary-Bold</b>Blue/200</span></li>
+        </ul>
+      </div>
+      <div class="tk tk-border">
+        <p class="lbl">Border · 8</p>
+        <p class="use">What outlines it</p>
+        <ul>
+          <li><span class="sw on" style="--c:#fff" aria-hidden="true"></span><span><b>White</b>White</span></li>
+          <li><span class="sw" style="--c:#c4c4c4" aria-hidden="true"></span><span><b>Default</b>Grey/200</span></li>
+          <li><span class="sw" style="--c:#ababab" aria-hidden="true"></span><span><b>Medium</b>Grey/300</span></li>
+          <li><span class="sw" style="--c:#8c8c8c" aria-hidden="true"></span><span><b>Bold</b>Grey/400</span></li>
+          <li><span class="sw" style="--c:#e96c0c" aria-hidden="true"></span><span><b>Brand-Primary</b>Orange/500</span></li>
+          <li><span class="sw" style="--c:#186ddc" aria-hidden="true"></span><span><b>Brand-Secondary</b>Blue/600</span></li>
+          <li><span class="sw" style="--c:#389c1c" aria-hidden="true"></span><span><b>Success</b>Green/700</span></li>
+          <li><span class="sw" style="--c:#e3b50c" aria-hidden="true"></span><span><b>Warning</b>Yellow/600</span></li>
+        </ul>
+      </div>
+      <div class="tk tk-icon">
+        <p class="lbl">Icon · 14</p>
+        <p class="use">What points to it</p>
+        <ul>
+          <li><span class="sw" style="--c:#000" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.5a6.5 6.5 0 0 0-6.5 6.5c0 5.4-2.2 7.2-2.2 7.2a.9.9 0 0 0 .6 1.6h16.2a.9.9 0 0 0 .6-1.6S18.5 14.4 18.5 9A6.5 6.5 0 0 0 12 2.5zM9.3 19.5a2.8 2.8 0 0 0 5.4 0z"/></svg></span><span><b>Primary</b>Black</span></li>
+          <li><span class="sw" style="--c:#454545" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.5a6.5 6.5 0 0 0-6.5 6.5c0 5.4-2.2 7.2-2.2 7.2a.9.9 0 0 0 .6 1.6h16.2a.9.9 0 0 0 .6-1.6S18.5 14.4 18.5 9A6.5 6.5 0 0 0 12 2.5zM9.3 19.5a2.8 2.8 0 0 0 5.4 0z"/></svg></span><span><b>Secondary</b>Grey/900</span></li>
+          <li><span class="sw" style="--c:#c05707" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.5a6.5 6.5 0 0 0-6.5 6.5c0 5.4-2.2 7.2-2.2 7.2a.9.9 0 0 0 .6 1.6h16.2a.9.9 0 0 0 .6-1.6S18.5 14.4 18.5 9A6.5 6.5 0 0 0 12 2.5zM9.3 19.5a2.8 2.8 0 0 0 5.4 0z"/></svg></span><span><b>On-surface-bold</b>Orange/700</span></li>
+          <li><span class="sw on" style="--c:#fff3eb" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.5a6.5 6.5 0 0 0-6.5 6.5c0 5.4-2.2 7.2-2.2 7.2a.9.9 0 0 0 .6 1.6h16.2a.9.9 0 0 0 .6-1.6S18.5 14.4 18.5 9A6.5 6.5 0 0 0 12 2.5zM9.3 19.5a2.8 2.8 0 0 0 5.4 0z"/></svg></span><span><b>On-Surface-subtle</b>Orange/50</span></li>
+          <li><span class="sw" style="--c:#f37c20" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.5a6.5 6.5 0 0 0-6.5 6.5c0 5.4-2.2 7.2-2.2 7.2a.9.9 0 0 0 .6 1.6h16.2a.9.9 0 0 0 .6-1.6S18.5 14.4 18.5 9A6.5 6.5 0 0 0 12 2.5zM9.3 19.5a2.8 2.8 0 0 0 5.4 0z"/></svg></span><span><b>Brand-Primary</b>Orange/400</span></li>
+          <li><span class="sw" style="--c:#165cc5" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.5a6.5 6.5 0 0 0-6.5 6.5c0 5.4-2.2 7.2-2.2 7.2a.9.9 0 0 0 .6 1.6h16.2a.9.9 0 0 0 .6-1.6S18.5 14.4 18.5 9A6.5 6.5 0 0 0 12 2.5zM9.3 19.5a2.8 2.8 0 0 0 5.4 0z"/></svg></span><span><b>Brand-Secondary</b>Blue/700</span></li>
+          <li><span class="sw" style="--c:#41b620" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.5a6.5 6.5 0 0 0-6.5 6.5c0 5.4-2.2 7.2-2.2 7.2a.9.9 0 0 0 .6 1.6h16.2a.9.9 0 0 0 .6-1.6S18.5 14.4 18.5 9A6.5 6.5 0 0 0 12 2.5zM9.3 19.5a2.8 2.8 0 0 0 5.4 0z"/></svg></span><span><b>Success</b>Green/600</span></li>
+          <li><span class="sw" style="--c:#a34a06" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.5a6.5 6.5 0 0 0-6.5 6.5c0 5.4-2.2 7.2-2.2 7.2a.9.9 0 0 0 .6 1.6h16.2a.9.9 0 0 0 .6-1.6S18.5 14.4 18.5 9A6.5 6.5 0 0 0 12 2.5zM9.3 19.5a2.8 2.8 0 0 0 5.4 0z"/></svg></span><span><b>Warning</b>Orange/800</span></li>
+        </ul>
+      </div>
+    </div>
   </section>
 
   <!-- ===== Spacing & radius (dark) ===== -->
