@@ -106,6 +106,10 @@ main > * + * { margin-top: 96px; }
 .note { padding: 32px; }
 .note .txt { margin-top: 20px; font-weight: 500; font-size: 16px; line-height: 24px; }
 .note .txt + img, .note .txt + .scroll { margin-top: 20px; }
+.modals { margin-top: 24px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; align-items: start; }
+.modals figure { margin: 0; }
+.modals figcaption { margin-bottom: 10px; font-size: 14px; line-height: 20px; color: #52525b; }
+.modals img { display: block; width: 100%; height: auto; border-radius: 13px; }
 
 /* decisions */
 .dec { display: grid; grid-template-columns: 390px 1fr; gap: 40px; padding: 32px; align-items: center; }
@@ -205,6 +209,7 @@ main > * + * { margin-top: 96px; }
   .req ul { margin-top: 16px; font-size: 15px; line-height: 22px; }
   .req li + li { margin-top: 8px; }
   .note { padding: 20px; }
+  .modals { margin-top: 16px; grid-template-columns: 1fr; gap: 20px; }
   .note .txt { margin-top: 12px; font-size: 15px; line-height: 22px; }
   .dec, .doc { grid-template-columns: 1fr; gap: 20px; padding: 20px; }
   .doc { gap: 8px; }
@@ -401,7 +406,11 @@ main > * + * { margin-top: 96px; }
     <div class="card note blk g24">
       <p class="lbl">Modal</p>
       <p class="txt">Confirms actions you can't undo, like blocking a card. The heading and the body line can each be turned off, so it covers a full warning, a short note, or a one-line question.</p>
-      <div class="scroll"><img src="assets/work/echoes/modal.webp?v=3" width="2112" height="409" alt="Three modal variants: Default with the heading 'Block your card?' and the line 'You won't be able to pay with this card until you unblock it', Sub-heading with only the line, and Heading with only the question. Each has No and Yes buttons." loading="lazy"></div>
+      <div class="modals">
+        <figure><figcaption>Default</figcaption><img src="assets/work/echoes/modal-default.webp?v=1" width="886" height="565" alt="Modal with the heading 'Block your card?', the line 'You won't be able to pay with this card until you unblock it', and No and Yes buttons" loading="lazy"></figure>
+        <figure><figcaption>Sub-heading</figcaption><img src="assets/work/echoes/modal-subheading.webp?v=1" width="886" height="492" alt="Modal with only the line 'You won't be able to pay with this card until you unblock it', and No and Yes buttons" loading="lazy"></figure>
+        <figure><figcaption>Heading</figcaption><img src="assets/work/echoes/modal-heading.webp?v=1" width="886" height="432" alt="Modal with only the heading 'Block your card?', and No and Yes buttons" loading="lazy"></figure>
+      </div>
     </div>
     <div class="card note blk g24">
       <p class="lbl">Avatar</p>
