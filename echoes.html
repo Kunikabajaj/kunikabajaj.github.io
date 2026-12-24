@@ -135,12 +135,13 @@ main > * + * { margin-top: 96px; }
 .tk li { display: flex; align-items: center; gap: 12px; margin-top: 14px; font-size: 12px; line-height: 16px; color: #71717a; }
 .tk b { display: block; font-weight: 500; font-size: 13.5px; line-height: 18px; color: #09090b; }
 .sw { flex: none; box-sizing: border-box; display: flex; align-items: center; justify-content: center; width: 38px; height: 38px; border: 1px solid #e4e4e7; border-radius: 8px; font-weight: 600; font-size: 17px; }
-.sw.on { background: #525252; }
+.tk-border .sw.on { background: #525252; }
 .tk-text .sw { color: var(--c); }
 .tk-surface .sw { background: var(--c); border-color: rgba(0, 0, 0, .1); }
 .tk-border .sw { border: 3px solid var(--c); }
 .tk-border .sw.on { outline: 1px solid #d4d4d8; }
 .tk-icon svg { width: 20px; height: 20px; fill: var(--c); }
+.tk-icon .sw.on svg { stroke: #a1a1aa; stroke-width: 1; }
 .steps li { list-style: none; background: var(--card); border-radius: 16px; border-top: 4px solid var(--orange-deep); padding: 24px; }
 /* the three sides of the app: same cards, without the timeline bar */
 .sides li { border-top: 0; }
