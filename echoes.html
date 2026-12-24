@@ -28,7 +28,7 @@
   --sans: 'Geist', system-ui, sans-serif;
   --orange: #f37c20; --orange-deep: #e96c0c;
   --ink: #09090b; --muted: #71717a; --grey: #525252;
-  --card: #f5f5f5; --peach: #fff3eb;
+  --card: #efefef; --peach: #fff3eb;
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
@@ -282,7 +282,7 @@ main > * + * { margin-top: 96px; }
       <div class="goal"><p class="lbl">Goal 1</p><p>Everyone's screens should look like the same app.</p></div>
       <div class="goal"><p class="lbl">Goal 2</p><p>Anything we'd draw twice gets built once, as a component.</p></div>
     </div>
-    <img class="blk g24" src="assets/work/echoes/buttons-row.webp?v=4" width="2240" height="248" alt="Four Echoes buttons: Pay now (primary), Add card (secondary), Confirm (success) and Block card (error)">
+    <img class="blk g24" src="assets/work/echoes/buttons-row.webp?v=7" width="2240" height="248" alt="Five Echoes buttons: Pay now (primary), Add card (secondary), Confirm (success), Block card (warning) and Try again (error)">
     <p class="cap">Now there's one button, and type, state and size are settings on it.</p>
   </section>
 
@@ -300,21 +300,21 @@ main > * + * { margin-top: 96px; }
         <li>Used by me and 3 other designers on the app team</li>
       </ul>
     </div>
-    <img src="assets/work/echoes/nav-states.webp?v=3" width="846" height="992" alt="The bottom navigation in five states, one for each active tab: Home, Cards, Scan, Alerts and Profile" loading="lazy">
+    <img src="assets/work/echoes/nav-states.webp?v=4" width="846" height="992" alt="The bottom navigation in five states, one for each active tab: Home, Cards, Scan, Alerts and Profile" loading="lazy">
   </section>
 
   <!-- ===== Colour ===== -->
   <section class="col" aria-labelledby="colour-h">
     <div class="head"><h2 id="colour-h" class="fill">A three-layer design system, so components never touch a raw hex</h2></div>
     <p class="lead">The three layers are base, semantic and component. Base tokens hold the raw values, like Color/Orange/400. Semantic tokens name a job (text, surface, border or icon) and point at a base token. Components only use the semantic layer, so the other designers pick a role instead of guessing a hex.</p>
-    <div class="blk scroll"><img src="assets/work/echoes/token-chain.webp?v=4" width="2240" height="408" alt="Token chain: the base token Color/Orange/400 (#F37C20, the raw value) feeds the semantic token Color/Text/Brand-Primary (brand text and icons), which the Secondary button uses. The button uses the role, never the hex." loading="lazy"></div>
+    <div class="blk scroll"><img src="assets/work/echoes/token-chain.webp?v=5" width="2240" height="408" alt="Token chain: the base token Color/Orange/400 (#F37C20, the raw value) feeds the semantic token Color/Text/Brand-Primary (brand text and icons), which the Secondary button uses. The button uses the role, never the hex." loading="lazy"></div>
     <div class="card note blk">
       <p class="lbl">The brand orange had to change</p>
       <p class="txt">The first brand orange was lighter and brighter. With white text on it, it failed WCAG AA contrast in Figma's check (4.5:1 for normal text, 3:1 for large text), so I made the brand colour itself deeper until it passed.</p>
-      <img src="assets/work/echoes/brand-change.webp?v=3" width="2112" height="288" alt="Before: a 'Pay ₹1,250' button in the lighter, brighter orange (approximate, recreated). After: the same button in Color/Orange/500, #E96C0C, which Echoes uses today." loading="lazy">
+      <img src="assets/work/echoes/brand-change.webp?v=4" width="2112" height="288" alt="Before: a 'Pay ₹1,250' button in the lighter, brighter orange (approximate, recreated). After: the same button in Color/Orange/500, #E96C0C, which Echoes uses today." loading="lazy">
     </div>
-    <div class="blk scroll"><img src="assets/work/echoes/ramps.webp?v=3" width="2240" height="864" alt="Base colours: 142 variables in 11 groups. Ten-step ramps for orange, blue, green, red, yellow, purple, pink and grey." loading="lazy"></div>
-    <div class="blk scroll"><img src="assets/work/echoes/semantic.webp?v=3" width="2240" height="640" alt="Semantic roles. Text, 11 roles, such as Brand-Primary, Highlight, Success, Error and Warning. Surface, 16 roles, such as Primary, Tertiary and Brand-Primary-Light. Border, 8 roles, such as Default, Medium and Bold. Icon, 14 roles, such as Primary, Secondary and On-surface-bold." loading="lazy"></div>
+    <div class="blk scroll"><img src="assets/work/echoes/ramps.webp?v=4" width="2240" height="864" alt="Base colours: 142 variables in 11 groups. Ten-step ramps for orange, blue, green, red, yellow, purple, pink and grey." loading="lazy"></div>
+    <div class="blk scroll"><img src="assets/work/echoes/semantic.webp?v=4" width="2240" height="640" alt="Semantic roles. Text, 11 roles, such as Brand-Primary, Highlight, Success, Error and Warning. Surface, 16 roles, such as Primary, Tertiary and Brand-Primary-Light. Border, 8 roles, such as Default, Medium and Bold. Icon, 14 roles, such as Primary, Secondary and On-surface-bold." loading="lazy"></div>
   </section>
 
   <!-- ===== Spacing & radius (dark) ===== -->
@@ -322,8 +322,8 @@ main > * + * { margin-top: 96px; }
     <div class="col">
       <div class="head"><p class="pill">Spacing &amp; radius</p><h2 id="space-h">A 4px scale, and radius that grows with size</h2></div>
       <p class="lead">Spacing goes up in steps of 4, with a few half-steps (2, 6, 10, 14) for the tight gaps inside components. Radius started as one value for everything, but small elements looked too round, so now it grows with the size of the component.</p>
-      <div class="blk scroll"><img src="assets/work/echoes/spacing.webp?v=4" width="2240" height="304" alt="The spacing scale: 2, 4, 6, 8, 12, 16, 20, 24, 32, 40, 48, 56 and 64" loading="lazy"></div>
-      <img class="blk" src="assets/work/echoes/radius.webp?v=3" width="2240" height="876" alt="Radius table: 1px for components 4 to 8px in size, 2px for 8 to 16px, 4px for 16 to 28px and 8px for 28 to 40px" loading="lazy">
+      <div class="blk scroll"><img src="assets/work/echoes/spacing.webp?v=5" width="2240" height="304" alt="The spacing scale: 2, 4, 6, 8, 12, 16, 20, 24, 32, 40, 48, 56 and 64" loading="lazy"></div>
+      <img class="blk" src="assets/work/echoes/radius.webp?v=4" width="2240" height="876" alt="Radius table: 1px for components 4 to 8px in size, 2px for 8 to 16px, 4px for 16 to 28px and 8px for 28 to 40px" loading="lazy">
     </div>
   </section>
 
@@ -332,7 +332,7 @@ main > * + * { margin-top: 96px; }
     <div class="col">
       <div class="head"><p class="pill">Type</p><h2 id="type-h">Public Sans for words, Momo Trust Sans for money</h2></div>
       <p class="lead">The team had already settled on Public Sans before I started, and it works well for interface text. Amounts were the problem. In a payments app the number is the most important thing on the screen, and in Public Sans it didn't stand out or read as clearly as I wanted. The font for numbers was still open, so I picked Momo Trust Sans for amounts and kept Public Sans for everything else.</p>
-      <div class="blk scroll"><img src="assets/work/echoes/type.webp?v=5" width="2240" height="1112" alt="Type scale, each style showing 'Send ₹1,250 to Asha': Label L12, Body B14 Medium, Body B16 Regular, Heading H18 Bold, Number N18 Semi-bold, Number N20 Bold, Heading H24 Bold and Heading H32 Semi-bold" loading="lazy"></div>
+      <div class="blk scroll"><img src="assets/work/echoes/type.webp?v=6" width="2240" height="1112" alt="Type scale, each style showing 'Send ₹1,250 to Asha': Label L12, Body B14 Medium, Body B16 Regular, Heading H18 Bold, Number N18 Semi-bold, Number N20 Bold, Heading H24 Bold and Heading H32 Semi-bold" loading="lazy"></div>
     </div>
   </section>
 
@@ -385,18 +385,18 @@ main > * + * { margin-top: 96px; }
   <section class="col" aria-labelledby="btn-h">
     <div class="head"><p class="pill">Button</p><h2 id="btn-h">One component, six types, five states, three sizes</h2></div>
     <p class="lead">Type, state and size are variants. The label and the left and right icons are component properties, so one instance covers every case. Success, warning and error are there for confirming payments, blocking cards and showing live status.</p>
-    <div class="blk scroll"><img src="assets/work/echoes/button-states.webp?v=4" width="2240" height="768" alt="Button states for Primary, Medium: Default, Hover, Pressed, Focused and Disabled. Button types: Primary, Secondary, Success, Warning, Error, and Tertiary (Large only)." loading="lazy"></div>
+    <div class="blk scroll"><img src="assets/work/echoes/button-states.webp?v=7" width="2240" height="768" alt="Button states for Primary, Medium: Default, Hover, Pressed, Focused and Disabled. Button types: Primary, Secondary, Success, Warning, Error, and Tertiary (Large only)." loading="lazy"></div>
     <div class="pair blk">
-      <img src="assets/work/echoes/do.webp?v=5" width="1096" height="336" alt="Do: a Pay now primary button next to a Cancel secondary button. One primary action per screen; the secondary supports it." loading="lazy">
-      <img src="assets/work/echoes/dont.webp?v=5" width="1096" height="336" alt="Don't: Pay now and Cancel both as primary buttons. Two primary buttons compete for attention." loading="lazy">
+      <img src="assets/work/echoes/do.webp?v=6" width="1096" height="336" alt="Do: a Pay now primary button next to a Cancel secondary button. One primary action per screen; the secondary supports it." loading="lazy">
+      <img src="assets/work/echoes/dont.webp?v=6" width="1096" height="336" alt="Don't: Pay now and Cancel both as primary buttons. Two primary buttons compete for attention." loading="lazy">
     </div>
   </section>
 
   <!-- ===== Bottom nav ===== -->
   <section class="col" aria-labelledby="nav-h">
-    <div class="head"><p class="pill">Bottom navigation</p><h2 id="nav-h">Active state: filled icon plus brand orange</h2></div>
-    <p class="lead">Five tabs, one variant per active tab. Inactive tabs use outline icons. The active tab gets a filled icon and the brand orange, so you can tell which tab you're on even without the colour.</p>
-    <img class="blk" src="assets/work/echoes/nav-showcase.webp?v=3" width="2240" height="512" alt="The bottom navigation with Scan active: a filled orange Scan icon among outline icons for Home, Cards, Alerts and Profile" loading="lazy">
+    <div class="head"><p class="pill">Bottom navigation</p><h2 id="nav-h">Active state: filled icon plus brand orange gradient</h2></div>
+    <p class="lead">Five tabs, one variant per active tab. Inactive tabs use outline icons. The active tab gets a filled icon and the brand orange gradient, so you can tell which tab you're on even without the colour.</p>
+    <img class="blk" src="assets/work/echoes/nav-showcase.webp?v=4" width="2240" height="512" alt="The bottom navigation with Scan active: a filled orange Scan icon among outline icons for Home, Cards, Alerts and Profile" loading="lazy">
   </section>
 
   <!-- ===== Modal & avatar ===== -->
@@ -415,7 +415,7 @@ main > * + * { margin-top: 96px; }
     <div class="card note blk g24">
       <p class="lbl">Avatar</p>
       <p class="txt">Shows who you're paying. When there's no photo, it falls back to initials, so a contact never shows up as a blank circle.</p>
-      <img src="assets/work/echoes/avatar.webp?v=3" width="780" height="169" style="width:390px" alt="Four avatar variants: Initials with QR, Initials, Photo with QR, and Photo" loading="lazy">
+      <img src="assets/work/echoes/avatar.webp?v=4" width="780" height="169" style="width:390px" alt="Four avatar variants: Initials with QR, Initials, Photo with QR, and Photo" loading="lazy">
     </div>
   </section>
 
