@@ -262,6 +262,24 @@ main > * + * { margin-top: 96px; }
   .scroll { overflow: visible; margin-left: 0; margin-right: 0; padding: 0; }
   .scroll > img { width: 100%; }
 }
+/* Corner smoothing, as in the Figma file (100%). A smoothed corner starts twice as far out, so each radius is doubled.
+   Browsers without corner-shape keep the plain round corners above. Pills stay fully round. */
+@supports (corner-shape: superellipse(2.13)) {
+  .tldr, .dark, .card, .goal, .tokens, .tk, .sw, .radius, .radius table, .boxes i, .boxes i::after, .steps li, .modals img, .dec .vis,
+  img[src*="buttons-row"], img[src*="nav-"], img[src*="token-chain"], img[src*="ramps"], img[src*="spacing"], img[src*="type.webp"], img[src*="button-states"], img[src*="do.webp"], img[src*="dont.webp"] { corner-shape: superellipse(2.13); }
+  .dark { border-radius: 96px; }
+  .tldr, .card, .goal, .tokens, .radius, .steps li,
+  img[src*="buttons-row"], img[src*="nav-"], img[src*="token-chain"], img[src*="ramps"], img[src*="spacing"], img[src*="type.webp"], img[src*="button-states"], img[src*="do.webp"], img[src*="dont.webp"] { border-radius: 32px; }
+  .modals img { border-radius: 26px; }
+  .tk, .radius table { border-radius: 24px; }
+  .sw, .dec .vis { border-radius: 16px; }
+  .boxes i { border-radius: calc(var(--r) * 2); }
+  @media (max-width: 759px) {
+    .dark { border-radius: 56px; }
+    .tokens { border-radius: 0; }
+    img[src*="buttons-row"], img[src*="nav-"], img[src*="token-chain"], img[src*="ramps"], img[src*="spacing"], img[src*="type.webp"], img[src*="button-states"], img[src*="do.webp"], img[src*="dont.webp"] { border-radius: 20px; }
+  }
+}
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .back { transition: none; } }
 </style>
 </head>
@@ -418,7 +436,7 @@ main > * + * { margin-top: 96px; }
     <div class="col">
       <div class="head"><p class="pill">Spacing &amp; radius</p><h2 id="space-h">A 4px scale, and radius that grows with size</h2></div>
       <p class="lead">Spacing goes up in steps of 4, with a few half-steps (2, 6, 10, 14) for the tight gaps inside components. Radius started as one value for everything, but small elements looked too round, so now it grows with the size of the component.</p>
-      <div class="blk scroll"><img src="assets/work/echoes/spacing.webp?v=6" width="2240" height="304" alt="The spacing scale: 2, 4, 6, 8, 12, 16, 20, 24, 32, 40, 48, 56 and 64" loading="lazy"></div>
+      <div class="blk scroll"><img src="assets/work/echoes/spacing.webp?v=7" width="2240" height="304" alt="The spacing scale: 2, 4, 6, 8, 12, 16, 20, 24, 32, 40, 48, 56 and 64" loading="lazy"></div>
       <div class="radius blk">
         <table>
           <thead><tr><th scope="col">Radius</th><th scope="col">Component size</th><th scope="col">Visual</th></tr></thead>
