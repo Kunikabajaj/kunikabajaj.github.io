@@ -142,6 +142,17 @@ main > * + * { margin-top: 96px; }
 .tk-border .sw.on { outline: 1px solid #d4d4d8; }
 .tk-icon svg { width: 20px; height: 20px; fill: var(--c); }
 .tk-icon .sw.on svg { stroke: #a1a1aa; stroke-width: 1; }
+.radius { background: var(--card); border-radius: 16px; padding: 32px; }
+.radius table { width: 100%; table-layout: fixed; border-collapse: separate; border-spacing: 0; border: 1px solid #bebebe; border-radius: 12px; overflow: hidden; background: #fff; color: #09090b; text-align: left; font-size: 16px; line-height: 24px; }
+.radius th, .radius td { padding: 20px 32px; font-weight: 500; border-left: 1px solid #bebebe; }
+.radius tr > :first-child { border-left: 0; }
+.radius tbody th, .radius tbody td { border-top: 1px solid #bebebe; }
+.radius thead th { background: #fee2cd; font-weight: 600; text-transform: uppercase; }
+.radius thead th:last-child { width: 44%; }
+.boxes { display: flex; align-items: center; gap: 32px; }
+.boxes i { position: relative; flex: none; box-sizing: border-box; width: var(--s); height: var(--s); border: var(--w) solid #bababa; border-radius: var(--r); }
+.boxes i::after { content: ""; position: absolute; inset: calc(var(--w) * -1); border: var(--w) solid #000; border-radius: inherit; clip-path: inset(0 0 50% 50%); }
+.dark .scroll { scrollbar-color: #3f3f46 transparent; }
 .steps li { list-style: none; background: var(--card); border-radius: 16px; border-top: 4px solid var(--orange-deep); padding: 24px; }
 /* the three sides of the app: same cards, without the timeline bar */
 .sides li { border-top: 0; }
@@ -237,8 +248,20 @@ main > * + * { margin-top: 96px; }
   .tk { flex: 0 0 236px; box-sizing: border-box; scroll-snap-align: start; }
   .scroll { overflow-x: auto; margin-left: -20px; margin-right: -20px; padding: 0 20px 6px; scrollbar-width: thin; }
   .scroll > img { width: 720px; max-width: none; }
+  .radius { padding: 12px; }
+  .radius table { font-size: 13px; line-height: 20px; }
+  .radius th, .radius td { padding: 14px 10px; }
+  .radius thead th { font-size: 11px; line-height: 16px; }
+  .radius thead th:first-child { width: 21%; }
+  .radius thead th:last-child { width: 48%; }
+  .boxes { gap: 12px; }
 }
 
+/* big phones and small tablets have room for the whole visual, so no sideways scroll */
+@media (min-width: 600px) and (max-width: 759px) {
+  .scroll { overflow: visible; margin-left: 0; margin-right: 0; padding: 0; }
+  .scroll > img { width: 100%; }
+}
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .back { transition: none; } }
 </style>
 </head>
@@ -396,7 +419,17 @@ main > * + * { margin-top: 96px; }
       <div class="head"><p class="pill">Spacing &amp; radius</p><h2 id="space-h">A 4px scale, and radius that grows with size</h2></div>
       <p class="lead">Spacing goes up in steps of 4, with a few half-steps (2, 6, 10, 14) for the tight gaps inside components. Radius started as one value for everything, but small elements looked too round, so now it grows with the size of the component.</p>
       <div class="blk scroll"><img src="assets/work/echoes/spacing.webp?v=6" width="2240" height="304" alt="The spacing scale: 2, 4, 6, 8, 12, 16, 20, 24, 32, 40, 48, 56 and 64" loading="lazy"></div>
-      <img class="blk" src="assets/work/echoes/radius.webp?v=6" width="2240" height="876" alt="Radius table: 1px for components 4 to 8px in size, 2px for 8 to 16px, 4px for 16 to 28px and 8px for 28 to 40px" loading="lazy">
+      <div class="radius blk">
+        <table>
+          <thead><tr><th scope="col">Radius</th><th scope="col">Component size</th><th scope="col">Visual</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">1px</th><td>4–8px</td><td><span class="boxes" aria-hidden="true"><i style="--s:9px;--r:1px;--w:1px"></i></span></td></tr>
+            <tr><th scope="row">2px</th><td>8–16px</td><td><span class="boxes" aria-hidden="true"><i style="--s:9px;--r:2px;--w:1px"></i><i style="--s:17px;--r:2px;--w:1px"></i></span></td></tr>
+            <tr><th scope="row">4px</th><td>16–28px</td><td><span class="boxes" aria-hidden="true"><i style="--s:34px;--r:4px;--w:2px"></i><i style="--s:42px;--r:4px;--w:2px"></i></span></td></tr>
+            <tr><th scope="row">8px</th><td>28–40px</td><td><span class="boxes" aria-hidden="true"><i style="--s:49px;--r:8px;--w:2px"></i><i style="--s:66px;--r:8px;--w:2px"></i></span></td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
   </section>
 
