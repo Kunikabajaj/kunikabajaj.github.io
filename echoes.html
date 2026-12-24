@@ -45,6 +45,7 @@ main > * + * { margin-top: 96px; }
 .pill { display: inline-block; padding: 6px 14px; border: 1px solid #e4e4e7; border-radius: 999px; background: #f4f4f5; font-weight: 500; font-size: 14px; line-height: 18px; color: #3f3f46; }
 .head { text-align: center; }
 .head h2 { max-width: 920px; margin: 20px auto 0; font-weight: 600; font-size: 56px; line-height: 1.1; letter-spacing: -.03em; color: var(--ink); }
+.head h2:first-child { margin-top: 0; }
 .lead { max-width: 720px; margin: 32px auto 0; text-align: center; font-size: 20px; line-height: 1.5; color: var(--muted); }
 .lead.g24 { margin-top: 24px; }
 .lbl { font-weight: 500; font-size: 12px; line-height: 16px; color: var(--orange); text-transform: uppercase; }
@@ -124,6 +125,10 @@ main > * + * { margin-top: 96px; }
 /* adoption timeline */
 .steps { padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
 .steps li { list-style: none; background: var(--card); border-radius: 16px; border-top: 4px solid var(--orange-deep); padding: 24px; }
+/* the three sides of the app: same cards, without the timeline bar */
+.sides li { border-top: 0; }
+.sides p:last-child { font-weight: 400; }
+.lead.after-sides { margin-top: 40px; }
 .steps h3 { margin-top: 8px; font-weight: 700; font-size: 18px; line-height: 24px; }
 .steps p:last-child { margin-top: 8px; font-weight: 300; font-size: 14px; line-height: 20px; color: var(--grey); }
 
@@ -149,15 +154,20 @@ main > * + * { margin-top: 96px; }
 .back svg { width: 16px; height: 16px; }
 :focus-visible { outline: 3px solid #2f86ff; outline-offset: 3px; }
 
+/* ================= Small laptops: the phone picture shrinks so its right edge stays on screen ================= */
+@media (min-width: 1280px) and (max-width: 1439px) {
+  .hero-art { left: calc(1291px - 50vw); width: calc(100vw - 583px); }
+}
+
 /* ================= Narrower laptops: stack the hero ================= */
 @media (max-width: 1279px) {
   .hero-stage { width: auto; height: auto; left: auto; margin: 0 40px; padding-top: 96px; }
   .hero-text { position: static; width: auto; max-width: 640px; }
-  .hero-art { position: relative; left: auto; top: auto; width: min(857px, calc(100% + 40px)); margin: -24px auto 0; }
+  .hero-art { position: relative; left: auto; top: auto; width: min(857px, calc(100% + 40px)); margin: 32px auto 0; }
 }
 
 /* ================= Tablets ================= */
-@media (max-width: 1099px) {
+@media (max-width: 1119px) {
   .req { grid-template-columns: 1fr minmax(280px, 423px); gap: 32px; }
   .dec { grid-template-columns: minmax(240px, 340px) 1fr; gap: 28px; }
   .doc { grid-template-columns: minmax(240px, 360px) 1fr; gap: 28px; }
@@ -176,7 +186,7 @@ main > * + * { margin-top: 96px; }
   .hero h1 { margin-top: 18px; font-size: 64px; }
   .hero .sub { margin-top: 16px; font-size: 19px; }
   .hero-stage { margin: 0 20px; padding-top: 84px; }
-  .hero-art { width: calc(100% + 40px); margin: 0 -20px; }
+  .hero-art { width: calc(100% + 40px); margin: 16px -20px 0; }
   .chips { margin-top: 18px; gap: 8px; }
   .chips li { font-size: 14px; padding: 5px 12px 5px 8px; }
   .tldr { grid-template-columns: 1fr 1fr; padding: 20px; gap: 18px 16px; margin-top: 32px; }
@@ -199,6 +209,7 @@ main > * + * { margin-top: 96px; }
   .dec, .doc { grid-template-columns: 1fr; gap: 20px; padding: 20px; }
   .doc { gap: 8px; }
   .steps li { padding: 18px 20px; }
+  .lead.after-sides { margin-top: 28px; }
   .next { padding: 20px; }
   .next p:last-child { font-size: 15px; line-height: 22px; }
 
@@ -237,7 +248,7 @@ main > * + * { margin-top: 96px; }
           </ul>
         </div>
         <div class="hero-art">
-          <img src="assets/work/echoes/hero-art.webp?v=6" width="1714" height="1594" alt="The app home screen built with Echoes in a phone: a greeting, search, the ₹1,000.00 gift wallet balance, four quick actions and the bottom nav, beside cards of Pay now, Confirm and Block card buttons and Blue, Red and Orange 500 colour swatches">
+          <img src="assets/work/echoes/hero-art.webp?v=10" width="1714" height="1594" alt="The app home screen built with Echoes in a phone: a greeting, search, the ₹1,000.00 gift wallet balance, four quick actions and the bottom nav, beside cards of Pay now, Confirm and Block card buttons and Blue, Red and Orange 500 colour swatches">
         </div>
     </div>
     <div class="col">
@@ -254,12 +265,19 @@ main > * + * { margin-top: 96px; }
   <!-- ===== Why ===== -->
   <section class="col" aria-labelledby="why-h">
     <div class="head"><p class="pill">Why I built it</p><h2 id="why-h">Four of us were designing v1, and the basics kept drifting</h2></div>
-    <p class="lead g24">While the app was still in its first version, four of us were designing screens at the same time, and small things started to slip. The orange on one screen wasn't quite the orange on the next, the same heading showed up at two different sizes, and buttons had different heights and corners depending on who drew them. I kept bringing it up in our discussions, then started building the colours and text styles myself, on the side. As each piece was ready, the others started using it.</p>
+    <p class="lead g24">The app had three sides, each for a different group of people.</p>
+    <ul class="steps sides blk g24" aria-label="The three sides of the app">
+      <li><p class="lbl">For customers</p><h3>Consumer app</h3><p>Where people check their balance, pay and manage their cards.</p></li>
+      <li><p class="lbl">For businesses</p><h3>Admin portal</h3><p>Connects with other businesses and keeps their records.</p></li>
+      <li><p class="lbl">Internal</p><h3>Super admin portal</h3><p>Maintained by AndPayments, for its own team.</p></li>
+    </ul>
+    <p class="lead after-sides">While the app was still in its first version, four of us were designing screens at the same time, and small things started to slip. The orange on one screen wasn't quite the orange on the next, the same heading showed up at two different sizes, and buttons had different heights and corners depending on who drew them.</p>
+    <p class="lead g24">I kept bringing it up in our discussions, then started building the colours and text styles myself, on the side. For components, we talked through the look and feel as a team and finalised it together, and then I added them to the system. As each piece was ready, the others started using it.</p>
     <div class="pair blk g24">
       <div class="goal"><p class="lbl">Goal 1</p><p>Everyone's screens should look like the same app.</p></div>
       <div class="goal"><p class="lbl">Goal 2</p><p>Anything we'd draw twice gets built once, as a component.</p></div>
     </div>
-    <img class="blk g24" src="assets/work/echoes/buttons-row.webp?v=2" width="2240" height="248" alt="Four Echoes buttons: Pay now (primary), Add card (secondary), Confirm (success) and Block card (error)">
+    <img class="blk g24" src="assets/work/echoes/buttons-row.webp?v=3" width="2240" height="248" alt="Four Echoes buttons: Pay now (primary), Add card (secondary), Confirm (success) and Block card (error)">
     <p class="cap">Now there's one button, and type, state and size are settings on it.</p>
   </section>
 
@@ -268,7 +286,7 @@ main > * + * { margin-top: 96px; }
   <!-- ===== Requirements ===== -->
   <section class="col req" aria-labelledby="req-h">
     <div>
-      <p class="pill">What it had to support</p>
+      <p class="pill">The scope</p>
       <h2 id="req-h">A prepaid payments app with five tabs</h2>
       <ul>
         <li>Five main tabs: Home, Cards, Scan, Alerts, Profile</li>
@@ -282,9 +300,9 @@ main > * + * { margin-top: 96px; }
 
   <!-- ===== Colour ===== -->
   <section class="col" aria-labelledby="colour-h">
-    <div class="head"><p class="pill">Colour architecture</p><h2 id="colour-h">Two layers of colour, so components never touch a raw hex</h2></div>
-    <p class="lead">Base tokens hold the raw values, like Color/Orange/400. Semantic tokens name a job (text, surface, border or icon) and point at a base token. Components only use the semantic layer, so the other designers pick a role instead of guessing a hex.</p>
-    <div class="blk scroll"><img src="assets/work/echoes/token-chain.webp?v=2" width="2240" height="408" alt="Token chain: the base token Color/Orange/400 (#F37C20, the raw value) feeds the semantic token Color/Text/Brand-Primary (brand text and icons), which the Secondary button uses. The button uses the role, never the hex." loading="lazy"></div>
+    <div class="head"><h2 id="colour-h" class="fill">A three-layer design system, so components never touch a raw hex</h2></div>
+    <p class="lead">The three layers are base, semantic and component. Base tokens hold the raw values, like Color/Orange/400. Semantic tokens name a job (text, surface, border or icon) and point at a base token. Components only use the semantic layer, so the other designers pick a role instead of guessing a hex.</p>
+    <div class="blk scroll"><img src="assets/work/echoes/token-chain.webp?v=3" width="2240" height="408" alt="Token chain: the base token Color/Orange/400 (#F37C20, the raw value) feeds the semantic token Color/Text/Brand-Primary (brand text and icons), which the Secondary button uses. The button uses the role, never the hex." loading="lazy"></div>
     <div class="card note blk">
       <p class="lbl">The brand orange had to change</p>
       <p class="txt">The first brand orange was lighter and brighter. With white text on it, it failed WCAG AA contrast in Figma's check (4.5:1 for normal text, 3:1 for large text), so I made the brand colour itself deeper until it passed.</p>
@@ -299,7 +317,7 @@ main > * + * { margin-top: 96px; }
     <div class="col">
       <div class="head"><p class="pill">Spacing &amp; radius</p><h2 id="space-h">A 4px scale, and radius that grows with size</h2></div>
       <p class="lead">Spacing goes up in steps of 4, with a few half-steps (2, 6, 10, 14) for the tight gaps inside components. Radius started as one value for everything, but small elements looked too round, so now it grows with the size of the component.</p>
-      <div class="blk scroll"><img src="assets/work/echoes/spacing.webp?v=2" width="2240" height="304" alt="The spacing scale: 2, 4, 6, 8, 12, 16, 20, 24, 32, 40, 48, 56 and 64" loading="lazy"></div>
+      <div class="blk scroll"><img src="assets/work/echoes/spacing.webp?v=3" width="2240" height="304" alt="The spacing scale: 2, 4, 6, 8, 12, 16, 20, 24, 32, 40, 48, 56 and 64" loading="lazy"></div>
       <img class="blk" src="assets/work/echoes/radius.webp?v=2" width="2240" height="876" alt="Radius table: 1px for components 4 to 8px in size, 2px for 8 to 16px, 4px for 16 to 28px and 8px for 28 to 40px" loading="lazy">
     </div>
   </section>
@@ -309,7 +327,7 @@ main > * + * { margin-top: 96px; }
     <div class="col">
       <div class="head"><p class="pill">Type</p><h2 id="type-h">Public Sans for words, Momo Trust Sans for money</h2></div>
       <p class="lead">The team had already settled on Public Sans before I started, and it works well for interface text. Amounts were the problem. In a payments app the number is the most important thing on the screen, and in Public Sans it didn't stand out or read as clearly as I wanted. The font for numbers was still open, so I picked Momo Trust Sans for amounts and kept Public Sans for everything else.</p>
-      <div class="blk scroll"><img src="assets/work/echoes/type.webp?v=2" width="2240" height="856" alt="Type scale, each style showing 'Send ₹1,250 to Asha': Label L12, Body B14 Medium, Body B16 Regular, Heading H18 Bold, Number N18 Semi-bold, Number N20 Bold, Heading H24 Bold and Heading H32 Semi-bold" loading="lazy"></div>
+      <div class="blk scroll"><img src="assets/work/echoes/type.webp?v=4" width="2240" height="1112" alt="Type scale, each style showing 'Send ₹1,250 to Asha': Label L12, Body B14 Medium, Body B16 Regular, Heading H18 Bold, Number N18 Semi-bold, Number N20 Bold, Heading H24 Bold and Heading H32 Semi-bold" loading="lazy"></div>
     </div>
   </section>
 
@@ -345,14 +363,14 @@ main > * + * { margin-top: 96px; }
     </article>
 
     <article class="card dec">
-      <img class="vis" src="assets/work/echoes/d3.webp?v=2" width="780" height="608" alt="Three buttons: Confirm payment in green (success: the payment goes through), Block card in red (something stops) and Pay now in orange (primary: the main action). 6 types × 5 states × 3 sizes = 78." loading="lazy">
+      <img class="vis" src="assets/work/echoes/d3.webp?v=4" width="780" height="744" alt="Three buttons: Confirm payment in green (success: the payment goes through), Block card in red (something stops) and Pay now in orange (primary: the main action). 6 types, 5 states, 80 variants." loading="lazy">
       <div>
         <p class="lbl">Decision 03</p>
         <h3>Buttons that say what's happening</h3>
         <dl>
           <dt>Options I considered</dt><dd>Only primary and secondary buttons, or success, warning and error types as well.</dd>
           <dt>Why this one</dt><dd>People confirm payments and block cards in this app, and they need to see the status of what's happening right away. Blocking a card shouldn't look like a payment going through.</dd>
-          <dt>What it cost</dt><dd>78 variants to keep in sync. Tertiary only exists in Large so far.</dd>
+          <dt>What it cost</dt><dd>80 variants to keep in sync. Tertiary only exists in Large so far.</dd>
         </dl>
       </div>
     </article>
@@ -362,10 +380,10 @@ main > * + * { margin-top: 96px; }
   <section class="col" aria-labelledby="btn-h">
     <div class="head"><p class="pill">Button</p><h2 id="btn-h">One component, six types, five states, three sizes</h2></div>
     <p class="lead">Type, state and size are variants. The label and the left and right icons are component properties, so one instance covers every case. Success, warning and error are there for confirming payments, blocking cards and showing live status.</p>
-    <div class="blk scroll"><img src="assets/work/echoes/button-states.webp?v=2" width="2240" height="768" alt="Button states for Primary, Medium: Default, Hover, Pressed, Focused and Disabled. Button types: Primary, Secondary, Success, Warning, Error, and Tertiary (Large only)." loading="lazy"></div>
+    <div class="blk scroll"><img src="assets/work/echoes/button-states.webp?v=3" width="2240" height="768" alt="Button states for Primary, Medium: Default, Hover, Pressed, Focused and Disabled. Button types: Primary, Secondary, Success, Warning, Error, and Tertiary (Large only)." loading="lazy"></div>
     <div class="pair blk">
-      <img src="assets/work/echoes/do.webp?v=2" width="1096" height="336" alt="Do: a Pay now primary button next to a Cancel secondary button. One primary action per screen; the secondary supports it." loading="lazy">
-      <img src="assets/work/echoes/dont.webp?v=2" width="1096" height="336" alt="Don't: Pay now and Cancel both as primary buttons. Two primary buttons compete for attention." loading="lazy">
+      <img src="assets/work/echoes/do.webp?v=4" width="1096" height="336" alt="Do: a Pay now primary button next to a Cancel secondary button. One primary action per screen; the secondary supports it." loading="lazy">
+      <img src="assets/work/echoes/dont.webp?v=4" width="1096" height="336" alt="Don't: Pay now and Cancel both as primary buttons. Two primary buttons compete for attention." loading="lazy">
     </div>
   </section>
 
@@ -429,5 +447,36 @@ main > * + * { margin-top: 96px; }
     <p class="thanks">Thanks for reading. I'm happy to walk you through <a href="https://www.figma.com/design/xP6BFalVxKHpt2EI1K2TFo/1.2-Echoes-Design-System---11-dec" target="_blank" rel="noopener">the Figma file</a> anytime.</p>
   </section>
 </main>
+<script>
+/* Big statements and .fill headings go from grey to black, word by word, as the page scrolls. Without scripts or with reduced motion they keep their normal colours. */
+(() => {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const FROM = [201, 201, 208], TO = [9, 9, 11];
+  const lines = [...document.querySelectorAll(".statement, .fill")].map(el => {
+    const words = el.textContent.trim().split(/\s+/).map(w => Object.assign(document.createElement("span"), { textContent: w }));
+    el.replaceChildren(...words.flatMap((w, i) => i ? [" ", w] : [w]));
+    return { el, words };
+  });
+  let queued = false;
+  const paint = () => {
+    queued = false;
+    const vh = innerHeight;
+    for (const { el, words } of lines) {
+      const r = el.getBoundingClientRect(), mid = r.top + r.height / 2;
+      if (r.bottom < -vh || r.top > vh * 2) continue;
+      // starts near the bottom of the screen, done a little before the middle
+      const p = Math.max(0, Math.min(1, (vh * .86 - mid) / (vh * .4))) * (words.length + 2);
+      words.forEach((w, i) => {
+        const k = Math.max(0, Math.min(1, (p - i) / 3));
+        w.style.color = "rgb(" + FROM.map((v, c) => Math.round(v + (TO[c] - v) * k)).join(",") + ")";
+      });
+    }
+  };
+  const ask = () => { if (!queued) { queued = true; requestAnimationFrame(paint); } };
+  addEventListener("scroll", ask, { passive: true });
+  addEventListener("resize", ask);
+  paint();
+})();
+</script>
 </body>
 </html>
