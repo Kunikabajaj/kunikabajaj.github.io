@@ -52,7 +52,7 @@ img { display: block; max-width: none; }
   border: calc(40 * var(--u)) solid #fff;
 }
 .sec, .row, .stage, .flow-part, .flow-grid { display: contents; }
-/* Finalized flow: four parts zigzag down the page, joined by thin curved arrows */
+/* Finalized flow: four parts zigzag down the page, joined by straight lines with round corners that end in a ring */
 .flow-lines { height: auto; z-index: 1; }
 .flow-link { display: none; }
 
@@ -621,12 +621,9 @@ h1.a, h2.a, h3.a { white-space: nowrap; }
   <section class="sec" aria-labelledby="ff-h">
     <h2 id="ff-h" class="a t b h-big" style="--x:100;--y:11869;--w:900;--fs:59;--lh:40">Finalized flow</h2>
     <svg class="a flow-lines" style="--x:0;--y:11912;--w:1920" viewBox="0 0 1920 3700" width="1920" height="3700" fill="none" aria-hidden="true">
-      <g stroke="#7f79dc" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M1425 913C1425 969 1326 1001 1195 1001H1030C899 1001 800 1037 800 1093V1123M789 1111L800 1123L811 1111"/>
-        <path d="M1685 1991C1685 2047 1586 2079 1455 2079H470C339 2079 240 2115 240 2171V2201M229 2189L240 2201L251 2189"/>
-        <path d="M825 3069C825 3125 884 3157 962 3157H963C1041 3157 1100 3193 1100 3249V3279M1089 3267L1100 3279L1111 3267"/>
-      </g>
-      <g fill="#6a63d6"><circle cx="1425" cy="873" r="24" opacity=".14"/><circle cx="1425" cy="873" r="18" opacity=".28"/><circle cx="1425" cy="873" r="12"/></g><g fill="#6a63d6"><circle cx="1685" cy="1951" r="24" opacity=".14"/><circle cx="1685" cy="1951" r="18" opacity=".28"/><circle cx="1685" cy="1951" r="12"/></g><g fill="#6a63d6"><circle cx="825" cy="3029" r="24" opacity=".14"/><circle cx="825" cy="3029" r="18" opacity=".28"/><circle cx="825" cy="3029" r="12"/></g>
+      <linearGradient id="fl1" gradientUnits="userSpaceOnUse" x1="0" y1="881" x2="0" y2="1001"><stop stop-color="#6e68cd" stop-opacity="0"/><stop offset="1" stop-color="#6e68cd"/></linearGradient><path d="M1425 881V957A44 44 0 0 1 1381 1001H844A44 44 0 0 0 800 1045V1100" stroke="url(#fl1)" stroke-width="3"/><circle cx="800" cy="1111" r="11" stroke="#6e68cd" stroke-width="7"/>
+      <linearGradient id="fl2" gradientUnits="userSpaceOnUse" x1="0" y1="1959" x2="0" y2="2079"><stop stop-color="#6e68cd" stop-opacity="0"/><stop offset="1" stop-color="#6e68cd"/></linearGradient><path d="M1685 1959V2035A44 44 0 0 1 1641 2079H284A44 44 0 0 0 240 2123V2178" stroke="url(#fl2)" stroke-width="3"/><circle cx="240" cy="2189" r="11" stroke="#6e68cd" stroke-width="7"/>
+      <linearGradient id="fl3" gradientUnits="userSpaceOnUse" x1="0" y1="3037" x2="0" y2="3157"><stop stop-color="#6e68cd" stop-opacity="0"/><stop offset="1" stop-color="#6e68cd"/></linearGradient><path d="M825 3037V3113A44 44 0 0 0 869 3157H1056A44 44 0 0 1 1100 3201V3256" stroke="url(#fl3)" stroke-width="3"/><circle cx="1100" cy="3267" r="11" stroke="#6e68cd" stroke-width="7"/>
     </svg>
     <div class="flow-part l">
       <h3 class="a t b h-sm" style="--x:100;--y:11985;--w:600;--fs:43;--lh:40">Onboarding basics</h3>
@@ -639,7 +636,7 @@ h1.a, h2.a, h3.a { white-space: nowrap; }
         <img class="a" style="--x:1280;--y:12150;--w:300" src="assets/work/peerup/n-interests.webp" width="834" height="1704" alt="Final flow: choose 3 or more interests">
       </div>
     </div>
-    <svg class="flow-link" viewBox="0 0 327 128" fill="none" aria-hidden="true"><path d="M80 32V34C80 53 104 66 138 66H189C223 66 247 79 247 98V118M240.4 110.8L247 118L253.6 110.8" stroke="#7f79dc" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><g fill="#6a63d6"><circle cx="80" cy="14" r="12" opacity=".14"/><circle cx="80" cy="14" r="9" opacity=".28"/><circle cx="80" cy="14" r="6"/></g></svg>
+    <svg class="flow-link" viewBox="0 0 327 128" fill="none" aria-hidden="true"><linearGradient id="fm1" gradientUnits="userSpaceOnUse" x1="0" y1="8" x2="0" y2="60"><stop stop-color="#6e68cd" stop-opacity="0"/><stop offset="1" stop-color="#6e68cd"/></linearGradient><path d="M80 8V42A18 18 0 0 0 98 60H229A18 18 0 0 1 247 78V103" stroke="url(#fm1)" stroke-width="2"/><circle cx="247" cy="110" r="7" stroke="#6e68cd" stroke-width="4.5"/></svg>
     <div class="flow-part r">
       <h3 class="a t b h-sm" style="--x:660;--y:13063;--w:600;--fs:43;--lh:40">Experiment 1</h3>
       <p class="a t rg" style="--x:660;--y:13117;--w:800;--fs:30;--lh:42;--ls:-.02em">What feature are you excited about?</p>
@@ -650,7 +647,7 @@ h1.a, h2.a, h3.a { white-space: nowrap; }
         <img class="a" style="--x:1540;--y:13228;--w:300" src="assets/work/peerup/n-course.webp?v=3" width="834" height="1704" alt="Final flow: courses, 1,03,034 people have improved their English">
       </div>
     </div>
-    <svg class="flow-link" viewBox="0 0 327 128" fill="none" aria-hidden="true"><path d="M247 32V34C247 53 223 66 189 66H138C104 66 80 79 80 98V118M73.4 110.8L80 118L86.6 110.8" stroke="#7f79dc" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><g fill="#6a63d6"><circle cx="247" cy="14" r="12" opacity=".14"/><circle cx="247" cy="14" r="9" opacity=".28"/><circle cx="247" cy="14" r="6"/></g></svg>
+    <svg class="flow-link" viewBox="0 0 327 128" fill="none" aria-hidden="true"><linearGradient id="fm2" gradientUnits="userSpaceOnUse" x1="0" y1="8" x2="0" y2="60"><stop stop-color="#6e68cd" stop-opacity="0"/><stop offset="1" stop-color="#6e68cd"/></linearGradient><path d="M247 8V42A18 18 0 0 1 229 60H98A18 18 0 0 0 80 78V103" stroke="url(#fm2)" stroke-width="2"/><circle cx="80" cy="110" r="7" stroke="#6e68cd" stroke-width="4.5"/></svg>
     <div class="flow-part l">
       <h3 class="a t b h-sm" style="--x:100;--y:14141;--w:600;--fs:43;--lh:40">Paywall</h3>
       <p class="a t rg" style="--x:100;--y:14195;--w:800;--fs:30;--lh:42;--ls:-.02em">A gift box opens, then the offer and the Pro plan</p>
@@ -660,7 +657,7 @@ h1.a, h2.a, h3.a { white-space: nowrap; }
         <img class="a" style="--x:680;--y:14306;--w:300" src="assets/work/peerup/n-pay.webp" width="834" height="1704" alt="Final flow: Pro membership benefits">
       </div>
     </div>
-    <svg class="flow-link" viewBox="0 0 327 128" fill="none" aria-hidden="true"><path d="M80 32V34C80 53 104 66 138 66H189C223 66 247 79 247 98V118M240.4 110.8L247 118L253.6 110.8" stroke="#7f79dc" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><g fill="#6a63d6"><circle cx="80" cy="14" r="12" opacity=".14"/><circle cx="80" cy="14" r="9" opacity=".28"/><circle cx="80" cy="14" r="6"/></g></svg>
+    <svg class="flow-link" viewBox="0 0 327 128" fill="none" aria-hidden="true"><linearGradient id="fm3" gradientUnits="userSpaceOnUse" x1="0" y1="8" x2="0" y2="60"><stop stop-color="#6e68cd" stop-opacity="0"/><stop offset="1" stop-color="#6e68cd"/></linearGradient><path d="M80 8V42A18 18 0 0 0 98 60H229A18 18 0 0 1 247 78V103" stroke="url(#fm3)" stroke-width="2"/><circle cx="247" cy="110" r="7" stroke="#6e68cd" stroke-width="4.5"/></svg>
     <div class="flow-part r">
       <h3 class="a t b h-sm" style="--x:960;--y:15219;--w:600;--fs:43;--lh:40">Experiment 4</h3>
       <p class="a t rg" style="--x:960;--y:15273;--w:800;--fs:30;--lh:42;--ls:-.02em">A call with Miss Maya, then the home page</p>
