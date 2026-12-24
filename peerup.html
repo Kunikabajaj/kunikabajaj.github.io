@@ -43,7 +43,7 @@ img { display: block; max-width: none; }
 .wrap { container-type: inline-size; max-width: 1920px; margin: 0 auto; }
 .canvas {
   --u: calc(100cqw / 1920);
-  position: relative; height: calc(16484 * var(--u));
+  position: relative; height: calc(17190 * var(--u));
   background: var(--panel); overflow: hidden;
 }
 /* the frame's 40px white border sits over everything, like the stroke in Figma */
@@ -55,6 +55,19 @@ img { display: block; max-width: none; }
 /* Finalized flow: four parts zigzag down the page, joined by straight lines with round corners that end in a ring */
 .flow-lines { height: auto; z-index: 1; }
 .flow-link { display: none; }
+
+/* All final screens in a running row: the one in the middle is largest, the rest fade out towards both sides */
+.reel {
+  --rw: calc(440 * var(--u));
+  position: absolute; z-index: 2; left: calc(40 * var(--u)); right: calc(40 * var(--u)); top: calc(16090 * var(--u)); height: calc(960 * var(--u));
+  overflow: hidden; cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
+  -webkit-mask: linear-gradient(90deg, transparent 1%, #000 36%, #000 64%, transparent 99%); mask: linear-gradient(90deg, transparent 1%, #000 36%, #000 64%, transparent 99%);
+}
+.reel.held { cursor: grabbing; }
+.reel:focus, .reel:focus-visible { outline: none; }
+/* only for people who reach it with the Tab key: a soft glow on the middle screen, never on a click */
+.reel.keys img.mid { filter: drop-shadow(0 0 calc(14 * var(--u)) rgba(110, 104, 205, .8)); }
+.reel img { pointer-events: none; position: absolute; left: 50%; top: 50%; width: var(--rw); height: auto; margin-left: calc(var(--rw) / -2); translate: 0 -50%; will-change: transform; }
 
 /* Anything with .a is placed at its Figma x / y / width */
 .a {
@@ -117,7 +130,7 @@ h1.a, h2.a, h3.a { white-space: nowrap; }
 @keyframes chipIn { from { opacity: 0; translate: var(--fx) calc(40 * var(--u)); rotate: var(--fr); scale: .6; } }
 
 /* only the hero title is in Clash Display; every other heading is Figtree, section headings 44px on a 1440 screen */
-.canvas h2, .canvas h3, .thanks { font-weight: 600; letter-spacing: -.02em; color: #000; }
+.canvas h2, .canvas h3 { font-weight: 600; letter-spacing: -.02em; color: #000; }
 
 /* Vertical rhythm on desktop (Figma units, measured on the letters): 200 between sections, 90 from a heading or intro line to its content,
    80 from a section heading to its sub heading, 150 between experiments */
@@ -383,7 +396,7 @@ h1.a, h2.a, h3.a { white-space: nowrap; }
   .flow-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 16px; }
   .flow-part.r .flow-grid > .a:nth-child(3):last-child { grid-column: 2; }
   .flow-grid > .a { width: 100%; }
-  .thanks { text-align: center; margin: 72px 0 24px !important; }
+  .reel { --rw: min(56vw, 300px); position: relative; left: auto; right: auto; top: auto; height: calc(var(--rw) * 2.12); margin: 64px -24px 0; -webkit-mask-image: linear-gradient(90deg, transparent, #000 24%, #000 76%, transparent); mask-image: linear-gradient(90deg, transparent, #000 24%, #000 76%, transparent); }
   .sec > h3.a { margin-top: 36px; }
   .sec > h2.a + h3.a { margin-top: 20px; }
   .sec > h3.a + p.a { margin-top: 6px; }
@@ -669,8 +682,25 @@ h1.a, h2.a, h3.a { white-space: nowrap; }
     </div>
   </section>
 
-  <section class="sec" aria-label="Thank you">
-    <p class="a t b h-big thanks" style="--x:610;--y:16162;--w:700;text-align:center;--fs:59;--lh:122">THANK YOU !!</p>
+  <!-- ===== All final screens, running in a row ===== -->
+  <section class="sec" aria-label="All final screens">
+    <div class="reel" id="reel" tabindex="0" role="group" aria-label="The final PeerUp screens in a moving row. Arrow keys move it, space stops it.">
+      <img src="assets/work/peerup/n-name.webp" width="834" height="1704" alt="" loading="lazy" decoding="async" draggable="false">
+      <img src="assets/work/peerup/n-pic.webp?v=3" width="834" height="1704" alt="" loading="lazy" decoding="async" draggable="false">
+      <img src="assets/work/peerup/n-doing.webp" width="834" height="1704" alt="" loading="lazy" decoding="async" draggable="false">
+      <img src="assets/work/peerup/n-job.webp" width="834" height="1704" alt="" loading="lazy" decoding="async" draggable="false">
+      <img src="assets/work/peerup/n-interests.webp" width="834" height="1704" alt="" loading="lazy" decoding="async" draggable="false">
+      <img src="assets/work/peerup/n-pick.webp" width="834" height="1704" alt="" loading="lazy" decoding="async" draggable="false">
+      <img src="assets/work/peerup/n-humans.webp?v=3" width="834" height="1704" alt="" loading="lazy" decoding="async" draggable="false">
+      <img src="assets/work/peerup/n-ai.webp?v=5" width="834" height="1704" alt="" loading="lazy" decoding="async" draggable="false">
+      <img src="assets/work/peerup/n-course.webp?v=3" width="834" height="1704" alt="" loading="lazy" decoding="async" draggable="false">
+      <img src="assets/work/peerup/n-gift.webp" width="834" height="1704" alt="" loading="lazy" decoding="async" draggable="false">
+      <img src="assets/work/peerup/n-offer.webp" width="834" height="1704" alt="" loading="lazy" decoding="async" draggable="false">
+      <img src="assets/work/peerup/n-pay.webp" width="834" height="1704" alt="" loading="lazy" decoding="async" draggable="false">
+      <img src="assets/work/peerup/n-call.webp" width="834" height="1704" alt="" loading="lazy" decoding="async" draggable="false">
+      <img src="assets/work/peerup/n-end.webp" width="834" height="1704" alt="" loading="lazy" decoding="async" draggable="false">
+      <img src="assets/work/peerup/n-home.webp" width="834" height="1704" alt="" loading="lazy" decoding="async" draggable="false">
+    </div>
   </section>
 
 </main>
@@ -678,6 +708,84 @@ h1.a, h2.a, h3.a { white-space: nowrap; }
 <script>
 // Respect reduced motion: show the first frame instead of autoplaying the recording
 if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.querySelectorAll('video[autoplay]').forEach((v) => { v.removeAttribute('autoplay'); v.pause(); v.controls = true; });
+
+/* ---------- All final screens: the row runs by itself and each screen grows as it reaches the middle.
+   The mouse steers (further from the middle = faster), press and hold stops it, dragging moves it. ---------- */
+(() => {
+  const reel = document.getElementById('reel'), items = [...reel.children], n = items.length;
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const RUN = calm ? 0 : .2, FAST = .8;   // screens per second: by itself, and with the mouse at the edge
+  const SMALL = .74, BODY = .863, GAP = .11; // side phones' size, the phone's share of its picture, the space between
+  const STEP = SMALL * BODY + GAP, CLEAR = BODY * (1 - SMALL) / 2;
+  let at = 5, speed = RUN, dir = 1, steer = null, held = false, drag = false, paused = false, goal = null, W = 0, last = 0, seen = false, px = 0, travel = 0;
+
+  const ease = (t) => { t = Math.max(0, Math.min(1, t)); return t * t * (3 - 2 * t); };
+  const away = (i, p) => (((i - p) % n) + n * 1.5) % n - n / 2;
+  function draw() {
+    items.forEach((el, i) => {
+      const d = away(i, at), k = ease(Math.abs(d)), x = Math.sign(d) * (Math.abs(d) * STEP + CLEAR * k) * W;
+      el.style.visibility = Math.abs(x) > reel.clientWidth / 2 + W ? 'hidden' : 'visible';
+      el.style.transform = 'translateX(' + x.toFixed(2) + 'px) scale(' + (1 - (1 - SMALL) * k).toFixed(4) + ')';
+      el.style.zIndex = Math.abs(d) < .5 ? 2 : 1;
+      el.classList.toggle('mid', Math.abs(d) < .5);
+    });
+  }
+  function tick(t) {
+    if (!seen) { last = 0; return; }
+    const dt = last ? Math.min(.05, (t - last) / 1000) : 0; last = t;
+    if (goal !== null) { at += (goal - at) * (1 - Math.exp(-dt * 9)); speed = 0; }  // glide to one screen and rest there
+    else if (!drag) {
+      const want = paused ? 0 : steer === null ? dir * RUN : steer;
+      speed += (want - speed) * (1 - Math.exp(-dt * 6));
+      at += speed * dt;
+    }
+    draw(); requestAnimationFrame(tick);
+  }
+
+  // Mouse on the right: screens go right. Mouse on the left: they go left. Near the middle the row just keeps running.
+  function aim(e) {
+    if (e.pointerType !== 'mouse') return;
+    const b = reel.getBoundingClientRect(), r = (e.clientX - b.left) / b.width * 2 - 1, far = Math.max(0, (Math.abs(r) - .14) / .86);
+    if (!far) { steer = null; return; }
+    dir = r > 0 ? -1 : 1; steer = dir * (RUN + (FAST - RUN) * far);
+  }
+  reel.addEventListener('pointerenter', aim);
+  reel.addEventListener('pointerleave', () => { steer = null; });
+  reel.addEventListener('pointerdown', (e) => {
+    if (e.button) return;
+    held = true; drag = false; reel.classList.remove('keys'); px = e.clientX; travel = 0; goal = Math.round(at); reel.classList.add('held'); reel.setPointerCapture(e.pointerId);
+  });
+  reel.addEventListener('pointermove', (e) => {
+    if (!held) { aim(e); return; }
+    const dx = e.clientX - px; px = e.clientX; travel += dx;
+    if (!drag && Math.abs(travel) > 10) { drag = true; goal = null; speed = 0; }
+    if (drag) { at -= dx / (W * STEP); if (dx) dir = dx < 0 ? 1 : -1; }
+  });
+  const release = (e) => {
+    if (!held) return;
+    held = drag = false; reel.classList.remove('held'); goal = calm || paused ? Math.round(at) : null;
+    if (e.type === 'pointerup') aim(e);
+  };
+  for (const type of ['pointerup', 'pointercancel', 'lostpointercapture']) reel.addEventListener(type, release);
+  reel.addEventListener('contextmenu', (e) => { if (held) e.preventDefault(); });
+  // Sideways scrolling on a trackpad (or shift + wheel) moves the row; normal up and down scrolling is left alone
+  reel.addEventListener('wheel', (e) => {
+    const dx = e.deltaX || (e.shiftKey ? e.deltaY : 0);
+    if (Math.abs(dx) <= Math.abs(e.shiftKey ? 0 : e.deltaY)) return;
+    e.preventDefault(); goal = null; at += dx / (W * STEP); dir = dx > 0 ? 1 : -1;
+  }, { passive: false });
+  reel.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { goal = Math.round(goal ?? at) + (e.key === 'ArrowRight' ? 1 : -1); paused = true; }
+    else if (e.key === ' ') { paused = !paused; goal = paused ? Math.round(at) : null; }
+    else return;
+    e.preventDefault();
+  });
+  reel.addEventListener('focus', () => { if (!held && reel.matches(':focus-visible')) reel.classList.add('keys'); });
+  reel.addEventListener('blur', () => { reel.classList.remove('keys'); if (!held && paused) { paused = false; goal = calm ? goal : null; } });
+  new ResizeObserver(() => { W = items[0].offsetWidth; draw(); }).observe(reel);
+  new IntersectionObserver(([e]) => { const was = seen; seen = e.isIntersecting; if (seen && !was) requestAnimationFrame(tick); }).observe(reel);
+  if (location.hostname === 'localhost') window.__reel = () => ({ at, dir, held });
+})();
 </script>
 </body>
 </html>
