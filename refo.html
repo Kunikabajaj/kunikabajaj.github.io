@@ -65,7 +65,36 @@ img.a { height: auto; }
 
 /* ---------- Hero ---------- */
 .hero-bg { top: 0; height: calc(2492 * var(--u)); background: linear-gradient(180deg, #006dff 0%, #2a93f5 24%, #5fbeda 45%, #a9f2c9 62%, #e6fcef 80%, #f3fef7 100%); }
-.hero-art { z-index: 1; }
+.hero-art { z-index: 3; }
+.hero-art > img { width: 100%; height: auto; }
+/* the laptop screen: 794,1184 to 3006,2680 on the 3840 x 3040 picture. The prototype inside is laid out 1366px wide, like the Figma frames, and scaled to fit */
+.proto {
+  display: block; position: absolute; inset: auto; left: 20.677%; top: 38.947%; width: 57.604%; height: 49.211%;
+  margin: 0; padding: 0; border: 0; color: inherit; background: #fff; overflow: hidden; overflow: clip; border-radius: 2.17% 2.17% 0 0 / 3.21% 3.21% 0 0;
+}
+.proto-view { position: absolute; inset: 0; overflow: hidden; overflow: clip; }
+.proto iframe { position: absolute; left: 0; top: 0; display: block; border: 0; width: 1366px; height: 924px; transform-origin: 0 0; background: #fff; }
+.proto-notch { position: absolute; left: 43.22%; top: 0; width: 13.56%; height: 2.14%; background: #090a0f; border-radius: 0 0 8% 8% / 0 0 75% 75%; pointer-events: none; }
+.proto-x, .proto-tap, .proto > .proto-pp { display: none; }
+.proto-bar { position: absolute; left: 50%; top: 95.3%; transform: translate(-50%, -50%); display: flex; gap: 10px; }
+.proto-pp { width: 40px; height: 40px; padding: 0; border: 0; border-radius: 50%; display: grid; place-items: center; background: #fff; color: #0050d8; cursor: pointer; box-shadow: 0 10px 26px -10px rgba(2, 44, 120, .55); transition: background .2s; }
+.proto-pp:hover { background: #eaf3ff; }
+.proto-pp svg { width: 18px; height: 18px; } .proto-pp .pa, .playing .proto-pp .pl { display: none; } .playing .proto-pp .pa { display: block; }
+.proto-open {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 11px 20px; border-radius: 999px; background: #fff; color: #0050d8; text-decoration: none; white-space: nowrap;
+  font: 600 15px/1 var(--sans); box-shadow: 0 10px 26px -10px rgba(2, 44, 120, .55); transition: background .2s;
+}
+.proto-open:hover { background: #eaf3ff; }
+.proto-open svg { width: 16px; height: 16px; }
+/* full screen: the same laptop screen, bigger, on a dark backdrop */
+.proto:popover-open { position: fixed; inset: 0; width: 100vw; height: 100dvh; max-width: none; max-height: none; border-radius: 0; background: rgba(5, 10, 26, .9); z-index: 100; }
+.proto:popover-open .proto-notch, .proto:popover-open .proto-tap { display: none; }
+.proto:popover-open .proto-view { inset: 0; margin: auto; width: min(100vw - 136px, (100dvh - 48px) * 1.4786); height: auto; aspect-ratio: 1.4786; border-radius: 12px; }
+.proto:popover-open .proto-x { position: absolute; right: 12px; top: 24px; width: 44px; height: 44px; display: grid; place-items: center; border: 0; border-radius: 50%; background: rgba(255, 255, 255, .16); color: #fff; cursor: pointer; }
+.proto:popover-open > .proto-pp { position: absolute; right: 12px; top: 80px; width: 44px; height: 44px; display: grid; background: rgba(255, 255, 255, .16); color: #fff; box-shadow: none; }
+.proto:popover-open > .proto-pp:hover, .proto-x:hover { background: rgba(255, 255, 255, .3) !important; }
+.proto-x svg { width: 22px; height: 22px; }
 /* these two lines render at Bricolage's large optical size in the design (it fits "…3x faster & simpler" on one line) */
 .lead { font-family: var(--display); font-variation-settings: "opsz" 64, "wdth" 100; font-weight: 500; font-size: calc(64 * var(--u)); line-height: calc(82 * var(--u)); letter-spacing: -.01em; color: #6f8da6; }
 .lead .hl { color: var(--blue); }
@@ -146,6 +175,16 @@ img.a { height: auto; }
   /* hero keeps its gradient behind the art and the two lead paragraphs */
   /* same gradient at the same scale as the art (the art is the top 1520px of the 2492px design gradient), so there is no seam */
   .sec.hero { margin: 0; padding: 0 0 40px; background: linear-gradient(180deg, #006dff 0%, #2a93f5 24%, #5fbeda 45%, #a9f2c9 62%, #e6fcef 80%, #f3fef7 100%) top / 100% calc(100vw * 2492 / 1920) no-repeat, #f3fef7; }
+  /* the screen is too small to play on a phone, so a tap opens it full screen */
+  .proto iframe { pointer-events: none; }
+  .proto:popover-open iframe { pointer-events: auto; }
+  .proto:popover-open { background: #fff; }
+  .proto:popover-open .proto-view { width: 100%; height: 100%; aspect-ratio: auto; border-radius: 0; }
+  .proto:popover-open .proto-x { top: auto; right: 14px; bottom: 14px; width: 50px; height: 50px; background: #0d1530; box-shadow: 0 6px 20px rgba(0, 0, 0, .35); }
+  .proto:popover-open > .proto-pp { top: auto; right: 74px; bottom: 14px; width: 50px; height: 50px; background: #0d1530 !important; box-shadow: 0 6px 20px rgba(0, 0, 0, .35); }
+  .proto-tap { display: block; position: absolute; inset: 0; width: 100%; border: 0; padding: 0; background: none; cursor: pointer; }
+  .hero-art { margin-bottom: 60px; }   /* room for the buttons, without stretching the box the screen is measured from */
+  .proto-bar { top: calc(100% + 4px); transform: translateX(-50%); } .proto-pp { width: 44px; height: 44px; } .proto-open { min-height: 44px; }
   .lead { font-size: 24px; line-height: 1.3; padding: 0 20px; margin-top: 18px !important; }
   .pill { margin: 28px 20px 0 !important; padding: 8px 18px; border-width: 2px; border-radius: 40px; font-size: 15px; }
   .about { font-size: 21px; text-align: left; }
@@ -208,7 +247,23 @@ img.a { height: auto; }
   <!-- ===== Hero ===== -->
   <header class="sec hero">
     <h1 class="sr">REFO: making loan onboarding 3x faster &amp; simpler</h1>
-    <img class="a hero-art" style="--x:0;--y:0;--w:1920" src="assets/work/refo-v2/hero.webp" width="3840" height="3040" alt="REFO's main dashboard on a laptop, with floating cards for 53 current active cases and ₹320 Cr in active case value">
+    <div class="a hero-art" style="--x:0;--y:0;--w:1920">
+      <img src="assets/work/refo-v2/hero.webp?v=4" width="3840" height="3040" alt="A laptop with REFO's dashboard on its screen">
+      <div class="proto" id="proto" popover="manual">
+        <div class="proto-view"><iframe src="refo-prototype.html" title="Playable prototype of the REFO dashboard" scrolling="yes"></iframe></div>
+        <button type="button" class="proto-x" data-p="close" aria-label="Close full screen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+        <span class="proto-notch" aria-hidden="true"></span>
+        <button type="button" class="proto-tap" data-p="open" aria-label="Play the REFO prototype full screen"></button>
+        <button type="button" class="proto-pp" data-p="play" aria-label="Play the walkthrough"><svg class="pa" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4h4.5v16H6zM13.5 4H18v16h-4.5z"/></svg><svg class="pl" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg></button>
+      </div>
+      <div class="proto-bar">
+      <button type="button" class="proto-pp" data-p="play" aria-label="Play the walkthrough"><svg class="pa" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4h4.5v16H6zM13.5 4H18v16h-4.5z"/></svg><svg class="pl" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg></button>
+      <a class="proto-open" href="refo-prototype.html" data-p="open">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></svg>
+        Play full screen
+      </a>
+      </div>
+    </div>
     <p class="a lead" style="--x:238;--y:1540;--w:1434;text-align:center"><span class="hl">Making REFO’s loan onboarding 3x faster &amp; simpler</span> through an end-to-end application</p>
     <p class="a pill" style="--x:86;--y:2020;--w:203">About Refo</p>
     <p class="a lead about" style="--x:400;--y:2014;--w:1434"><span class="hl">Refo is a B2B fintech technology company</span> that provides software infrastructure to banks, NBFCs and fintech companies so they can launch, manage and scale digital lending and credit products.</p>
@@ -385,5 +440,42 @@ img.a { height: auto; }
 
 </main>
 </div>
+<script>
+// The playable prototype in the hero: scale it to the laptop screen, or open it full screen
+(() => {
+  const box = document.getElementById('proto'), view = box.querySelector('.proto-view'), fr = view.querySelector('iframe');
+  const open = () => box.matches(':popover-open');
+  const tell = m => fr.contentWindow.postMessage(m, '*');
+  let last;
+  const fit = () => {
+    const w = view.clientWidth, h = view.clientHeight, big = open();
+    if (!w || !h) return;
+    const lay = big && w < 760 ? w : 1366, k = w / lay;   // phones get the real size
+    fr.style.width = lay + 'px'; fr.style.height = Math.ceil(h / k) + 'px'; fr.style.transform = k === 1 ? 'none' : 'scale(' + k + ')';
+  };
+  const toggle = on => {
+    if (on === open()) return;
+    if (on) { last = document.activeElement; box.showPopover(); } else { box.hidePopover(); }
+    document.documentElement.style.overflow = on ? 'hidden' : '';
+    fit(); tell(on ? 'refo:full' : 'refo:small');
+    (on ? box.querySelector('[data-p=close]') : last && last.focus ? last : box).focus({ preventScroll: true });
+  };
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-p]'); if (!b) return;
+    if (b.dataset.p === 'play') return tell('refo:play');
+    if (!box.showPopover) { if (b.tagName !== 'A') location.href = 'refo-prototype.html'; return; }   // old browsers get the page itself
+    e.preventDefault(); toggle(b.dataset.p === 'open');
+  });
+  addEventListener('keydown', e => { if (e.key === 'Escape') toggle(false); });
+  addEventListener('message', e => {
+    if (e.source !== fr.contentWindow) return;
+    if (e.data === 'refo:esc') toggle(false);
+    if (e.data !== 'refo:playing' && e.data !== 'refo:paused') return;
+    const on = e.data === 'refo:playing'; box.parentElement.classList.toggle('playing', on);
+    document.querySelectorAll('.proto-pp').forEach(b => b.setAttribute('aria-label', on ? 'Pause the walkthrough' : 'Play the walkthrough'));
+  });
+  tell('refo:ask'); new ResizeObserver(fit).observe(view); fit();
+})();
+</script>
 </body>
 </html>
