@@ -480,7 +480,7 @@ draw();
 /* ---------- the walkthrough: a pointer slowly plays every screen, until someone clicks and takes over ----------
    Each line: [what to click, how long to stay on what opens, extra]. Extra: { set } picks in a list, { type } writes, { look } scrolls slowly down first. */
 const TOUR = [
-  ['.wbtn', 2200], ['[data-a=use][data-v=ageing]', 1000], ['[data-a=use][data-v=activity]', 1200], ['[data-a=use][data-v=value]', 1000], ['[data-a=use][data-v=queries]', 1300], ['.wsel .x', 2600],
+  ['.wbtn', 2200], ['[data-a=use][data-v=ageing]', 1000], ['[data-a=use][data-v=queries]', 1300], ['.wsel .x', 2600],
   ['[data-a=query]', 2200], ['.x[data-a=close]', 900],
   ['[data-a=filter]', 1800], ['[data-p=stage]', 1000, { set: 'Post Sanction' }], ['.fpop .btn:not(.ghost)', 1900], ['[data-a=filter]', 900], ['[data-a=fcancel]', 1000],
   ['[data-a=tab][data-v=all]', 1400], ['[data-a=tab][data-v=past]', 1400], ['[data-a=tab][data-v=mine]', 1000],
